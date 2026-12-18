@@ -1,6 +1,6 @@
 # One line group per session. day: pms or tdcs.
 # part: am (online) or pm (workshop). break: true greys the row.
-- {day: pms, part: am, time: "08.00-08.30", title: "ลงทะเบียนเข้าระบบออนไลน์"}
+- {day: pms, part: am, time: "08.00-08.30", title: "ลงทะเบียน"}
 - {day: pms, part: am, time: "08.30-08.40", title: "พิธีเปิด ผลลัพธ์การเรียนรู้และการประเมินผล", speaker: "หัวหน้าสาขาวิชากายภาพบำบัด"}
 - {day: pms, part: am, time: "08.40-09.00", title: "Introduction to non-invasive neuromodulation", speaker: "ศ.ดร.ภารดี เอื้อวิชญาแพทย์"}
 - {day: pms, part: am, time: "09.00-10.00", title: "PMS: physiology, physics, equipment and safety screening", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
@@ -15,7 +15,7 @@
 - {day: pms, part: pm, time: "14.45-16.00", title: "รอบที่ 2: สลับกลุ่ม"}
 - {day: pms, part: pm, time: "16.00-16.30", title: "Case discussion และประเมินทักษะ"}
 
-- {day: tdcs, part: am, time: "08.00-08.30", title: "ลงทะเบียนเข้าระบบออนไลน์"}
+- {day: tdcs, part: am, time: "08.00-08.30", title: "ลงทะเบียน"}
 - {day: tdcs, part: am, time: "08.30-09.30", title: "Basic principles of tDCS and safety", speaker: "ศ.ดร.ภารดี เอื้อวิชญาแพทย์"}
 - {day: tdcs, part: am, time: "09.30-10.00", title: "Neuroplasticity and tDCS in post-stroke rehabilitation", speaker: "ผศ.ดร.กภ.เบญจพร เอนกแสน"}
 - {day: tdcs, part: am, time: "10.00-10.10", title: "พัก", break: true}

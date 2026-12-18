@@ -9,7 +9,7 @@ layout: default
     <p class="sub">{{ s.project_th }}<span>{{ s.project_en }}</span></p>
     <div class="facts">
       <span>{{ s.dates_th }}</span>
-      <span>บรรยายออนไลน์ Zoom Webinar</span>
+      <span>บรรยายภาคเช้า ณ คณะแพทยศาสตร์ มข. หรือออนไลน์</span>
       <span>Workshop ณ คณะแพทยศาสตร์ มข.</span>
     </div>
     <div class="ctas">
@@ -28,13 +28,13 @@ layout: default
   <h2>เกี่ยวกับโครงการ</h2><p class="en">About the programme</p>
   <div class="grid2">
     <div>
-      <p>การอบรม 2 วัน ว่าด้วยการกระตุ้นระบบประสาทแบบไม่รุกราน ช่วงเช้าเป็นการบรรยายภาคทฤษฎีผ่าน Zoom Webinar ช่วงบ่ายเป็นการฝึกปฏิบัติในกลุ่มย่อยกับวิทยากรที่คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น</p>
+      <p>การอบรม 2 วัน ว่าด้วยการกระตุ้นระบบประสาทแบบไม่รุกราน ช่วงเช้าเป็นการบรรยายภาคทฤษฎีที่คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น และถ่ายทอดสดผ่าน Zoom Webinar ช่วงบ่ายเป็นการฝึกปฏิบัติในกลุ่มย่อยกับวิทยากรที่คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น</p>
       <p>จัดโดย{% for o in s.organisers_th %} {{ o }}{% unless forloop.last %} ร่วมกับ{% endunless %}{% endfor %}</p>
       <p><b>{{ s.days_note }}</b></p>
       <p class="muted"><b>เหมาะสำหรับ</b> {{ s.audience_th }}</p>
     </div>
     <div class="grid3" style="grid-template-columns:1fr">
-      <div class="card"><b>ภาคทฤษฎี (ออนไลน์)</b><br><span class="muted">{{ s.theory.time }} ทั้ง 2 วัน {{ s.theory.place }} ไม่จำกัดจำนวน หรือฟังบรรยายในห้องประชุมที่คณะแพทยศาสตร์</span></div>
+      <div class="card"><b>ภาคทฤษฎี (ภาคเช้า)</b><br><span class="muted">{{ s.theory.time }} ทั้ง 2 วัน {{ s.theory.place }}</span></div>
       <div class="card"><b>ภาคปฏิบัติ (ออนไซต์)</b><br><span class="muted">{{ s.workshop.time }} {{ s.workshop.place }} รับวันละ {{ s.workshop.seats_per_day }} ท่าน แบ่งกลุ่มละ {{ s.workshop.group_size }} ท่าน</span></div>
       <div class="card"><b>เกียรติบัตร</b><br><span class="muted">{{ s.certificate_th }}</span></div>
     </div>
