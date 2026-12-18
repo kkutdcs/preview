@@ -1,0 +1,47 @@
+# Main event facts. Change a value here and every page updates.
+title_th: "อบรมเชิงปฏิบัติการ เทคนิค PMS และ tDCS"
+title_en: "Non-Invasive Brain Stimulation Workshop: PMS and tDCS"
+project_th: "โครงการพัฒนาความรู้และทักษะของบุคลากรเพื่อเตรียมความพร้อมในการจัดตั้งศูนย์ความเป็นเลิศในการกระตุ้นสมองแบบไม่รุกราน"
+project_en: "Personnel Knowledge and Skills Development in Preparation for the Center of Excellence in Non-Invasive Brain Stimulation"
+dates_th: "12-13 กุมภาพันธ์ 2570"
+dates_en: "12-13 February 2027"
+audience_th: "นักกายภาพบำบัด พยาบาลวิชาชีพ แพทย์ และนักวิจัย"
+
+theory:
+  time: "08.30-12.00 น."
+  place: "ออนไลน์ ผ่าน Zoom Webinar"
+workshop:
+  time: "13.00-16.30 น."
+  place: "ห้อง 7AB และ 5AB ชั้น 1 อาคารปรีคลินิก คณะแพทยศาสตร์ มข."
+  seats_per_day: 40
+  group_size: 20
+
+certificate_th: "แยกเกียรติบัตร PMS และ tDCS ผู้เข้าอบรมต้องเข้าร่วมภาคทฤษฎีและภาคปฏิบัติไม่น้อยกว่า 80% และผ่านการประเมินทักษะ (Practical Competency Checklist)"
+
+# Ways to attend. Each day (PMS, tDCS) is booked separately.
+formats:
+  - {name: "ฟังบรรยายออนไลน์", detail: "ภาคเช้า 08.30-12.00 น. ผ่าน Zoom Webinar ไม่จำกัดจำนวน"}
+  - {name: "ฟังบรรยายออนไซต์", detail: "ภาคเช้า 08.30-12.00 น. ณ คณะแพทยศาสตร์ มข."}
+  - {name: "บรรยาย + Workshop ออนไซต์", detail: "ทั้งวัน 08.30-16.30 น. รับวันละ 40 ท่าน แบ่งกลุ่มละ 20 ท่าน"}
+days_note: "PMS (12 ก.พ.) และ tDCS (13 ก.พ.) ลงทะเบียนแยกกัน เลือกได้วันเดียวหรือทั้งสองวัน"
+
+registration:
+  # status: soon | open | closed
+  status: soon
+  soon_label: "เปิดลงทะเบียน มกราคม 2570"
+  url: ""            # paste the signup form link here when it is ready
+  fees_note: "ค่าลงทะเบียนและวันเปิดรับสมัครจะประกาศเร็ว ๆ นี้"
+
+venue:
+  name_th: "ชั้น 1 อาคารปรีคลินิก คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น"
+  detail_th: "ห้องปฏิบัติการ 7AB และ 5AB · จุดลงทะเบียนอยู่ข้างบริเวณแสดงสินค้า"
+  map_url: "https://www.google.com/maps/search/?api=1&query=Faculty+of+Medicine+Khon+Kaen+University"
+
+sponsor_deadline_th: "บริษัทที่สนใจร่วมสนับสนุน กรุณาติดต่อคณะผู้จัดงานภายในวันที่ 10 มกราคม 2570"
+
+contact:
+  team_th: "ฝ่ายทะเบียนและประชาสัมพันธ์"
+  email: ""          # footer contact email, to be confirmed
+organisers_th:
+  - "กลุ่มวิจัยการกระตุ้นสมองแบบไม่รุกราน (NIBS) สาขาวิชาสรีรวิทยา คณะแพทยศาสตร์"
+  - "สาขาวิชากายภาพบำบัด คณะเทคนิคการแพทย์ มหาวิทยาลัยขอนแก่น"

@@ -1,0 +1,30 @@
+# One line group per session. day: pms or tdcs.
+# part: am (online) or pm (workshop). break: true greys the row.
+- {day: pms, part: am, time: "08.00-08.30", title: "ลงทะเบียนเข้าระบบออนไลน์"}
+- {day: pms, part: am, time: "08.30-08.40", title: "พิธีเปิด ผลลัพธ์การเรียนรู้และการประเมินผล", speaker: "หัวหน้าสาขาวิชากายภาพบำบัด"}
+- {day: pms, part: am, time: "08.40-09.00", title: "Introduction to non-invasive neuromodulation", speaker: "ศ.ดร.ภารดี เอื้อวิชญาแพทย์"}
+- {day: pms, part: am, time: "09.00-10.00", title: "PMS: physiology, physics, equipment and safety screening", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
+- {day: pms, part: am, time: "10.00-10.30", title: "Therapeutic parameters and effects", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
+- {day: pms, part: am, time: "10.30-10.40", title: "พัก", break: true}
+- {day: pms, part: am, time: "10.40-11.40", title: "PMS in sarcopenia, strengthening and disease-specific protocols", speaker: "ผศ.ดร.กภ.ภารตี ชัยวัฒน์"}
+- {day: pms, part: am, time: "11.40-12.00", title: "Panel discussion และถาม-ตอบ"}
+- {day: pms, part: am, time: "12.00-13.00", title: "พักรับประทานอาหารกลางวัน", break: true}
+- {day: pms, part: pm, time: "13.00-13.30", title: "Lab recap และ safety checklist", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
+- {day: pms, part: pm, time: "13.30-14.30", title: "รอบที่ 1: กลุ่ม 1 PMS for neuropathic and musculoskeletal pain (7AB) · กลุ่ม 2 PMS in the elderly (5AB)"}
+- {day: pms, part: pm, time: "14.30-14.45", title: "พักรับประทานอาหารว่าง", break: true}
+- {day: pms, part: pm, time: "14.45-16.00", title: "รอบที่ 2: สลับกลุ่ม"}
+- {day: pms, part: pm, time: "16.00-16.30", title: "Case discussion และประเมินทักษะ"}
+
+- {day: tdcs, part: am, time: "08.00-08.30", title: "ลงทะเบียนเข้าระบบออนไลน์"}
+- {day: tdcs, part: am, time: "08.30-09.30", title: "Basic principles of tDCS and safety", speaker: "ศ.ดร.ภารดี เอื้อวิชญาแพทย์"}
+- {day: tdcs, part: am, time: "09.30-10.00", title: "Neuroplasticity and tDCS in post-stroke rehabilitation", speaker: "ผศ.ดร.กภ.เบญจพร เอนกแสน"}
+- {day: tdcs, part: am, time: "10.00-10.10", title: "พัก", break: true}
+- {day: tdcs, part: am, time: "10.10-11.10", title: "Clinical guidelines, parameters, pitfalls and risk management", speaker: "รศ.ดร.กภ.วนาลี กล่อมใจ"}
+- {day: tdcs, part: am, time: "11.10-11.40", title: "tDCS in paediatric and geriatric rehabilitation", speaker: "ศ.ดร.ภารดี เอื้อวิชญาแพทย์"}
+- {day: tdcs, part: am, time: "11.40-12.00", title: "Panel discussion และถาม-ตอบ"}
+- {day: tdcs, part: am, time: "12.00-13.00", title: "พักรับประทานอาหารกลางวัน", break: true}
+- {day: tdcs, part: pm, time: "13.00-13.30", title: "Lab recap, current density และความปลอดภัย", speaker: "ศ.ดร.ภารดี เอื้อวิชญาแพทย์"}
+- {day: tdcs, part: pm, time: "13.30-14.30", title: "รอบที่ 1: กลุ่ม 1 tDCS neurocognitive (7AB) · กลุ่ม 2 tDCS neurorehabilitation (5AB)"}
+- {day: tdcs, part: pm, time: "14.30-14.45", title: "พักรับประทานอาหารว่าง", break: true}
+- {day: tdcs, part: pm, time: "14.45-16.00", title: "รอบที่ 2: สลับกลุ่ม"}
+- {day: tdcs, part: pm, time: "16.00-16.30", title: "Case discussion, post-test และประเมินทักษะ"}

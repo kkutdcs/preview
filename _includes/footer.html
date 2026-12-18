@@ -1,0 +1,6 @@
+{% assign s = site.data.site %}
+<footer><div class="wrap cols">
+  <div><b>ติดต่อสอบถาม</b><br>{{ s.contact.team_th }}<br>
+    {% if s.contact.email != "" %}<a href="mailto:{{ s.contact.email }}">{{ s.contact.email }}</a>{% else %}<span class="muted-l">อีเมลติดต่อจะประกาศเร็ว ๆ นี้</span>{% endif %}</div>
+  <div><b>จัดโดย</b>{% for o in s.organisers_th %}<br>{{ o }}{% endfor %}</div>
+</div></footer>

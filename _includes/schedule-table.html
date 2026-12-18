@@ -1,0 +1,10 @@
+<table id="day-{{ include.day }}"{% unless include.first %} hidden{% endunless %}>
+  <tr class="sep"><td colspan="2">ภาคเช้า · {{ site.data.site.theory.place }}</td></tr>
+  {% for x in site.data.schedule %}{% if x.day == include.day and x.part == "am" %}
+  <tr{% if x.break %} class="brk"{% endif %}><td class="time">{{ x.time }}</td><td>{{ x.title }}{% if x.speaker %}<div class="who">{{ x.speaker }}</div>{% endif %}</td></tr>
+  {% endif %}{% endfor %}
+  <tr class="sep"><td colspan="2">ภาคบ่าย · Workshop ห้อง 7AB และ 5AB</td></tr>
+  {% for x in site.data.schedule %}{% if x.day == include.day and x.part == "pm" %}
+  <tr{% if x.break %} class="brk"{% endif %}><td class="time">{{ x.time }}</td><td>{{ x.title }}{% if x.speaker %}<div class="who">{{ x.speaker }}</div>{% endif %}</td></tr>
+  {% endif %}{% endfor %}
+</table>

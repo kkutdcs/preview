@@ -1,0 +1,19 @@
+# The two days. "id" links to schedule.yml.
+- id: pms
+  date_th: "ศุกร์ 12 ก.พ. 2570"
+  name: "PMS"
+  full: "Peripheral Magnetic Stimulation"
+  topics:
+    - "สรีรวิทยา ฟิสิกส์ อุปกรณ์ และการคัดกรองความปลอดภัย"
+    - "พารามิเตอร์การรักษาและผลทางคลินิก"
+    - "PMS ในภาวะมวลกล้ามเนื้อน้อยและการเสริมความแข็งแรง"
+    - "Workshop: อาการปวดจากระบบประสาทและกล้ามเนื้อ / PMS ในผู้สูงอายุ"
+- id: tdcs
+  date_th: "เสาร์ 13 ก.พ. 2570"
+  name: "tDCS"
+  full: "Transcranial Direct Current Stimulation"
+  topics:
+    - "หลักการพื้นฐานและความปลอดภัย"
+    - "Neuroplasticity และ tDCS ในการฟื้นฟูหลังโรคหลอดเลือดสมอง"
+    - "แนวทางทางคลินิก พารามิเตอร์ และการจัดการความเสี่ยง"
+    - "Workshop: Neurocognitive / Neurorehabilitation"

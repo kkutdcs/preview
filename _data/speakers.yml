@@ -1,0 +1,6 @@
+# day: pms or tdcs (sets the colour). photo: file name in assets/speakers/ (optional).
+- {name: "ศ.ดร.ภารดี เอื้อวิชญาแพทย์", role: "ประธานโครงการ · tDCS", day: tdcs, photo: ""}
+- {name: "อ.พญ.นันทพร จิตพิมลมาศ", role: "PMS", day: pms, photo: ""}
+- {name: "ผศ.ดร.กภ.ภารตี ชัยวัฒน์", role: "PMS", day: pms, photo: ""}
+- {name: "รศ.ดร.กภ.วนาลี กล่อมใจ", role: "tDCS", day: tdcs, photo: ""}
+- {name: "ผศ.ดร.กภ.เบญจพร เอนกแสน", role: "tDCS", day: tdcs, photo: ""}

@@ -1,0 +1,9 @@
+# Site settings. On the TEST site (repo kkutdcs/preview) only these two lines differ:
+#   baseurl: "/preview"
+#   preview: true
+title: "PMS & tDCS 2027"
+description: "อบรมเชิงปฏิบัติการ PMS และ tDCS 12-13 กุมภาพันธ์ 2570 คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น"
+baseurl: "/preview"
+preview: true
+lang: th
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]
