@@ -78,7 +78,11 @@ title: ตัวอย่างแบบฟอร์มลงทะเบีย�
   </fieldset>
 
   <fieldset><legend>8. ความยินยอม</legend>
-    <label class="opt"><input type="checkbox" id="pdpa"><span>ข้าพเจ้ายินยอมให้ใช้ข้อมูลเพื่อการลงทะเบียน การขอหน่วยกิต เกียรติบัตร และใบเสร็จรับเงิน *</span></label>
+    <label class="opt"><input type="checkbox" id="pdpa"><span>ข้าพเจ้ารับทราบ<a href="{{ '/privacy/' | relative_url }}" target="_blank">ประกาศการคุ้มครองข้อมูลส่วนบุคคล</a> และยินยอมให้ใช้ข้อมูลเพื่อการลงทะเบียน การขอหน่วยกิต เกียรติบัตร และใบเสร็จรับเงิน *</span></label>
+    <p style="margin:12px 0 4px"><b>การถ่ายภาพและวิดีโอ</b> (ไม่มีผลต่อการเข้าร่วม)</p>
+    <label class="opt"><input type="radio" name="photo" value="yes"><span>ยินยอมให้ถ่ายภาพและวิดีโอ จัดเก็บ และนำไปใช้ประชาสัมพันธ์</span></label>
+    <label class="opt"><input type="radio" name="photo" value="no"><span>ไม่ยินยอม</span></label>
+    <p class="err" id="e_photo" hidden>กรุณาเลือกว่ายินยอมหรือไม่</p>
   </fieldset>
 
   <button class="btn" type="submit">ส่งแบบฟอร์ม (ตัวอย่าง)</button>
@@ -112,7 +116,9 @@ title: ตัวอย่างแบบฟอร์มลงทะเบีย�
     req.forEach(id => document.getElementById(id).classList.add('bad'));
     const done = document.getElementById('done');
     done.hidden = false;
-    if (noDay || req.length || !document.getElementById('pdpa').checked) {
+    const noPhoto = !form.querySelector('input[name=photo]:checked');
+    document.getElementById('e_photo').hidden = !noPhoto;
+    if (noDay || req.length || noPhoto || !document.getElementById('pdpa').checked) {
       done.textContent = 'ยังกรอกไม่ครบ กรุณาตรวจสอบช่องที่มีเครื่องหมาย *';
       return;
     }
