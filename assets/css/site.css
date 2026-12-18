@@ -80,3 +80,21 @@ footer{background:var(--brand);color:#d5e4e6;padding:40px 0;font-size:15px}
 footer b{color:#fff}
 footer .cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 @media(max-width:760px){.nav a.l{display:none}td.time{width:auto;white-space:normal}.hero{padding:48px 0}}
+/* Signup form */
+.form-wrap{max-width:760px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:18px 20px 8px;margin:0 0 18px;background:#fff}
+legend{font-weight:700;color:var(--brand);padding:0 6px}
+fieldset[hidden]{display:none}
+form label{display:block;margin:0 0 14px;font-weight:500}
+form input:not([type=radio]):not([type=checkbox]),form select,form textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #b9c6c8;border-radius:10px;background:#fff;min-height:44px}
+form small{display:block;color:var(--muted);font-weight:400}
+form .row{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opt{display:flex !important;gap:10px;align-items:flex-start;font-weight:400 !important;padding:8px 0;margin:0 !important}
+.opt input{width:20px;height:20px;margin-top:3px;flex:none}
+.opt em{margin-left:auto;font-style:normal;color:var(--muted);white-space:nowrap}
+.daypick{border-left:5px solid var(--pms);padding:6px 0 6px 14px;margin:12px 0}
+.daypick.tdcs{border-left-color:var(--tdcs)}
+.err{color:#c62828}
+.bad{border-color:#c62828 !important}
+#done{margin-top:16px}
+[hidden]{display:none !important}

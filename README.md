@@ -29,3 +29,6 @@ Workflow: change the test site first, check it, then copy every file except `_co
 
 ## Local preview (optional)
 `gem install jekyll && jekyll serve`
+
+## Test-only pages
+`demo/` is a dummy signup form. The live `_config.yml` excludes it, so it never appears on kkutdcs.github.io.

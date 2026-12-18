@@ -8,6 +8,7 @@ title: ลงทะเบียน
   <h1>ลงทะเบียน</h1>
   <p class="sub">Registration · {{ s.title_en }}</p>
   {% include register-button.html %}
+  {% if site.preview %}<p style="margin-top:16px"><a class="btn line" href="{{ '/demo/' | relative_url }}">ดูตัวอย่างแบบฟอร์ม (test site only)</a></p>{% endif %}
 </div></header>
 
 <section><div class="wrap grid2">
