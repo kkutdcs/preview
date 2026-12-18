@@ -2,6 +2,8 @@
 
 Live site: https://kkutdcs.github.io · Test site: https://kkutdcs.github.io/preview (repo `kkutdcs/preview`)
 
+Source material (logos, photos): the kkutdcs folder in Google Drive.
+
 Built with Jekyll, which GitHub Pages runs automatically. There is nothing to install.
 
 ## Where to change things
