@@ -3,4 +3,5 @@
   <div><b>ติดต่อสอบถาม</b><br>{{ s.contact.team_th }}<br>
     {% if s.contact.email != "" %}<a href="mailto:{{ s.contact.email }}">{{ s.contact.email }}</a>{% else %}<span class="muted-l">อีเมลติดต่อจะประกาศเร็ว ๆ นี้</span>{% endif %}</div>
   <div><b>จัดโดย</b>{% for o in s.organisers_th %}<br>{{ o }}{% endfor %}</div>
-</div></footer>
+</div>
+<div class="wrap" style="margin-top:16px;font-size:14px"><a href="{{ '/privacy/' | relative_url }}">การคุ้มครองข้อมูลส่วนบุคคล (Privacy)</a></div></footer>
