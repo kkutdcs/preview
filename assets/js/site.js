@@ -8,3 +8,15 @@ document.querySelectorAll('.tabs button').forEach(function (b) {
     });
   });
 });
+
+// The PMS and tDCS panels at the top open that day's schedule
+document.querySelectorAll('.panel').forEach(function (p) {
+  p.addEventListener('click', function () {
+    document.querySelector('.tabs button[data-day="' + p.dataset.day + '"]').click();
+  });
+});
+
+// Close the phone menu after a link is chosen
+document.querySelectorAll('.menu a').forEach(function (a) {
+  a.addEventListener('click', function () { a.closest('details').open = false; });
+});

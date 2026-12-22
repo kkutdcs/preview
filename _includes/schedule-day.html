@@ -1,0 +1,14 @@
+<div class="dayplan {{ include.day }}" id="day-{{ include.day }}" role="tabpanel"{% unless include.first %} hidden{% endunless %}>
+  {% assign parts = "am,pm" | split: "," %}
+  {% for part in parts %}
+  <div>
+    {% if part == "am" %}<h3>ภาคเช้า <small>{{ site.data.site.theory.place_short }}</small></h3>
+    {% else %}<h3>ภาคบ่าย <small>Workshop ห้อง 7AB และ 5AB</small></h3>{% endif %}
+    <ol>
+    {% for x in site.data.schedule %}{% if x.day == include.day and x.part == part %}
+      <li{% if x.break %} class="brk"{% endif %}><time>{{ x.time }}</time><div>{{ x.title }}{% if x.speaker %}<div class="who">{{ x.speaker }}</div>{% endif %}</div></li>
+    {% endif %}{% endfor %}
+    </ol>
+  </div>
+  {% endfor %}
+</div>

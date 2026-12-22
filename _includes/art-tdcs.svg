@@ -1,0 +1,8 @@
+<svg class="art" viewBox="-150 -165 300 330" aria-hidden="true" focusable="false">
+<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+<path d="M-15 -113Q-6 -119 0 -136Q6 -119 15 -113"/><path d="M-103 -20Q-122 -26 -121 0Q-122 28 -101 22"/><path d="M103 -20Q122 -26 121 0Q122 28 101 22"/>
+<ellipse rx="104" ry="116" fill="currentColor" fill-opacity=".09"/></g>
+<g class="flow" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M-52 4A61.2 61.2 0 1 0 40 -74"/><path d="M-52 4A62.2 62.2 0 0 0 40 -74"/><path d="M-52 4A74.5 74.5 0 0 0 40 -74"/><path d="M-52 4A107.8 107.8 0 0 0 40 -74"/><path d="M-52 4A218.8 218.8 0 0 0 40 -74"/><path d="M-52 4L40 -74"/><path d="M-52 4A218.8 218.8 0 0 1 40 -74"/><path d="M-52 4A107.8 107.8 0 0 1 40 -74"/><path d="M-52 4A74.5 74.5 0 0 1 40 -74"/><path d="M-52 4A62.2 62.2 0 0 1 40 -74"/><path d="M-52 4A61.2 61.2 0 1 1 40 -74"/></g>
+<g font-size="26" font-weight="600" text-anchor="middle"><g transform="translate(-52 4)"><rect x="-21" y="-17" width="42" height="34" rx="7" fill="#fff"/><path d="M-8 0H8M0 -8V8" stroke="#5b3fa8" stroke-width="3.5" stroke-linecap="round"/></g>
+<g transform="translate(40 -74) rotate(28)"><rect x="-21" y="-17" width="42" height="34" rx="7" fill="#fff"/><path d="M-8 0H8" stroke="#5b3fa8" stroke-width="3.5" stroke-linecap="round"/></g></g>
+</svg>

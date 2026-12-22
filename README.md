@@ -16,6 +16,8 @@ Built with Jekyll, which GitHub Pages runs automatically. There is nothing to in
 | Sessions | `_data/schedule.yml` |
 | Speakers (photo goes in `assets/speakers/`) | `_data/speakers.yml` |
 | Sponsors (logo goes in `assets/sponsors/`) | `_data/sponsors.yml` |
+| Poster (files go in `assets/poster/`) | `poster` in `_data/site.yml` |
+| PMS and tDCS drawings | `_includes/art-pms.svg`, `_includes/art-tdcs.svg` |
 | Colours and font | top of `assets/css/site.css` |
 | Page layout | `index.html`, `register/index.html`, `_includes/`, `_layouts/` |
 

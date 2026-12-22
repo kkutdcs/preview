@@ -1,0 +1,7 @@
+<svg class="art" viewBox="-150 -165 300 330" aria-hidden="true" focusable="false">
+<g class="flow" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="-70.3" cy="0" r="47.3"/><circle cx="70.3" cy="0" r="47.3"/><circle cx="-84.3" cy="0" r="66.3"/><circle cx="84.3" cy="0" r="66.3"/><circle cx="-105.5" cy="0" r="91.8"/><circle cx="105.5" cy="0" r="91.8"/><circle cx="-136.9" cy="0" r="126.6"/><circle cx="136.9" cy="0" r="126.6"/><circle cx="-184.3" cy="0" r="176.8"/><circle cx="184.3" cy="0" r="176.8"/></g>
+<path d="M-10 30H10V128Q10 138 0 138Q-10 138 -10 128Z" fill="#fff"/>
+<circle cx="-52" cy="0" r="51" fill="#fff"/><circle cx="52" cy="0" r="51" fill="#fff"/>
+<g fill="none" stroke="#11867f" stroke-width="3.2"><circle cx="-52" cy="0" r="18"/><circle cx="-52" cy="0" r="25"/><circle cx="-52" cy="0" r="32"/><circle cx="-52" cy="0" r="39"/><circle cx="-52" cy="0" r="46"/><circle cx="52" cy="0" r="18"/><circle cx="52" cy="0" r="25"/><circle cx="52" cy="0" r="32"/><circle cx="52" cy="0" r="39"/><circle cx="52" cy="0" r="46"/></g>
+<circle cx="-52" cy="0" r="11" fill="#11867f"/><circle cx="52" cy="0" r="11" fill="#11867f"/>
+</svg>

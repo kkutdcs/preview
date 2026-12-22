@@ -2,110 +2,121 @@
 layout: default
 ---
 {% assign s = site.data.site %}
-<header class="hero"><div class="wrap grid2">
-  <div>
-    <div class="kicker">มหาวิทยาลัยขอนแก่น · Non-Invasive Brain Stimulation</div>
+<header class="hero home"><div class="wrap">
+  <div class="lead">
+    <p class="kicker">มหาวิทยาลัยขอนแก่น</p>
     <h1>{{ s.title_th }}</h1>
+    <p class="when"><b>{{ s.days_short }}</b><span>{{ s.month_th }}</span></p>
     <p class="sub">{{ s.project_th }}<span>{{ s.project_en }}</span></p>
-    <div class="facts">
-      <span>{{ s.dates_th }}</span>
-      <span>บรรยายภาคเช้า ณ คณะแพทยศาสตร์ มข. หรือออนไลน์</span>
-      <span>Workshop ณ คณะแพทยศาสตร์ มข.</span>
-    </div>
     <div class="ctas">
       <a class="btn" href="{{ '/register/' | relative_url }}">ลงทะเบียน</a>
       <a class="btn line" href="#schedule">ดูกำหนดการ</a>
     </div>
   </div>
-  <div class="daypair">
+  <div class="panels">
     {% for d in site.data.days %}
-    <div class="dayblock {{ d.id }}"><span>{{ d.date_th }}</span><b>{{ d.name }}</b>{{ d.full }}</div>
+    <a class="panel {{ d.id }}" href="#schedule" data-day="{{ d.id }}">
+      <span class="d">{{ d.date_th }}</span>
+      {% if d.id == "pms" %}{% include art-pms.svg %}{% else %}{% include art-tdcs.svg %}{% endif %}
+      <span><strong>{{ d.name }}</strong><span class="f">{{ d.full }}</span></span>
+    </a>
     {% endfor %}
   </div>
 </div></header>
 
-<section id="about"><div class="wrap">
-  <h2>เกี่ยวกับโครงการ</h2><p class="en">About the programme</p>
-  <div class="grid2">
-    <div>
-      <p>การอบรม 2 วัน ว่าด้วยการกระตุ้นระบบประสาทแบบไม่รุกราน ช่วงเช้าเป็นการบรรยายภาคทฤษฎีที่คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น และถ่ายทอดสดผ่าน Zoom Webinar ช่วงบ่ายเป็นการฝึกปฏิบัติในกลุ่มย่อยกับวิทยากรที่คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น</p>
-      <p>จัดโดย{% for o in s.organisers_th %} {{ o }}{% unless forloop.last %} ร่วมกับ{% endunless %}{% endfor %}</p>
-      <p><b>{{ s.days_note }}</b></p>
-      <p class="muted"><b>เหมาะสำหรับ</b> {{ s.audience_th }}</p>
-    </div>
-    <div class="grid3" style="grid-template-columns:1fr">
-      <div class="card"><b>ภาคทฤษฎี (ภาคเช้า)</b><br><span class="muted">{{ s.theory.time }} ทั้ง 2 วัน {{ s.theory.place }}</span></div>
-      <div class="card"><b>ภาคปฏิบัติ (ออนไซต์)</b><br><span class="muted">{{ s.workshop.time }} {{ s.workshop.place }} รับวันละ {{ s.workshop.seats_per_day }} ท่าน แบ่งกลุ่มละ {{ s.workshop.group_size }} ท่าน</span></div>
-      <div class="card"><b>เกียรติบัตร</b><br><span class="muted">{{ s.certificate_th }}</span></div>
-    </div>
+<section id="about"><div class="wrap about">
+  <div class="text">
+    <h2>เกี่ยวกับโครงการ</h2><p class="en">About the programme</p>
+    <p>การอบรม 2 วัน ว่าด้วยการกระตุ้นระบบประสาทแบบไม่รุกราน ช่วงเช้าเป็นการบรรยายภาคทฤษฎีที่คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น และถ่ายทอดสดผ่าน Zoom Webinar ช่วงบ่ายเป็นการฝึกปฏิบัติในกลุ่มย่อยกับวิทยากร</p>
+    <dl>
+      <div><dt>เหมาะสำหรับ</dt><dd>{{ s.audience_th }}</dd></div>
+      <div><dt>เกียรติบัตร</dt><dd>{{ s.certificate_th }}</dd></div>
+      <div><dt>จัดโดย</dt><dd>{% for o in s.organisers_th %}{{ o }}{% unless forloop.last %} ร่วมกับ{% endunless %} {% endfor %}</dd></div>
+    </dl>
   </div>
+  <figure class="poster" id="poster">
+    {% if s.poster.image != "" %}<a href="{{ '/assets/poster/' | append: s.poster.image | relative_url }}"><img src="{{ '/assets/poster/' | append: s.poster.image | relative_url }}" alt="โปสเตอร์ {{ s.title_th }} {{ s.dates_th }}"></a>
+    {% else %}<div class="empty"><b>โปสเตอร์ประชาสัมพันธ์</b>จะเผยแพร่เร็ว ๆ นี้</div>{% endif %}
+    {% if s.poster.pdf != "" %}<a class="btn dark" href="{{ '/assets/poster/' | append: s.poster.pdf | relative_url }}">ดาวน์โหลดโปสเตอร์ (PDF)</a>{% endif %}
+  </figure>
 </div></section>
 
-<section class="alt"><div class="wrap">
-  <h2>หัวข้อการอบรม</h2><p class="en">Topics</p>
-  <div class="grid2">
-    {% for d in site.data.days %}
-    <div class="card day {{ d.id }}">
-      <span class="tag {{ d.id }}">{{ d.date_th }}</span>
-      <h3>{{ d.name }}</h3><div class="muted">{{ d.full }}</div>
-      <ul>{% for t in d.topics %}<li>{{ t }}</li>{% endfor %}</ul>
-    </div>
+<section id="formats" class="alt"><div class="wrap">
+  <h2>ประเภทการเข้าร่วม</h2><p class="en">Ways to attend</p>
+  <ul class="ways">
+    <li class="axis" aria-hidden="true"><span></span><div class="bar"><span><em style="font-style:normal">08.30</em><em style="font-style:normal">12.00</em></span><span></span><span><em style="font-style:normal">13.00</em><em style="font-style:normal">16.30</em></span></div><span></span></li>
+    {% for f in s.formats %}
+    <li>
+      <div><b>{{ f.name }}</b><small>{{ f.place }}</small></div>
+      <div class="bar">{% if f.morning %}<i class="am{% if f.online %} online{% endif %}">บรรยาย</i>{% endif %}<span></span>{% if f.afternoon %}<i class="pm">Workshop</i>{% endif %}</div>
+      <div class="seats">{{ f.seats }}</div>
+    </li>
     {% endfor %}
-  </div>
+  </ul>
+  <p class="waynote">{{ s.days_note }}</p>
+  <p class="muted" style="margin:4px 0 0">จำนวนที่รับเป็นจำนวนต่อวัน {{ s.prices_note }}</p>
 </div></section>
+
+<div class="topics" id="topics">
+  {% for d in site.data.days %}
+  <div class="topic {{ d.id }}">
+    <p>หัวข้อการอบรม {{ d.date_th }}</p>
+    <h3>{{ d.name }}</h3><p>{{ d.full }}</p>
+    <ul>{% for t in d.topics %}<li>{{ t }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+</div>
 
 <section id="schedule"><div class="wrap">
   <h2>กำหนดการ</h2><p class="en">Programme (subject to change)</p>
   <div class="tabs" role="tablist">
-    {% for d in site.data.days %}<button role="tab" data-day="{{ d.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ d.date_th }} · {{ d.name }}</button>{% endfor %}
+    {% for d in site.data.days %}<button role="tab" data-day="{{ d.id }}" aria-controls="day-{{ d.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ d.date_th }} · {{ d.name }}</button>{% endfor %}
   </div>
-  {% for d in site.data.days %}{% include schedule-table.html day=d.id first=forloop.first %}{% endfor %}
+  {% for d in site.data.days %}{% include schedule-day.html day=d.id first=forloop.first %}{% endfor %}
 </div></section>
 
 <section id="speakers" class="alt"><div class="wrap">
   <h2>วิทยากร</h2><p class="en">Speakers</p>
-  <div class="grid3">
+  <ul class="people">
     {% for p in site.data.speakers %}
-    <div class="card speaker">
-      <div class="avatar {{ p.day }}">{% if p.photo != "" %}<img src="{{ '/assets/speakers/' | append: p.photo | relative_url }}" alt="">{% endif %}</div>
-      <div><b>{{ p.name }}</b><span class="who">{{ p.role }}</span></div>
-    </div>
+    <li class="{{ p.day }}">
+      <div class="ph">{% if p.photo != "" %}<img src="{{ '/assets/speakers/' | append: p.photo | relative_url }}" alt="{{ p.name }}" width="300" height="300" loading="lazy">{% endif %}</div>
+      <div><b>{% assign n = p.name | split: " " %}{% for w in n %}<span>{{ w }}</span> {% endfor %}</b><span class="role">{{ p.role }}</span></div>
+    </li>
     {% endfor %}
-  </div>
+  </ul>
 </div></section>
 
-<section id="register-cta"><div class="wrap center">
-  <h2>ลงทะเบียน</h2><p class="en">Registration</p>
+<section id="register-cta" class="band"><div class="wrap">
+  <div><h2>ลงทะเบียน</h2><p>{{ s.registration.fees_note }} <a href="{{ '/register/' | relative_url }}">รายละเอียดการลงทะเบียน</a></p></div>
   {% include register-button.html %}
-  <p class="muted">{{ s.registration.fees_note }} · <a href="{{ '/register/' | relative_url }}">รายละเอียดการลงทะเบียน</a></p>
 </div></section>
 
-<section id="venue" class="alt"><div class="wrap">
-  <h2>สถานที่</h2><p class="en">Venue</p>
-  <div class="grid2">
-    <div>
-      <p><b>{{ s.venue.name_th }}</b><br>{{ s.venue.detail_th }}</p>
-      <a class="btn dark" href="{{ s.venue.map_url }}" target="_blank" rel="noopener">เปิดใน Google Maps</a>
-    </div>
-    <div class="map" aria-label="ผังชั้น 1 อาคารปรีคลินิก">
-      <div>8AB</div><div class="hot">7AB<br>Workshop</div><div>6AB</div><div class="hot">5AB<br>Workshop</div><div>4AB</div><div>หน่วยอาคาร</div>
-      <div class="wide4">บริเวณแสดงสินค้า</div><div class="hot wide2">ลงทะเบียน</div>
-    </div>
+<section id="venue"><div class="wrap venue">
+  <div>
+    <h2>สถานที่</h2><p class="en">Venue</p>
+    <p><b>{{ s.venue.name_th }}</b><br>{{ s.venue.detail_th }}</p>
+    <a class="btn dark" href="{{ s.venue.map_url }}" target="_blank" rel="noopener">เปิดใน Google Maps</a>
   </div>
+  <figure class="map">
+    <div>8AB</div><div class="hot">7AB<br>Workshop</div><div>6AB</div><div class="hot">5AB<br>Workshop</div><div>4AB</div><div>หน่วยอาคาร</div>
+    <div class="wide4">บริเวณแสดงสินค้า</div><div class="hot wide2">จุดลงทะเบียน</div>
+    <figcaption>แผนผังโดยสังเขป ชั้น 1 อาคารปรีคลินิก บริเวณห้องปฏิบัติการ</figcaption>
+  </figure>
 </div></section>
 
-<section id="sponsors"><div class="wrap">
+<section id="sponsors" class="alt"><div class="wrap">
   <h2>ผู้สนับสนุน</h2><p class="en">Sponsors</p>
   {% assign sp = site.data.sponsors %}
-  {% for t in sp.tiers %}
-    {% assign items = sp.list | where: "tier", t.id %}
-    {% if items.size > 0 or sp.list.size == 0 %}
-    <div class="tierhead"><span class="dot" style="background:{{ t.colour }}"></span>{{ t.label }}</div>
-    <div class="logos">
-      {% for x in items %}<a class="logo"{% if x.url %} href="{{ x.url }}" target="_blank" rel="noopener"{% endif %}><img src="{{ '/assets/sponsors/' | append: x.logo | relative_url }}" alt="{{ x.name }}"></a>{% endfor %}
-      {% if sp.list.size == 0 %}<div class="logo">โลโก้ผู้สนับสนุน</div>{% endif %}
-    </div>
-    {% endif %}
-  {% endfor %}
-  <p class="muted">{{ s.sponsor_deadline_th }}</p>
+  {% if sp.list.size == 0 %}
+  <div class="tierrow">
+    {% for t in sp.tiers %}<div><p class="tierhead"><span class="dot" style="background:{{ t.colour }}"></span>{{ t.label }}</p><div class="logo empty">โลโก้ผู้สนับสนุน</div></div>{% endfor %}
+  </div>
+  {% else %}
+  {% for t in sp.tiers %}{% assign items = sp.list | where: "tier", t.id %}{% if items.size > 0 %}
+  <p class="tierhead"><span class="dot" style="background:{{ t.colour }}"></span>{{ t.label }}</p>
+  <div class="logos">{% for x in items %}<a class="logo"{% if x.url %} href="{{ x.url }}" target="_blank" rel="noopener"{% endif %}><img src="{{ '/assets/sponsors/' | append: x.logo | relative_url }}" alt="{{ x.name }}"></a>{% endfor %}</div>
+  {% endif %}{% endfor %}
+  {% endif %}
+  <p style="margin:28px 0 0">{{ s.sponsor_deadline_th }}</p>
 </div></section>

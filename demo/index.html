@@ -3,7 +3,8 @@ layout: default
 title: ตัวอย่างแบบฟอร์มลงทะเบียน
 ---
 {% assign f = site.data.form %}
-<header class="hero"><div class="wrap">
+<header class="hero page"><div class="wrap">
+  {% include art-tdcs.svg %}
   <div class="kicker">ตัวอย่างเท่านั้น · Demo only</div>
   <h1>แบบฟอร์มลงทะเบียน</h1>
   <p class="sub">ตัวอย่างหน้าตาแบบฟอร์ม ข้อมูลที่กรอกจะไม่ถูกส่งไปที่ใด ค่าลงทะเบียนยังไม่กำหนด (TBD)</p>
@@ -93,7 +94,7 @@ title: ตัวอย่างแบบฟอร์มลงทะเบีย�
 <script>
 {
   const form = document.getElementById('reg');
-  const days = [...new Set([...form.querySelectorAll('input[type=radio]')].map(r => r.name))];
+  const days = [...new Set([...form.querySelectorAll('input[name^=t_]')].map(r => r.name))];
   const picked = () => days.map(n => form.querySelector('input[name="' + n + '"]:checked'));
   function update() {
     const p = picked();
