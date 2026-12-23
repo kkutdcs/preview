@@ -27,7 +27,7 @@ layout: default
 <section id="about"><div class="wrap about">
   <div class="text">
     <h2>เกี่ยวกับโครงการ</h2><p class="en">About the programme</p>
-    <p>การอบรม 2 วัน ว่าด้วยการกระตุ้นระบบประสาทแบบไม่รุกราน ช่วงเช้าเป็นการบรรยายภาคทฤษฎีออนไลน์ผ่าน Zoom Webinar ช่วงบ่ายเป็นการฝึกปฏิบัติในกลุ่มย่อยกับวิทยากรที่คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น</p>
+    <p>การอบรม 2 วัน ว่าด้วยการกระตุ้นระบบประสาทแบบไม่รุกราน ช่วงเช้าเป็นการบรรยายภาคทฤษฎีแบบ Hybrid ถ่ายทอดสดผ่าน Zoom Webinar ช่วงบ่ายเป็นการฝึกปฏิบัติในกลุ่มย่อยกับวิทยากรที่คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น</p>
     <dl>
       <div><dt>เหมาะสำหรับ</dt><dd>{{ s.audience_th }}</dd></div>
       <div><dt>ประกาศนียบัตร</dt><dd>{{ s.certificate_th }}</dd></div>
@@ -48,7 +48,7 @@ layout: default
     {% for f in s.formats %}
     <li>
       <div><b>{% assign n = f.name | split: " " %}{% for w in n %}<span>{{ w }}</span> {% endfor %}</b><small>{{ f.place }}</small></div>
-      <div class="bar">{% if f.morning %}<i class="am online">ออนไลน์</i>{% endif %}<span></span>{% if f.afternoon %}<i class="pm">Workshop</i>{% endif %}</div>
+      <div class="bar">{% if f.morning %}<i class="am">บรรยาย</i>{% endif %}<span></span>{% if f.afternoon %}<i class="pm">Workshop</i>{% endif %}</div>
       <div class="seats">{{ f.fee }}<small>{{ f.seats }}</small></div>
     </li>
     {% endfor %}

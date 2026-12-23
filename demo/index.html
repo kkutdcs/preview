@@ -14,17 +14,14 @@ title: ตัวอย่างแบบฟอร์มลงทะเบีย�
 <form id="reg" novalidate>
 
   <fieldset><legend>1. เลือกการเข้าร่วม</legend>
-    <p class="muted">เลือกแยกแต่ละวัน อย่างน้อย 1 วัน</p>
-    {% for d in site.data.days %}
-    <div class="daypick {{ d.id }}">
-      <b>{{ d.date_th }} · {{ d.name }}</b>
+    <p class="muted">ลงทะเบียนครั้งเดียวสำหรับทั้งสองวัน 12-13 ก.พ. 2570</p>
+    <div class="daypick">
       {% for t in f.tickets %}
-      <label class="opt"><input type="radio" name="t_{{ d.id }}" value="{{ t.code }}" data-onsite="{{ t.onsite }}"{% if forloop.first %} checked{% endif %}>
-        <span>{{ t.label }}</span>{% if t.fee != "" %}<em>{{ t.fee }}</em>{% endif %}</label>
+      <label class="opt"><input type="radio" name="ticket" value="{{ t.code }}" data-onsite="{{ t.onsite }}" data-fee="{{ t.fee }}">
+        <span>{{ t.label }}</span><em>{{ t.fee }}</em></label>
       {% endfor %}
     </div>
-    {% endfor %}
-    <p class="err" id="e_day" hidden>กรุณาเลือกอย่างน้อย 1 วัน</p>
+    <p class="err" id="e_day" hidden>กรุณาเลือกประเภทการเข้าร่วม</p>
   </fieldset>
 
   <fieldset><legend>2. ข้อมูลผู้สมัคร</legend>
@@ -94,14 +91,12 @@ title: ตัวอย่างแบบฟอร์มลงทะเบีย�
 <script>
 {
   const form = document.getElementById('reg');
-  const days = [...new Set([...form.querySelectorAll('input[name^=t_]')].map(r => r.name))];
-  const picked = () => days.map(n => form.querySelector('input[name="' + n + '"]:checked'));
+  const picked = () => form.querySelector('input[name=ticket]:checked');
   function update() {
     const p = picked();
-    const onsite = p.some(r => r.dataset.onsite === 'true');
+    const onsite = !!p && p.dataset.onsite === 'true';
     form.querySelectorAll('.onsite-only').forEach(el => el.hidden = !onsite);
-    const any = p.some(r => r.value !== 'none');
-    document.getElementById('total').textContent = !any ? '-' : onsite ? '3,500 บาท (รอยืนยันว่าเป็นราคาต่อวันหรือรวมสองวัน)' : 'ฟรี';
+    document.getElementById('total').textContent = p ? p.dataset.fee : '-';
     const c = document.getElementById('council').value;
     document.getElementById('lic_wrap').hidden = !c || c === 'ไม่ขอหน่วยกิต';
   }
@@ -110,7 +105,7 @@ title: ตัวอย่างแบบฟอร์มลงทะเบีย�
   form.addEventListener('submit', e => {
     e.preventDefault();
     const p = picked();
-    const noDay = p.every(r => r.value === 'none');
+    const noDay = !p;
     document.getElementById('e_day').hidden = !noDay;
     const req = ['title','name_th','name_en','email','phone','profession','council','org'].filter(id => !document.getElementById(id).value.trim());
     form.querySelectorAll('.bad').forEach(el => el.classList.remove('bad'));
@@ -123,8 +118,7 @@ title: ตัวอย่างแบบฟอร์มลงทะเบีย�
       done.textContent = 'ยังกรอกไม่ครบ กรุณาตรวจสอบช่องที่มีเครื่องหมาย *';
       return;
     }
-    const labels = p.map(r => r.closest('.daypick').querySelector('b').textContent + ': ' + r.parentElement.querySelector('span').textContent);
-    done.textContent = 'ตัวอย่างเท่านั้น ไม่มีการส่งข้อมูล ในระบบจริงผู้สมัครจะได้รับอีเมลยืนยันพร้อม QR code · ' + labels.join(' / ');
+    done.textContent = 'ตัวอย่างเท่านั้น ไม่มีการส่งข้อมูล ในระบบจริงผู้สมัครจะได้รับอีเมลยืนยันพร้อม QR code · ' + p.parentElement.querySelector('span').textContent;
   });
 }
 </script>

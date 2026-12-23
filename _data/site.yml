@@ -11,8 +11,8 @@ audience_th: "นักกายภาพบำบัด พยาบาลว�
 
 theory:
   time: "08.30-12.00 น."
-  place: "ออนไลน์ผ่าน Zoom Webinar (รับ 100 ท่าน)"
-  place_short: "ออนไลน์ผ่าน Zoom Webinar"
+  place: "แบบ Hybrid ถ่ายทอดสดผ่าน Zoom Webinar (รับ 100 ท่าน)"
+  place_short: "แบบ Hybrid ถ่ายทอดสดผ่าน Zoom Webinar"
 workshop:
   time: "13.00-16.30 น."
   place: "ห้อง 7AB และ 5AB ชั้น 1 อาคารเตรียมวิทยาศาสตร์คลินิก (ปรีคลินิก) คณะแพทยศาสตร์ มข."
@@ -21,25 +21,25 @@ workshop:
 
 certificate_th: "สำหรับผู้เข้าอบรม Workshop ออนไซต์ แยกประกาศนียบัตร PMS และ tDCS คนละฉบับ ต้องเข้าร่วมภาคทฤษฎีและภาคปฏิบัติรวมไม่น้อยกว่าร้อยละ 80 ของเวลาอบรมทั้งหมด และผ่านการประเมินทักษะภาคปฏิบัติรายบุคคล (Practical Competency Checklist)"
 
-# Ways to attend. Each day (PMS, tDCS) is booked separately.
+# Ways to attend. One registration covers both days (PMS and tDCS).
 # morning / afternoon fill the time bar on the front page. seats and fee are the large text.
 formats:
-  - name: "ฟังบรรยายออนไลน์"
-    detail: "ภาคเช้า 08.30-12.00 น. ผ่าน Zoom Webinar รับ 100 ท่าน ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
-    place: "Zoom Webinar ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
+  - name: "ฟังบรรยาย"
+    detail: "PMS และ tDCS ทั้งสองวัน ภาคเช้า 08.30-12.00 น. แบบ Hybrid ถ่ายทอดสดผ่าน Zoom Webinar รับ 100 ท่าน ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
+    place: "แบบ Hybrid ถ่ายทอดสดผ่าน Zoom Webinar ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
     seats: "100 ท่าน"
     fee: "ฟรี"
     morning: true
-  - name: "บรรยายออนไลน์ + Workshop ออนไซต์"
-    detail: "บรรยายภาคเช้า 08.30-12.00 น. ผ่าน Zoom Webinar และ Workshop 13.00-16.30 น. ห้อง 5AB และ 7AB รับ 40 ท่านสำหรับ PMS และ 40 ท่านสำหรับ tDCS แบ่งกลุ่มละ 20 ท่าน ได้รับประกาศนียบัตรและคะแนน PTCEU เมื่อผ่านเกณฑ์"
+  - name: "บรรยาย + Workshop ออนไซต์"
+    detail: "PMS และ tDCS ทั้งสองวัน บรรยายภาคเช้า 08.30-12.00 น. และ Workshop 13.00-16.30 น. ห้อง 5AB และ 7AB รับ 40 ท่านสำหรับ PMS และ 40 ท่านสำหรับ tDCS แบ่งกลุ่มละ 20 ท่าน ได้รับประกาศนียบัตรและคะแนน PTCEU เมื่อผ่านเกณฑ์"
     place: "Workshop ห้อง 5AB และ 7AB ได้รับประกาศนียบัตรและคะแนน PTCEU เมื่อผ่านเกณฑ์"
     seats: "40 ท่าน"
     fee: "3,500 บาท"
     morning: true
     afternoon: true
-seats_note: "Workshop รับ 40 ท่านสำหรับ PMS และ 40 ท่านสำหรับ tDCS แบ่งกลุ่มละ 20 ท่าน"
+seats_note: "ค่าลงทะเบียนรวมทั้งสองวัน Workshop รับ 40 ท่านสำหรับ PMS และ 40 ท่านสำหรับ tDCS แบ่งกลุ่มละ 20 ท่าน"
 credit_note: "คะแนนการศึกษาต่อเนื่อง (PTCEU) อยู่ระหว่างการขอคะแนน"
-days_note: "PMS (12 ก.พ.) และ tDCS (13 ก.พ.) ลงทะเบียนแยกกัน เลือกได้วันเดียวหรือทั้งสองวัน"
+days_note: "ลงทะเบียนครั้งเดียวสำหรับทั้งสองวัน PMS (12 ก.พ.) และ tDCS (13 ก.พ.) ไม่มีการลงทะเบียนแยกวัน"
 
 # Poster: put files in assets/poster/ and write the file names here.
 poster:
