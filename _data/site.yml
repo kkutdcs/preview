@@ -11,8 +11,8 @@ audience_th: "นักกายภาพบำบัด พยาบาลว�
 
 theory:
   time: "08.30-12.00 น."
-  place: "แบบ Hybrid ถ่ายทอดสดผ่าน Zoom Webinar (รับ 100 ท่าน)"
-  place_short: "แบบ Hybrid ถ่ายทอดสดผ่าน Zoom Webinar"
+  place: "แบบ Hybrid เข้าฟังที่ห้อง 5AB และ 7AB หรือผ่าน Zoom Webinar (รับรวม 100 ท่าน)"
+  place_short: "แบบ Hybrid ที่ห้อง 5AB และ 7AB หรือผ่าน Zoom Webinar"
 workshop:
   time: "13.00-16.30 น."
   place: "ห้อง 7AB และ 5AB ชั้น 1 อาคารเตรียมวิทยาศาสตร์คลินิก (ปรีคลินิก) คณะแพทยศาสตร์ มข."
@@ -25,19 +25,19 @@ certificate_th: "สำหรับผู้เข้าอบรม Workshop �
 # morning / afternoon fill the time bar on the front page. seats and fee are the large text.
 formats:
   - name: "ฟังบรรยาย"
-    detail: "PMS และ tDCS ทั้งสองวัน ภาคเช้า 08.30-12.00 น. แบบ Hybrid ถ่ายทอดสดผ่าน Zoom Webinar รับ 100 ท่าน ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
-    place: "แบบ Hybrid ถ่ายทอดสดผ่าน Zoom Webinar ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
-    seats: "100 ท่าน"
+    detail: "PMS และ tDCS ทั้งสองวัน ภาคเช้า 08.30-12.00 น. แบบ Hybrid เข้าฟังที่ห้อง 5AB และ 7AB หรือผ่าน Zoom Webinar รับ 60 ท่าน ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
+    place: "แบบ Hybrid ที่ห้อง 5AB และ 7AB หรือผ่าน Zoom Webinar ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
+    seats: "60 ท่าน"
     fee: "ฟรี"
     morning: true
   - name: "บรรยาย + Workshop ออนไซต์"
-    detail: "PMS และ tDCS ทั้งสองวัน บรรยายภาคเช้า 08.30-12.00 น. และ Workshop 13.00-16.30 น. ห้อง 5AB และ 7AB รับ 40 ท่านสำหรับ PMS และ 40 ท่านสำหรับ tDCS แบ่งกลุ่มละ 20 ท่าน ได้รับประกาศนียบัตรและคะแนน PTCEU เมื่อผ่านเกณฑ์"
+    detail: "PMS และ tDCS ทั้งสองวัน บรรยายแบบ Hybrid ภาคเช้า 08.30-12.00 น. และ Workshop 13.00-16.30 น. ที่ห้อง 5AB และ 7AB รับ 40 ท่าน แบ่งกลุ่มละ 20 ท่าน ได้รับประกาศนียบัตรและคะแนน PTCEU เมื่อผ่านเกณฑ์"
     place: "Workshop ห้อง 5AB และ 7AB ได้รับประกาศนียบัตรและคะแนน PTCEU เมื่อผ่านเกณฑ์"
     seats: "40 ท่าน"
     fee: "3,500 บาท"
     morning: true
     afternoon: true
-seats_note: "ค่าลงทะเบียนรวมทั้งสองวัน Workshop รับ 40 ท่านสำหรับ PMS และ 40 ท่านสำหรับ tDCS แบ่งกลุ่มละ 20 ท่าน"
+seats_note: "รับรวม 100 ท่าน ชำระครั้งเดียวเข้าร่วมได้ทั้งสองวัน Workshop แบ่งกลุ่มละ 20 ท่าน"
 credit_note: "คะแนนการศึกษาต่อเนื่อง (PTCEU) อยู่ระหว่างการขอคะแนน"
 days_note: "ลงทะเบียนครั้งเดียวสำหรับทั้งสองวัน PMS (12 ก.พ.) และ tDCS (13 ก.พ.) ไม่มีการลงทะเบียนแยกวัน"
 
@@ -55,7 +55,7 @@ registration:
 
 venue:
   name_th: "ชั้น 1 อาคารเตรียมวิทยาศาสตร์คลินิก (ปรีคลินิก) คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น"
-  detail_th: "Workshop ที่ห้อง 7AB และ 5AB · จุดลงทะเบียนอยู่ข้างบริเวณแสดงสินค้า"
+  detail_th: "การบรรยายและ Workshop ที่ห้อง 7AB และ 5AB · จุดลงทะเบียนอยู่ข้างบริเวณแสดงสินค้า"
   map_url: "https://www.google.com/maps/search/?api=1&query=Faculty+of+Medicine+Khon+Kaen+University"
 
 sponsor_deadline_th: "บริษัทที่สนใจร่วมสนับสนุน กรุณาติดต่อคณะผู้จัดงานภายในวันที่ 10 มกราคม 2570"
