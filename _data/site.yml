@@ -1,8 +1,8 @@
 # Main event facts. Change a value here and every page updates.
 title_th: "อบรมเชิงปฏิบัติการ เทคนิค PMS และ tDCS"
 title_en: "Non-Invasive Brain Stimulation Workshop: PMS and tDCS"
-project_th: "โครงการพัฒนาความรู้และทักษะของบุคลากรเพื่อเตรียมความพร้อมในการจัดตั้งศูนย์ความเป็นเลิศในการกระตุ้นสมองแบบไม่รุกราน"
-project_en: "Personnel Knowledge and Skills Development in Preparation for the Center of Excellence in Non-Invasive Brain Stimulation"
+project_th: "โครงการพัฒนาความรู้และทักษะของบุคลากรเพื่อเตรียมความพร้อมในการจัดตั้งศูนย์ความเป็นเลิศในการกระตุ้นสมองแบบไม่รุกราน: เทคนิค PMS และ tDCS"
+project_en: "Personnel Knowledge and Skills Development Project in Preparation for Establishing the Center of Excellence in Non-Invasive Brain Stimulation: PMS and tDCS Techniques"
 dates_th: "12-13 กุมภาพันธ์ 2570"
 days_short: "12-13"
 month_th: "กุมภาพันธ์ 2570"
@@ -11,22 +11,22 @@ audience_th: "นักกายภาพบำบัด พยาบาลว�
 
 theory:
   time: "08.30-12.00 น."
-  place: "ฟังบรรยายในห้องประชุม (รับ 100 ท่าน) หรือออนไลน์ผ่าน Zoom Webinar (ไม่จำกัดจำนวน)"
-  place_short: "ห้องประชุม และออนไลน์ Zoom Webinar"
+  place: "ฟังบรรยายที่ห้อง Hybrid 1-2 (รับ 100 ท่าน) หรือออนไลน์ผ่าน Zoom Webinar (ไม่จำกัดจำนวน)"
+  place_short: "ห้อง Hybrid 1-2 และออนไลน์ Zoom Webinar"
 workshop:
   time: "13.00-16.30 น."
   place: "ห้อง 7AB และ 5AB ชั้น 1 อาคารปรีคลินิก คณะแพทยศาสตร์ มข."
   seats_per_day: 40
   group_size: 20
 
-certificate_th: "แยกเกียรติบัตร PMS และ tDCS ผู้เข้าอบรมต้องเข้าร่วมภาคทฤษฎีและภาคปฏิบัติไม่น้อยกว่า 80% และผ่านการประเมินทักษะ (Practical Competency Checklist)"
+certificate_th: "สำหรับผู้เข้าอบรมออนไซต์ แยกประกาศนียบัตร PMS และ tDCS คนละฉบับ ต้องเข้าร่วมภาคทฤษฎีและภาคปฏิบัติรวมไม่น้อยกว่าร้อยละ 80 ของเวลาอบรมทั้งหมด และผ่านการประเมินทักษะภาคปฏิบัติรายบุคคล (Practical Competency Checklist)"
 
 # Ways to attend. Each day (PMS, tDCS) is booked separately.
 # morning / afternoon fill the time bar on the front page. seats is the large text.
 formats:
   - name: "ฟังบรรยายออนไซต์"
-    detail: "ภาคเช้า 08.30-12.00 น. ณ คณะแพทยศาสตร์ มข. รับ 100 ท่าน"
-    place: "คณะแพทยศาสตร์ มข."
+    detail: "ภาคเช้า 08.30-12.00 น. ห้อง Hybrid 1-2 รับวันละ 100 ท่าน (รวมผู้เข้า Workshop 40 ท่าน)"
+    place: "ห้อง Hybrid 1-2 คณะแพทยศาสตร์ มข."
     seats: "100 ท่าน"
     morning: true
   - name: "ฟังบรรยายออนไลน์"
@@ -41,6 +41,7 @@ formats:
     seats: "40 ท่าน"
     morning: true
     afternoon: true
+seats_note: "จำนวนที่รับเป็นจำนวนต่อวัน ที่นั่งบรรยายออนไซต์ 100 ท่าน รวมผู้เข้า Workshop 40 ท่านแล้ว"
 prices_note: "ค่าลงทะเบียนแต่ละประเภทแตกต่างกัน"
 days_note: "PMS (12 ก.พ.) และ tDCS (13 ก.พ.) ลงทะเบียนแยกกัน เลือกได้วันเดียวหรือทั้งสองวัน"
 
@@ -58,7 +59,7 @@ registration:
 
 venue:
   name_th: "ชั้น 1 อาคารปรีคลินิก คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น"
-  detail_th: "ห้องบรรยาย Hybrid 1-2 · ห้องปฏิบัติการ 7AB และ 5AB · จุดลงทะเบียนอยู่ข้างบริเวณแสดงสินค้า"
+  detail_th: "บรรยายที่ห้อง Hybrid 1-2 · Workshop ที่ห้อง 7AB และ 5AB · จุดลงทะเบียนอยู่ข้างบริเวณแสดงสินค้า"
   map_url: "https://www.google.com/maps/search/?api=1&query=Faculty+of+Medicine+Khon+Kaen+University"
 
 sponsor_deadline_th: "บริษัทที่สนใจร่วมสนับสนุน กรุณาติดต่อคณะผู้จัดงานภายในวันที่ 10 มกราคม 2570"
@@ -67,5 +68,6 @@ contact:
   team_th: "ฝ่ายทะเบียนและประชาสัมพันธ์"
   email: ""          # footer contact email, to be confirmed
 organisers_th:
-  - "กลุ่มวิจัยการกระตุ้นสมองแบบไม่รุกราน (NIBS) สาขาวิชาสรีรวิทยา คณะแพทยศาสตร์"
+  - "กลุ่มวิจัยการกระตุ้นสมองแบบไม่รุกราน (NIBS)"
+  - "สาขาวิชาสรีรวิทยา คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น"
   - "สาขาวิชากายภาพบำบัด คณะเทคนิคการแพทย์ มหาวิทยาลัยขอนแก่น"

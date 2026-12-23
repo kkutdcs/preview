@@ -6,7 +6,7 @@
     {% else %}<h3>ภาคบ่าย <small>Workshop ห้อง 7AB และ 5AB</small></h3>{% endif %}
     <ol>
     {% for x in site.data.schedule %}{% if x.day == include.day and x.part == part %}
-      <li{% if x.break %} class="brk"{% endif %}><time>{{ x.time }}</time><div>{{ x.title }}{% if x.speaker %}<div class="who">{{ x.speaker }}</div>{% endif %}</div></li>
+      <li{% if x.break %} class="brk"{% endif %}><time>{{ x.time }}</time><div>{{ x.title | replace: " · ", "<br>" }}{% if x.speaker %}<div class="who"><span>{{ x.speaker | replace: ", ", ",</span> <span>" | replace: " · ", "</span><br><span>" }}</span></div>{% endif %}</div></li>
     {% endif %}{% endfor %}
     </ol>
   </div>

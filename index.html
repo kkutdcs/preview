@@ -30,7 +30,7 @@ layout: default
     <p>การอบรม 2 วัน ว่าด้วยการกระตุ้นระบบประสาทแบบไม่รุกราน ช่วงเช้าเป็นการบรรยายภาคทฤษฎีที่คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น และถ่ายทอดสดผ่าน Zoom Webinar ช่วงบ่ายเป็นการฝึกปฏิบัติในกลุ่มย่อยกับวิทยากร</p>
     <dl>
       <div><dt>เหมาะสำหรับ</dt><dd>{{ s.audience_th }}</dd></div>
-      <div><dt>เกียรติบัตร</dt><dd>{{ s.certificate_th }}</dd></div>
+      <div><dt>ประกาศนียบัตร</dt><dd>{{ s.certificate_th }}</dd></div>
       <div><dt>จัดโดย</dt><dd>{% for o in s.organisers_th %}{{ o }}{% unless forloop.last %} ร่วมกับ{% endunless %} {% endfor %}</dd></div>
     </dl>
   </div>
@@ -54,7 +54,7 @@ layout: default
     {% endfor %}
   </ul>
   <p class="waynote">{{ s.days_note }}</p>
-  <p class="muted" style="margin:4px 0 0">จำนวนที่รับเป็นจำนวนต่อวัน {{ s.prices_note }}</p>
+  <p class="muted" style="margin:4px 0 0">{{ s.seats_note }} {{ s.prices_note }}</p>
 </div></section>
 
 <div class="topics" id="topics">
@@ -99,9 +99,9 @@ layout: default
     <a class="btn dark" href="{{ s.venue.map_url }}" target="_blank" rel="noopener">เปิดใน Google Maps</a>
   </div>
   <figure class="map">
-    <div>8AB</div><div class="hot">7AB<br>Workshop</div><div>6AB</div><div class="hot">5AB<br>Workshop</div><div>4AB</div><div>หน่วยอาคาร</div>
+    <div>8AB</div><div class="hot">7AB<br><small>Workshop</small></div><div>6AB</div><div class="hot">5AB<br><small>Workshop</small></div><div>4AB</div><div>หน่วยอาคาร</div><div class="walk"><span>ทางเดินหลัก</span></div><div class="hot">Hybrid 1-2<br><small>บรรยาย</small></div>
     <div class="wide4">บริเวณแสดงสินค้า</div><div class="hot wide2">จุดลงทะเบียน</div>
-    <figcaption>แผนผังโดยสังเขป ชั้น 1 อาคารปรีคลินิก บริเวณห้องปฏิบัติการ</figcaption>
+    <figcaption>แผนผังโดยสังเขป ชั้น 1 อาคารปรีคลินิก</figcaption>
   </figure>
 </div></section>
 

@@ -1,30 +1,30 @@
-# One line group per session. day: pms or tdcs.
-# part: am (online) or pm (workshop). break: true greys the row.
+# One line per session, from the project document (18 Dec 2569, appendix 14). day: pms or tdcs.
+# part: am (lecture) or pm (workshop). break: true greys the row.
 - {day: pms, part: am, time: "08.00-08.30", title: "ลงทะเบียน"}
-- {day: pms, part: am, time: "08.30-08.40", title: "พิธีเปิด ผลลัพธ์การเรียนรู้และการประเมินผล", speaker: "หัวหน้าสาขาวิชากายภาพบำบัด"}
-- {day: pms, part: am, time: "08.40-09.00", title: "Introduction to non-invasive neuromodulation", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
-- {day: pms, part: am, time: "09.00-10.00", title: "PMS: physiology, physics, equipment and safety screening", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
-- {day: pms, part: am, time: "10.00-10.30", title: "Therapeutic parameters and effects", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
+- {day: pms, part: am, time: "08.30-08.40", title: "พิธีเปิด ชี้แจงวัตถุประสงค์การเรียนรู้และเกณฑ์การประเมินผล", speaker: "หัวหน้าสาขาวิชากายภาพบำบัด"}
+- {day: pms, part: am, time: "08.40-09.00", title: "Introduction to Noninvasive Neuromodulation in Clinical & Physical Therapy Practice", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
+- {day: pms, part: am, time: "09.00-10.00", title: "Physiological Basis, Physics and Equipment of PMS, Indications, Contraindications and Safety Screening", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
+- {day: pms, part: am, time: "10.00-10.30", title: "Therapeutic Parameters and Therapeutic Effects", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
 - {day: pms, part: am, time: "10.30-10.40", title: "พัก", break: true}
-- {day: pms, part: am, time: "10.40-11.40", title: "PMS in sarcopenia, strengthening and disease-specific protocols", speaker: "ผศ.ดร.กภ.ภครตี ชัยวัฒน์"}
-- {day: pms, part: am, time: "11.40-12.00", title: "Panel discussion และถาม-ตอบ"}
+- {day: pms, part: am, time: "10.40-11.40", title: "Therapeutic Effects and Clinical Use in Sarcopenia and Muscle Strengthening, Disease-Specific PMS Protocols", speaker: "ผศ.ดร.กภ.ภครตี ชัยวัฒน์"}
+- {day: pms, part: am, time: "11.40-12.00", title: "Panel Discussion และถาม-ตอบ", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์, อ.พญ.นันทพร จิตพิมลมาศ, ผศ.ดร.กภ.ภครตี ชัยวัฒน์"}
 - {day: pms, part: am, time: "12.00-13.00", title: "พักรับประทานอาหารกลางวัน", break: true}
-- {day: pms, part: pm, time: "13.00-13.30", title: "Lab recap และ safety checklist", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
-- {day: pms, part: pm, time: "13.30-14.30", title: "รอบที่ 1: กลุ่ม 1 PMS for neuropathic and musculoskeletal pain (7AB) · กลุ่ม 2 PMS in the elderly (5AB)"}
+- {day: pms, part: pm, time: "13.00-13.30", title: "Laboratory Recap & Safety Checklist", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
+- {day: pms, part: pm, time: "13.30-14.30", title: "รอบที่ 1: กลุ่ม 1 PMS in neuropathic and musculoskeletal pain (7AB) · กลุ่ม 2 PMS in elderly (5AB)", speaker: "7AB: อ.พญ.นันทพร จิตพิมลมาศ · 5AB: ผศ.ดร.กภ.ภครตี ชัยวัฒน์"}
 - {day: pms, part: pm, time: "14.30-14.45", title: "พักรับประทานอาหารว่าง", break: true}
-- {day: pms, part: pm, time: "14.45-16.00", title: "รอบที่ 2: สลับกลุ่ม"}
-- {day: pms, part: pm, time: "16.00-16.30", title: "Case discussion และประเมินทักษะ"}
+- {day: pms, part: pm, time: "14.45-16.00", title: "รอบที่ 2: สลับกลุ่ม", speaker: "7AB: อ.พญ.นันทพร จิตพิมลมาศ · 5AB: ผศ.ดร.กภ.ภครตี ชัยวัฒน์"}
+- {day: pms, part: pm, time: "16.00-16.30", title: "Case-Based Discussion, Clinical Reasoning & Practical Competency Check", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
 
 - {day: tdcs, part: am, time: "08.00-08.30", title: "ลงทะเบียน"}
-- {day: tdcs, part: am, time: "08.30-09.30", title: "Basic principles of tDCS and safety", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
-- {day: tdcs, part: am, time: "09.30-10.00", title: "Neuroplasticity and tDCS in post-stroke rehabilitation", speaker: "ผศ.ดร.กภ.เบญจพร เอนกแสน"}
+- {day: tdcs, part: am, time: "08.30-09.30", title: "Basic Principles of tDCS, Adverse Events and Safety", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
+- {day: tdcs, part: am, time: "09.30-10.00", title: "Neuronal Plasticity and Role of tDCS Combined with Neurorehabilitation in Post-Stroke", speaker: "ผศ.ดร.กภ.เบญจพร เอนกแสน"}
 - {day: tdcs, part: am, time: "10.00-10.10", title: "พัก", break: true}
-- {day: tdcs, part: am, time: "10.10-11.10", title: "Clinical guidelines, parameters, pitfalls and risk management", speaker: "รศ.ดร.กภ.วนาลี กล่อมใจ"}
-- {day: tdcs, part: am, time: "11.10-11.40", title: "tDCS in paediatric and geriatric rehabilitation", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
-- {day: tdcs, part: am, time: "11.40-12.00", title: "Panel discussion และถาม-ตอบ"}
+- {day: tdcs, part: am, time: "10.10-11.10", title: "Clinical Guidelines, Indications, Parameters and Safety of tDCS in Neurorehabilitation, Clinical Pitfalls and Risk Management", speaker: "รศ.ดร.กภ.วนาลี กล่อมใจ"}
+- {day: tdcs, part: am, time: "11.10-11.40", title: "Role of tDCS Combined with Rehabilitation in Pediatric and Geriatric Populations", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
+- {day: tdcs, part: am, time: "11.40-12.00", title: "Panel Discussion และถาม-ตอบ", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์, รศ.ดร.กภ.วนาลี กล่อมใจ, ผศ.ดร.กภ.เบญจพร เอนกแสน"}
 - {day: tdcs, part: am, time: "12.00-13.00", title: "พักรับประทานอาหารกลางวัน", break: true}
-- {day: tdcs, part: pm, time: "13.00-13.30", title: "Lab recap, current density และความปลอดภัย", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
-- {day: tdcs, part: pm, time: "13.30-14.30", title: "รอบที่ 1: กลุ่ม 1 tDCS neurocognitive (7AB) · กลุ่ม 2 tDCS neurorehabilitation (5AB)"}
+- {day: tdcs, part: pm, time: "13.00-13.30", title: "Laboratory Recap & Safety Procedures", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
+- {day: tdcs, part: pm, time: "13.30-14.30", title: "รอบที่ 1: กลุ่ม 1 tDCS in neurocognitive function (7AB) · กลุ่ม 2 tDCS in neurorehabilitation (5AB)", speaker: "7AB: ศ.พญ.ภารดี เอื้อวิชญาแพทย์ · 5AB: รศ.ดร.กภ.วนาลี กล่อมใจ, ผศ.ดร.กภ.เบญจพร เอนกแสน"}
 - {day: tdcs, part: pm, time: "14.30-14.45", title: "พักรับประทานอาหารว่าง", break: true}
-- {day: tdcs, part: pm, time: "14.45-16.00", title: "รอบที่ 2: สลับกลุ่ม"}
-- {day: tdcs, part: pm, time: "16.00-16.30", title: "Case discussion, post-test และประเมินทักษะ"}
+- {day: tdcs, part: pm, time: "14.45-16.00", title: "รอบที่ 2: สลับกลุ่ม", speaker: "7AB: ศ.พญ.ภารดี เอื้อวิชญาแพทย์ · 5AB: รศ.ดร.กภ.วนาลี กล่อมใจ, ผศ.ดร.กภ.เบญจพร เอนกแสน"}
+- {day: tdcs, part: pm, time: "16.00-16.30", title: "Case-Based Discussion, Clinical Reasoning & Practical Competency Check, Post-test", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
