@@ -7,7 +7,7 @@ title: ตัวอย่างแบบฟอร์มลงทะเบีย�
   {% include art-tdcs.svg %}
   <div class="kicker">ตัวอย่างเท่านั้น · Demo only</div>
   <h1>แบบฟอร์มลงทะเบียน</h1>
-  <p class="sub">ตัวอย่างหน้าตาแบบฟอร์ม ข้อมูลที่กรอกจะไม่ถูกส่งไปที่ใด ค่าลงทะเบียนยังไม่กำหนด (TBD)</p>
+  <p class="sub">ตัวอย่างหน้าตาแบบฟอร์ม ข้อมูลที่กรอกจะไม่ถูกส่งไปที่ใด</p>
 </div></header>
 
 <section><div class="wrap form-wrap">
@@ -20,7 +20,7 @@ title: ตัวอย่างแบบฟอร์มลงทะเบีย�
       <b>{{ d.date_th }} · {{ d.name }}</b>
       {% for t in f.tickets %}
       <label class="opt"><input type="radio" name="t_{{ d.id }}" value="{{ t.code }}" data-onsite="{{ t.onsite }}"{% if forloop.first %} checked{% endif %}>
-        <span>{{ t.label }}</span>{% if t.fee != "" %}<em>{{ t.fee }} บาท</em>{% endif %}</label>
+        <span>{{ t.label }}</span>{% if t.fee != "" %}<em>{{ t.fee }}</em>{% endif %}</label>
       {% endfor %}
     </div>
     {% endfor %}
@@ -101,7 +101,7 @@ title: ตัวอย่างแบบฟอร์มลงทะเบีย�
     const onsite = p.some(r => r.dataset.onsite === 'true');
     form.querySelectorAll('.onsite-only').forEach(el => el.hidden = !onsite);
     const any = p.some(r => r.value !== 'none');
-    document.getElementById('total').textContent = any ? 'TBD (ยังไม่กำหนดราคา)' : '-';
+    document.getElementById('total').textContent = !any ? '-' : onsite ? '3,500 บาท (รอยืนยันว่าเป็นราคาต่อวันหรือรวมสองวัน)' : 'ฟรี';
     const c = document.getElementById('council').value;
     document.getElementById('lic_wrap').hidden = !c || c === 'ไม่ขอหน่วยกิต';
   }

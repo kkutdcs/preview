@@ -11,63 +11,61 @@ audience_th: "นักกายภาพบำบัด พยาบาลว�
 
 theory:
   time: "08.30-12.00 น."
-  place: "ฟังบรรยายที่ห้อง Hybrid 1-2 (รับ 100 ท่าน) หรือออนไลน์ผ่าน Zoom Webinar (ไม่จำกัดจำนวน)"
-  place_short: "ห้อง Hybrid 1-2 และออนไลน์ Zoom Webinar"
+  place: "ออนไลน์ผ่าน Zoom Webinar (รับ 100 ท่าน)"
+  place_short: "ออนไลน์ผ่าน Zoom Webinar"
 workshop:
   time: "13.00-16.30 น."
-  place: "ห้อง 7AB และ 5AB ชั้น 1 อาคารปรีคลินิก คณะแพทยศาสตร์ มข."
+  place: "ห้อง 7AB และ 5AB ชั้น 1 อาคารเตรียมวิทยาศาสตร์คลินิก (ปรีคลินิก) คณะแพทยศาสตร์ มข."
   seats_per_day: 40
   group_size: 20
 
-certificate_th: "สำหรับผู้เข้าอบรมออนไซต์ แยกประกาศนียบัตร PMS และ tDCS คนละฉบับ ต้องเข้าร่วมภาคทฤษฎีและภาคปฏิบัติรวมไม่น้อยกว่าร้อยละ 80 ของเวลาอบรมทั้งหมด และผ่านการประเมินทักษะภาคปฏิบัติรายบุคคล (Practical Competency Checklist)"
+certificate_th: "สำหรับผู้เข้าอบรม Workshop ออนไซต์ แยกประกาศนียบัตร PMS และ tDCS คนละฉบับ ต้องเข้าร่วมภาคทฤษฎีและภาคปฏิบัติรวมไม่น้อยกว่าร้อยละ 80 ของเวลาอบรมทั้งหมด และผ่านการประเมินทักษะภาคปฏิบัติรายบุคคล (Practical Competency Checklist)"
 
 # Ways to attend. Each day (PMS, tDCS) is booked separately.
-# morning / afternoon fill the time bar on the front page. seats is the large text.
+# morning / afternoon fill the time bar on the front page. seats and fee are the large text.
 formats:
-  - name: "ฟังบรรยายออนไซต์"
-    detail: "ภาคเช้า 08.30-12.00 น. ห้อง Hybrid 1-2 รับวันละ 100 ท่าน (รวมผู้เข้า Workshop 40 ท่าน)"
-    place: "ห้อง Hybrid 1-2 คณะแพทยศาสตร์ มข."
-    seats: "100 ท่าน"
-    morning: true
   - name: "ฟังบรรยายออนไลน์"
-    detail: "ภาคเช้า 08.30-12.00 น. ผ่าน Zoom Webinar ไม่จำกัดจำนวน"
-    place: "Zoom Webinar"
-    seats: "ไม่จำกัด"
+    detail: "ภาคเช้า 08.30-12.00 น. ผ่าน Zoom Webinar รับ 100 ท่าน ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
+    place: "Zoom Webinar ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
+    seats: "100 ท่าน"
+    fee: "ฟรี"
     morning: true
-    online: true
-  - name: "บรรยาย + Workshop ออนไซต์"
-    detail: "ทั้งวัน 08.30-16.30 น. รับวันละ 40 ท่าน แบ่งกลุ่มละ 20 ท่าน"
-    place: "คณะแพทยศาสตร์ มข. แบ่งกลุ่มละ 20 ท่าน"
+  - name: "บรรยายออนไลน์ + Workshop ออนไซต์"
+    detail: "บรรยายภาคเช้า 08.30-12.00 น. ผ่าน Zoom Webinar และ Workshop 13.00-16.30 น. ห้อง 5AB และ 7AB รับ 40 ท่านสำหรับ PMS และ 40 ท่านสำหรับ tDCS แบ่งกลุ่มละ 20 ท่าน ได้รับประกาศนียบัตรและคะแนน PTCEU เมื่อผ่านเกณฑ์"
+    place: "Workshop ห้อง 5AB และ 7AB ได้รับประกาศนียบัตรและคะแนน PTCEU เมื่อผ่านเกณฑ์"
     seats: "40 ท่าน"
+    fee: "3,500 บาท"
     morning: true
     afternoon: true
-seats_note: "จำนวนที่รับเป็นจำนวนต่อวัน ที่นั่งบรรยายออนไซต์ 100 ท่าน รวมผู้เข้า Workshop 40 ท่านแล้ว"
-prices_note: "ค่าลงทะเบียนแต่ละประเภทแตกต่างกัน"
+seats_note: "Workshop รับ 40 ท่านสำหรับ PMS และ 40 ท่านสำหรับ tDCS แบ่งกลุ่มละ 20 ท่าน"
+credit_note: "คะแนนการศึกษาต่อเนื่อง (PTCEU) อยู่ระหว่างการขอคะแนน"
 days_note: "PMS (12 ก.พ.) และ tDCS (13 ก.พ.) ลงทะเบียนแยกกัน เลือกได้วันเดียวหรือทั้งสองวัน"
 
 # Poster: put files in assets/poster/ and write the file names here.
 poster:
-  image: ""          # e.g. poster.jpg (shown on the front page)
-  pdf: ""            # e.g. poster.pdf (download button)
+  image: "pms-tdcs-2570-poster.jpg"          # e.g. poster.jpg (shown on the front page)
+  pdf: "pms-tdcs-2570-poster.pdf"            # e.g. poster.pdf (download button)
 
 registration:
   # status: soon | open | closed
   status: soon
   soon_label: "เปิดลงทะเบียน มกราคม 2570"
   url: ""            # paste the signup form link here when it is ready
-  fees_note: "ค่าลงทะเบียนและวันเปิดรับสมัครจะประกาศเร็ว ๆ นี้"
+  fees_note: "วันเปิดรับสมัครจะประกาศเร็ว ๆ นี้"
 
 venue:
-  name_th: "ชั้น 1 อาคารปรีคลินิก คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น"
-  detail_th: "บรรยายที่ห้อง Hybrid 1-2 · Workshop ที่ห้อง 7AB และ 5AB · จุดลงทะเบียนอยู่ข้างบริเวณแสดงสินค้า"
+  name_th: "ชั้น 1 อาคารเตรียมวิทยาศาสตร์คลินิก (ปรีคลินิก) คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น"
+  detail_th: "Workshop ที่ห้อง 7AB และ 5AB · จุดลงทะเบียนอยู่ข้างบริเวณแสดงสินค้า"
   map_url: "https://www.google.com/maps/search/?api=1&query=Faculty+of+Medicine+Khon+Kaen+University"
 
 sponsor_deadline_th: "บริษัทที่สนใจร่วมสนับสนุน กรุณาติดต่อคณะผู้จัดงานภายในวันที่ 10 มกราคม 2570"
 
 contact:
-  team_th: "ฝ่ายทะเบียนและประชาสัมพันธ์"
-  email: ""          # footer contact email, to be confirmed
+  name: "ผศ.ดร.อรทัย ตันกำเนิดไทย"
+  email: "torata@kku.ac.th"
+  phone: "088-5616479"
 organisers_th:
   - "กลุ่มวิจัยการกระตุ้นสมองแบบไม่รุกราน (NIBS)"
   - "สาขาวิชาสรีรวิทยา คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น"
   - "สาขาวิชากายภาพบำบัด คณะเทคนิคการแพทย์ มหาวิทยาลัยขอนแก่น"
+  - "หน่วยกายภาพบำบัด งานเวชกรรมฟื้นฟู โรงพยาบาลศรีนครินทร์ คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น"

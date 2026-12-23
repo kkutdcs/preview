@@ -1,7 +1,7 @@
-# One line per session, from the project document (18 Dec 2569, appendix 14). day: pms or tdcs.
+# One line per session, from the project document (final version, 23 Dec 2569, appendix 14). day: pms or tdcs.
 # part: am (lecture) or pm (workshop). break: true greys the row.
-- {day: pms, part: am, time: "08.00-08.30", title: "ลงทะเบียน"}
-- {day: pms, part: am, time: "08.30-08.40", title: "พิธีเปิด ชี้แจงวัตถุประสงค์การเรียนรู้และเกณฑ์การประเมินผล", speaker: "หัวหน้าสาขาวิชากายภาพบำบัด"}
+- {day: pms, part: am, time: "08.00-08.30", title: "ลงทะเบียน (ระบบออนไลน์)"}
+- {day: pms, part: am, time: "08.30-08.40", title: "พิธีเปิด ชี้แจงวัตถุประสงค์การเรียนรู้และเกณฑ์การประเมินผล", speaker: "ศ.ดร.กภ.ทวีศักดิ์ จรรยาเจริญ"}
 - {day: pms, part: am, time: "08.40-09.00", title: "Introduction to Noninvasive Neuromodulation in Clinical & Physical Therapy Practice", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
 - {day: pms, part: am, time: "09.00-10.00", title: "Physiological Basis, Physics and Equipment of PMS, Indications, Contraindications and Safety Screening", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
 - {day: pms, part: am, time: "10.00-10.30", title: "Therapeutic Parameters and Therapeutic Effects", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
@@ -15,7 +15,7 @@
 - {day: pms, part: pm, time: "14.45-16.00", title: "รอบที่ 2: สลับกลุ่ม", speaker: "7AB: อ.พญ.นันทพร จิตพิมลมาศ · 5AB: ผศ.ดร.กภ.ภครตี ชัยวัฒน์"}
 - {day: pms, part: pm, time: "16.00-16.30", title: "Case-Based Discussion, Clinical Reasoning & Practical Competency Check", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
 
-- {day: tdcs, part: am, time: "08.00-08.30", title: "ลงทะเบียน"}
+- {day: tdcs, part: am, time: "08.00-08.30", title: "ลงทะเบียน (ระบบออนไลน์)"}
 - {day: tdcs, part: am, time: "08.30-09.30", title: "Basic Principles of tDCS, Adverse Events and Safety", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
 - {day: tdcs, part: am, time: "09.30-10.00", title: "Neuronal Plasticity and Role of tDCS Combined with Neurorehabilitation in Post-Stroke", speaker: "ผศ.ดร.กภ.เบญจพร เอนกแสน"}
 - {day: tdcs, part: am, time: "10.00-10.10", title: "พัก", break: true}

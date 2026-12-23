@@ -137,11 +137,11 @@ h2{font-size:clamp(28px,3.2vw,38px);line-height:1.25;margin:0;color:var(--brand)
 
 /* Venue */
 .venue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;align-items:center}
-.map{margin:0;display:grid;grid-template-columns:1fr 1.5fr 1fr 1.5fr 1fr 1.2fr .5fr 1.5fr;gap:8px;font-size:15px;line-height:1.35;text-align:center}
+.map{margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;font-size:15px;line-height:1.35;text-align:center}
 .map div{border-radius:8px;padding:12px 4px;background:var(--soft);min-height:84px;display:grid;place-content:center}
 .map .hot{background:var(--brand);color:#fff;font-weight:600}
 .map .wide4{grid-column:span 4}.map .wide2{grid-column:span 2}
-.map .walk{grid-row:1/3;grid-column:7;padding:4px 0;color:var(--muted)}.map .walk span{writing-mode:vertical-rl}.map small{font-weight:400;font-size:.82em}
+.map small{font-weight:400;font-size:.82em}
 .map figcaption{grid-column:1/-1;text-align:left;color:var(--muted)}
 
 /* Sponsors */
@@ -206,7 +206,7 @@ footer .legal{margin-top:28px;font-size:15px}
   .dayplan li.brk{padding-inline:4px}
   .ways .seats{font-size:22px}
   .bar i{font-size:14px;height:46px}
-  .map{font-size:13px;gap:4px;grid-template-columns:1fr 1.6fr 1fr 1.6fr 1fr 1.2fr .6fr 1.5fr}.map div{min-height:66px;padding:8px 1px}
+  .map{font-size:13px;gap:5px;grid-template-columns:1fr 1.6fr 1fr 1.6fr 1fr 1.1fr}.map div{min-height:66px;padding:8px 1px}
   .brand{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow>*{animation:none}}
@@ -236,3 +236,10 @@ form .row{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(m
 .prose h2:first-child{margin-top:0}
 .todo{background:#fff4d6;border-left:4px solid #d9a400;padding:8px 12px}
 .who span{display:inline-block}
+.ways .seats small{display:block;font-weight:400}
+.sub-h{margin:40px 0 0;font-size:22px;color:var(--brand)}
+.people.assist{grid-template-columns:repeat(4,1fr)}
+.people.assist b{margin-top:0}
+@media (max-width:1000px){.people.assist{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.people.assist{grid-template-columns:1fr}.people.assist li{display:block}}
+.ways b span{white-space:nowrap}

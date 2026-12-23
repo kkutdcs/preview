@@ -17,17 +17,17 @@ title: ลงทะเบียน
     <h2>ขั้นตอน</h2><p class="en">How to register</p>
     <ol class="steps">
       <li>กรอกแบบฟอร์มลงทะเบียนออนไลน์</li>
-      <li>โอนค่าลงทะเบียนเข้าบัญชีมหาวิทยาลัยขอนแก่น และแนบสลิป</li>
+      <li>ผู้เข้า Workshop โอนค่าลงทะเบียนเข้าบัญชีเงินรายได้มหาวิทยาลัยขอนแก่น (คณะแพทยศาสตร์) และแนบสลิป</li>
       <li>รับอีเมลยืนยันพร้อม QR code สำหรับเช็คอิน</li>
-      <li>รับแผนที่ หรือลิงก์ Zoom สำหรับผู้เข้าร่วมออนไลน์ 3-5 วันก่อนงาน</li>
+      <li>รับลิงก์ Zoom และแผนที่สำหรับผู้เข้า Workshop 3-5 วันก่อนงาน</li>
       <li>สามารถขอใบเสร็จรับเงินเพื่อเบิกจากต้นสังกัดได้</li>
     </ol>
   </div>
   <div>
     <h2>ประเภทการเข้าร่วม</h2><p class="en">Formats</p>
-    {% for f in s.formats %}<div class="card" style="margin-bottom:12px"><b>{{ f.name }}</b><br><span class="muted">{{ f.detail }}</span></div>{% endfor %}
+    {% for f in s.formats %}<div class="card" style="margin-bottom:12px"><b>{{ f.name }} · {{ f.fee }}</b><br><span class="muted">{{ f.detail }}</span></div>{% endfor %}
     <p><b>{{ s.days_note }}</b></p>
-    <p class="muted">{{ s.prices_note }}</p>
+    <p class="muted">{{ s.credit_note }}</p>
     <p class="muted">{{ s.registration.fees_note }} ระบบจะปิดรับอัตโนมัติเมื่อที่นั่งเต็ม</p>
   </div>
 </div></section>

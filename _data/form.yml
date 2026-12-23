@@ -1,11 +1,10 @@
 # Signup form options (dummy form on the test site). From registration DB v3, sheet 9_Form_Fields and 11_Lists.
 tickets:
   - {code: none, label: "ไม่เข้าร่วมวันนี้", fee: ""}
-  - {code: ONL, label: "ฟังบรรยายออนไลน์ (ภาคเช้า, Zoom)", fee: "TBD", onsite: false}
-  - {code: ONS, label: "ฟังบรรยายออนไซต์ (ภาคเช้า, ห้อง Hybrid 1-2)", fee: "TBD", onsite: true}
-  - {code: WKS, label: "บรรยายออนไซต์ + Workshop (ทั้งวัน)", fee: "TBD", onsite: true}
+  - {code: ONL, label: "ฟังบรรยายออนไลน์ (ภาคเช้า, Zoom)", fee: "ฟรี", onsite: false}
+  - {code: WKS, label: "บรรยายออนไลน์ + Workshop ออนไซต์ (ทั้งวัน)", fee: "3,500 บาท", onsite: true}
 titles: ["ศ.", "รศ.", "ผศ.", "อ.", "ดร.", "นพ.", "พญ.", "นาย", "นาง", "นางสาว"]
 professions: ["แพทย์", "แพทย์ประจำบ้าน", "พยาบาล", "นักกายภาพบำบัด", "นักกิจกรรมบำบัด", "นักจิตวิทยา", "นักวิทยาศาสตร์/นักวิจัย", "อาจารย์", "นักศึกษา", "อื่น ๆ"]
 councils: ["แพทยสภา (CME)", "สภากายภาพบำบัด (CEU)", "สภาการพยาบาล (CNEU)", "อื่น ๆ", "ไม่ขอหน่วยกิต"]
 diets: ["ปกติ", "มังสวิรัติ", "อิสลาม (Halal)", "เจ", "อื่น ๆ"]
-pay_to: "บัญชีเงินรายได้ มหาวิทยาลัยขอนแก่น ธนาคารไทยพาณิชย์ (SCB) เลขที่ 551-3-02668-4"
+pay_to: "เงินรายได้มหาวิทยาลัยขอนแก่น (คณะแพทยศาสตร์) ธนาคารไทยพาณิชย์ (SCB) เลขที่ 551-3-02668-4"

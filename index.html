@@ -27,7 +27,7 @@ layout: default
 <section id="about"><div class="wrap about">
   <div class="text">
     <h2>เกี่ยวกับโครงการ</h2><p class="en">About the programme</p>
-    <p>การอบรม 2 วัน ว่าด้วยการกระตุ้นระบบประสาทแบบไม่รุกราน ช่วงเช้าเป็นการบรรยายภาคทฤษฎีที่คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น และถ่ายทอดสดผ่าน Zoom Webinar ช่วงบ่ายเป็นการฝึกปฏิบัติในกลุ่มย่อยกับวิทยากร</p>
+    <p>การอบรม 2 วัน ว่าด้วยการกระตุ้นระบบประสาทแบบไม่รุกราน ช่วงเช้าเป็นการบรรยายภาคทฤษฎีออนไลน์ผ่าน Zoom Webinar ช่วงบ่ายเป็นการฝึกปฏิบัติในกลุ่มย่อยกับวิทยากรที่คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น</p>
     <dl>
       <div><dt>เหมาะสำหรับ</dt><dd>{{ s.audience_th }}</dd></div>
       <div><dt>ประกาศนียบัตร</dt><dd>{{ s.certificate_th }}</dd></div>
@@ -47,14 +47,14 @@ layout: default
     <li class="axis" aria-hidden="true"><span></span><div class="bar"><span><em style="font-style:normal">08.30</em><em style="font-style:normal">12.00</em></span><span></span><span><em style="font-style:normal">13.00</em><em style="font-style:normal">16.30</em></span></div><span></span></li>
     {% for f in s.formats %}
     <li>
-      <div><b>{{ f.name }}</b><small>{{ f.place }}</small></div>
-      <div class="bar">{% if f.morning %}<i class="am{% if f.online %} online{% endif %}">บรรยาย</i>{% endif %}<span></span>{% if f.afternoon %}<i class="pm">Workshop</i>{% endif %}</div>
-      <div class="seats">{{ f.seats }}</div>
+      <div><b>{% assign n = f.name | split: " " %}{% for w in n %}<span>{{ w }}</span> {% endfor %}</b><small>{{ f.place }}</small></div>
+      <div class="bar">{% if f.morning %}<i class="am online">ออนไลน์</i>{% endif %}<span></span>{% if f.afternoon %}<i class="pm">Workshop</i>{% endif %}</div>
+      <div class="seats">{{ f.fee }}<small>{{ f.seats }}</small></div>
     </li>
     {% endfor %}
   </ul>
   <p class="waynote">{{ s.days_note }}</p>
-  <p class="muted" style="margin:4px 0 0">{{ s.seats_note }} {{ s.prices_note }}</p>
+  <p class="muted" style="margin:4px 0 0">{{ s.seats_note }}<br>{{ s.credit_note }}</p>
 </div></section>
 
 <div class="topics" id="topics">
@@ -85,6 +85,12 @@ layout: default
     </li>
     {% endfor %}
   </ul>
+  <h3 class="sub-h">ผู้ช่วยวิทยากร</h3><p class="en">Workshop assistants</p>
+  <ul class="people assist">
+    {% for p in site.data.assistants %}
+    <li class="{{ p.day }}"><b>{% assign n = p.name | split: " " %}{% for w in n %}<span>{{ w }}</span> {% endfor %}</b><span class="role">{{ p.role }}</span></li>
+    {% endfor %}
+  </ul>
 </div></section>
 
 <section id="register-cta" class="band"><div class="wrap">
@@ -99,7 +105,7 @@ layout: default
     <a class="btn dark" href="{{ s.venue.map_url }}" target="_blank" rel="noopener">เปิดใน Google Maps</a>
   </div>
   <figure class="map">
-    <div>8AB</div><div class="hot">7AB<br><small>Workshop</small></div><div>6AB</div><div class="hot">5AB<br><small>Workshop</small></div><div>4AB</div><div>หน่วยอาคาร</div><div class="walk"><span>ทางเดินหลัก</span></div><div class="hot">Hybrid 1-2<br><small>บรรยาย</small></div>
+    <div>8AB</div><div class="hot">7AB<br><small>Workshop</small></div><div>6AB</div><div class="hot">5AB<br><small>Workshop</small></div><div>4AB</div><div>หน่วยอาคาร</div>
     <div class="wide4">บริเวณแสดงสินค้า</div><div class="hot wide2">จุดลงทะเบียน</div>
     <figcaption>แผนผังโดยสังเขป ชั้น 1 อาคารปรีคลินิก</figcaption>
   </figure>
