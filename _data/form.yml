@@ -1,5 +1,5 @@
 # Signup form. The form posts to the Apps Script in apps-script/Code.gs (see README).
-api: ""
+api: "https://script.google.com/macros/s/AKfycbzzVTex9q0Jiuo2vftAFq3GPnNI1lYo2tdvs7rOB3xuTrwNoaKNjJEFHJ3_l_Vk13yt/exec"
 tickets:   # one choice, covers both days. code must match TICKETS in apps-script/Code.gs
   - {code: LEC, label: "ฟังบรรยาย (PMS + tDCS)", fee: "ฟรี"}
   - {code: WKS, label: "บรรยาย + Workshop ออนไซต์ (PMS + tDCS)", fee: "3,500 บาท"}
