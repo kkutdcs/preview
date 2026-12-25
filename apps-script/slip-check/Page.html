@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<base target="_blank">
+<style>
+  :root{--ink:#10292e;--soft:#52686d;--line:#d5dfe1;--teal:#0b6b78;--bad:#a33a1f;--ok:#1c7a45}
+  *{box-sizing:border-box} body{margin:0;background:#f3f6f6;color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai","Noto Sans Thai",sans-serif}
+  main{max-width:1040px;margin:0 auto;padding:20px 16px 60px} h1{font-size:22px;margin:0 0 4px} .soft{color:var(--soft);margin:0}
+  article{background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:18px;padding:16px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px}
+  .slip{background:#eef2f2;border-radius:6px;min-height:220px;display:grid;place-items:center;align-self:start} .slip img{max-width:100%;max-height:640px;display:block} .slip iframe{width:100%;height:520px;border:0}
+  h2{font-size:18px;margin:0} dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0} dt{color:var(--soft)} dd{margin:0;overflow-wrap:anywhere}
+  ul{list-style:none;margin:12px 0;padding:12px 0 0;border-top:1px solid var(--line)} li{padding:2px 0 2px 26px;position:relative;overflow-wrap:anywhere}
+  li:before{position:absolute;left:2px;font-weight:700} .ok:before{content:"✓";color:var(--ok)} .warn{color:var(--bad);font-weight:600} .warn:before{content:"!"} .unknown{color:var(--soft)} .unknown:before{content:"?"}
+  button{font:inherit;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer;margin:0 8px 8px 0}
+  button.main{background:var(--teal);color:#fff} button:disabled{opacity:.5;cursor:default} button:focus-visible,a:focus-visible{outline:3px solid #7cc4cd;outline-offset:2px}
+  a{color:var(--teal)} .msg{min-height:1.6em;margin:4px 0 0}
+  @media(max-width:720px){article{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>ตรวจสลิปค่าลงทะเบียน</h1>
+  <p class="soft">ผลตรวจอัตโนมัติเป็นเพียงข้อมูลช่วยตรวจ กดยืนยันเมื่อการเงินเห็นยอดเข้าบัญชีแล้วเท่านั้น</p>
+  <p id="state" role="status">กำลังโหลดรายการ</p>
+  <div id="list"></div>
+</main>
+<?!= include_('jsQR') ?>
+<script>
+var ERR = { changed: 'รายการนี้มีการเปลี่ยนแปลงแล้ว กรุณาโหลดหน้าใหม่', sent: 'ส่งอีเมลถึงผู้ลงทะเบียนแล้ว ย้อนกลับไม่ได้', no_access: 'บัญชีนี้ไม่มีสิทธิ์', busy: 'ระบบไม่ว่าง กรุณาลองใหม่' };
+function call(fn) {
+  var args = [].slice.call(arguments, 1);
+  return new Promise(function (ok, no) {
+    var run = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) {
+      var k = Object.keys(ERR).filter(function (x) { return String(e.message).indexOf(x) >= 0; })[0];
+      no(new Error(k ? ERR[k] : 'เกิดข้อผิดพลาด กรุณาลองใหม่'));
+    });
+    run[fn].apply(run, args);
+  });
+}
+function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+
+function readQr(img) {
+  var w = img.naturalWidth, h = img.naturalHeight, c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
+  // the whole picture at three sizes, then each corner enlarged, where banks print the QR
+  var views = [1600, 1000, 600].map(function (s) { return [0, 0, w, h, Math.min(1, s / Math.max(w, h))]; });
+  [[.5, .5], [0, .5], [.5, 0], [0, 0]].forEach(function (p) { views.push([p[0] * w, p[1] * h, w / 2, h / 2, Math.min(3, 1000 / Math.max(w / 2, h / 2))]); });
+  for (var i = 0; i < views.length; i++) {
+    var v = views[i];
+    c.width = Math.max(1, Math.round(v[2] * v[4])); c.height = Math.max(1, Math.round(v[3] * v[4]));
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, v[0], v[1], v[2], v[3], 0, 0, c.width, c.height);
+    var q = jsQR(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+    if (q && q.data) return q.data;
+  }
+  return '';
+}
+
+function showChecks(ul, checks) {
+  ul.textContent = '';
+  checks.forEach(function (c) { ul.appendChild(el('li', c.text, c.state)); });
+}
+
+function card(r) {
+  var a = el('article'), left = el('div', 'กำลังโหลดสลิป', 'slip'), right = el('div'), dl = el('dl'), ul = el('ul');
+  right.appendChild(el('h2', r.id + ' ' + r.name));
+  [['หน่วยงาน', r.org], ['ค่าลงทะเบียน', r.fee.toLocaleString('en-US') + ' บาท'], ['ชื่อบนใบเสร็จ', r.receipt], ['ลงทะเบียนเมื่อ', r.registered], ['ส่งสลิปเมื่อ', r.uploaded]]
+    .forEach(function (x) { dl.appendChild(el('dt', x[0])); dl.appendChild(el('dd', x[1] || '-')); });
+  right.appendChild(dl);
+  ul.appendChild(el('li', 'กำลังตรวจสลิป', 'unknown'));
+  right.appendChild(ul);
+  var paid = el('button', 'ยืนยันว่าชำระแล้ว', 'main'), bad = el('button', 'สลิปมีปัญหา'), back = el('button', 'ย้อนกลับ'), msg = el('p', '', 'msg'), open = el('a', 'เปิดไฟล์สลิปใน Drive');
+  open.href = r.url; open.rel = 'noopener'; back.hidden = true; msg.setAttribute('role', 'status');
+  [paid, bad, back, msg, open].forEach(function (x) { right.appendChild(x); });
+  function busy(on) { paid.disabled = bad.disabled = back.disabled = on; }
+  function choose(result, text) {
+    busy(true); msg.textContent = 'กำลังบันทึก';
+    call('decide', r.id, r.file, result).then(function () { paid.hidden = bad.hidden = true; back.hidden = false; msg.textContent = text; },
+      function (e) { msg.textContent = e.message; }).then(function () { busy(false); });
+  }
+  paid.onclick = function () { choose('Paid', 'บันทึกแล้ว ระบบจะส่งอีเมลยืนยันพร้อม QR code ภายในประมาณ 10 นาที'); };
+  bad.onclick = function () { choose('Slip problem', 'บันทึกแล้ว ระบบจะขอสลิปใหม่จากผู้ลงทะเบียนภายในประมาณ 10 นาที'); };
+  back.onclick = function () {
+    busy(true);
+    call('undo', r.id, r.file).then(function () { paid.hidden = bad.hidden = false; back.hidden = true; msg.textContent = 'ย้อนกลับแล้ว'; },
+      function (e) { msg.textContent = e.message; }).then(function () { busy(false); });
+  };
+  a.appendChild(left); a.appendChild(right);
+  a.load = function () {
+    return call('getSlip', r.id, r.file).then(function (s) {
+      var url = 'data:' + s.mime + ';base64,' + s.data;
+      if (s.mime === 'application/pdf') {
+        left.textContent = 'สลิปเป็นไฟล์ PDF กรุณาเปิดจากลิงก์ใน Drive';
+        return '';
+      }
+      return new Promise(function (ok) {
+        var img = new Image();
+        img.alt = 'สลิปของ ' + r.id;
+        img.onload = function () { left.textContent = ''; left.appendChild(img); ok(readQr(img)); };
+        img.onerror = function () { left.textContent = 'แสดงภาพไม่ได้ กรุณาเปิดจากลิงก์ใน Drive'; ok(''); };
+        img.src = url;
+      });
+    }).then(function (qr) { return r.checks || call('checkSlip', r.id, r.file, qr); })
+      .then(function (c) { showChecks(ul, c); })
+      .catch(function (e) { ul.textContent = ''; ul.appendChild(el('li', e.message, 'warn')); });
+  };
+  return a;
+}
+
+call('listWaiting').then(function (rows) {
+  document.getElementById('state').textContent = rows.length ? 'รอตรวจ ' + rows.length + ' รายการ' : 'ไม่มีสลิปรอตรวจ';
+  var cards = rows.map(card);
+  cards.forEach(function (c) { document.getElementById('list').appendChild(c); });
+  cards.reduce(function (p, c) { return p.then(c.load); }, Promise.resolve());   // one at a time, oldest first
+}, function (e) { document.getElementById('state').textContent = e.message; });
+</script>
+</body>
+</html>
