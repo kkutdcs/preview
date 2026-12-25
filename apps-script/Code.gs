@@ -264,7 +264,7 @@ function mail_(tab, r, key) {
 function message_(r, key) {
   var workshop = r['Ticket type'] === TICKETS.WKS.name;
   var ticket = workshop ? TICKETS.WKS.th : TICKETS.LEC.th;
-  var fee = Number(r.Fee).toLocaleString('en-US') + ' บาท';
+  var fee = baht_(r.Fee);
   var link = SITE + '/register/pay/?id=' + encodeURIComponent(r.RegID);
   var until = thaiDate_(r['Hold until']);
   var pay = ['ค่าลงทะเบียน ' + fee, 'โอนเข้า ' + ACCOUNT_TH, 'แนบสลิปที่ ' + link];
@@ -312,6 +312,8 @@ function message_(r, key) {
   };
 }
 
+function baht_(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ',') + ' บาท'; }
+
 /** Runs every Monday morning: asks for the waiting slips to be checked, copied to the script owner. */
 function everyMonday() {
   var set = settings_(), rows = table_().rows, owner = Session.getEffectiveUser().getEmail();
@@ -321,15 +323,15 @@ function everyMonday() {
   if (!sameEmail_(to, owner)) opt.cc = owner;
   MailApp.sendEmail(to, 'รบกวนตรวจสอบสลิปค่าลงทะเบียน ' + wait.length + ' รายการ | PMS & tDCS', [
     'เรียน ' + set.digest_name, '',
-    'รบกวนช่วยตรวจสอบสลิปค่าลงทะเบียน Workshop ' + wait.length + ' รายการ ครับ',
-    'ยอดที่ต้องโอน ' + TICKETS.WKS.fee.toLocaleString('en-US') + ' บาท เข้าบัญชี ' + ACCOUNT_TH, '',
+    'รบกวนช่วยตรวจสอบสลิปค่าลงทะเบียน Workshop ' + wait.length + ' รายการ ว่ายอดเงินและบัญชีปลายทางถูกต้อง',
+    'บัญชี: ' + ACCOUNT_TH, '',
     wait.map(function (r, i) {
-      return (i + 1) + '. ' + r.RegID + ' ' + r.Name + (/^Same file as/.test(r['Slip check']) ? ' (ไฟล์สลิปซ้ำกับ ' + String(r['Slip check']).slice(13) + ')' : '') + '\n' + r.Slip;
+      return (i + 1) + '. ' + r.RegID + ' ' + r.Name + ' ' + baht_(r.Fee) + (r['Slip check'] ? ' (ไฟล์สลิปซ้ำกับ ' + String(r['Slip check']).slice(13) + ')' : '') + '\n' + r.Slip;
     }).join('\n\n'), '',
-    'วิธีบันทึกผล: เปิดตาราง แท็บ Participants แล้วเลือกในช่อง Payment ของรายการนั้น',
-    '- Paid เมื่อยอดเงินถูกต้อง ระบบจะส่งอีเมลยืนยันพร้อม QR code ให้ผู้ลงทะเบียน',
-    '- Slip problem เมื่อสลิปไม่ถูกต้อง ระบบจะขอสลิปใหม่จากผู้ลงทะเบียน',
-    SpreadsheetApp.openById(prop_('SHEET_ID')).getUrl(), '',
+    'ตรวจแล้วตอบกลับอีเมลนี้ได้เลย โดยใช้หมายเลขหน้ารายการ เช่น',
+    'ถูกต้อง 1, 2',
+    'ไม่ถูกต้อง 3',
+    'หรือตอบว่า ถูกต้องทั้งหมด', '',
     'อีเมลนี้ส่งอัตโนมัติจากระบบลงทะเบียนทุกวันจันทร์ เฉพาะเมื่อมีสลิปรอตรวจ', '',
     'ขอแสดงความนับถือ', 'ปาณัสม์'
   ].join('\n'), opt);
