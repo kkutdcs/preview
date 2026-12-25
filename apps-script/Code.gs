@@ -25,7 +25,7 @@ var CONTACT_TH = 'ผศ.ดร.อรทัย ตันกำเนิดไ�
 var MAX_SLIP_BYTES = 6 * 1024 * 1024;
 
 var TICKETS = {
-  LEC: { name: 'Lecture', th: 'ฟังบรรยาย (PMS + tDCS)', fee: 0, seats: 'lecture_seats' },
+  LEC: { name: 'Lecture', th: 'ฟังบรรยายออนไลน์ผ่าน Zoom (PMS + tDCS)', fee: 0, seats: 'lecture_seats' },
   WKS: { name: 'Lecture + Workshop', th: 'บรรยาย + Workshop ออนไซต์ (PMS + tDCS)', fee: 3500, seats: 'workshop_seats' }
 };
 
@@ -253,7 +253,7 @@ function forget_(r, keys) {
 function mail_(tab, r, key) {
   if (MailApp.getRemainingDailyQuota() < 1) throw new Error('Daily email limit reached');
   var m = message_(r, key), opt = { name: SENDER, htmlBody: m.html };
-  if (key === 'confirmed') opt.inlineImages = { qr: Utilities.newBlob(qrPng_(r.RegID), 'image/png', r.RegID + '.png') };
+  if (/"cid:qr"/.test(m.html)) opt.inlineImages = { qr: Utilities.newBlob(qrPng_(r.RegID), 'image/png', r.RegID + '.png') };
   MailApp.sendEmail(r.Email, m.subject, m.text, opt);
   forget_(r, [key]);
   r['Emails sent'] = (r['Emails sent'] + ' ' + key).trim();
@@ -271,12 +271,17 @@ function message_(r, key) {
   var subject, lines;
   if (key === 'confirmed') {
     subject = 'ยืนยันการลงทะเบียน';
-    lines = ['การลงทะเบียนของท่านเรียบร้อยแล้ว', 'ประเภท: ' + ticket,
-      'วันที่ 12-13 กุมภาพันธ์ 2570 บรรยาย 08.30-12.00 น.' + (workshop ? ' Workshop 13.00-16.30 น.' : ''),
-      'สถานที่ ห้อง 5AB และ 7AB ชั้น 1 อาคารเตรียมวิทยาศาสตร์คลินิก (ปรีคลินิก) คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น' + (workshop ? '' : ' หรือผ่าน Zoom Webinar'),
+    lines = ['การลงทะเบียนของท่านเรียบร้อยแล้ว', 'ประเภท: ' + ticket];
+    if (!workshop) lines.push('วันที่ 12-13 กุมภาพันธ์ 2570 เวลา 08.30-12.00 น.',     // free lecture: Zoom only, so no room, map or QR code
+      'การบรรยายจัดออนไลน์ผ่าน Zoom Webinar เท่านั้น ไม่มีที่นั่งในห้องบรรยาย', '',
+      'รหัสลงทะเบียน ' + r.RegID, 'ลิงก์ Zoom จะส่งให้ทางอีเมล 3-5 วันก่อนงาน');
+    else lines.push('วันที่ 12-13 กุมภาพันธ์ 2570',
+      'บรรยาย 08.30-12.00 น. เลือกเข้าฟังที่ห้อง Hybrid 1-2 หรือผ่าน Zoom Webinar',
+      'Workshop 13.00-16.30 น. ที่ห้อง 5AB และ 7AB',
+      'สถานที่ ชั้น 1 อาคารเตรียมวิทยาศาสตร์คลินิก (ปรีคลินิก) คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น',
       '', 'กรุณาแสดง QR code นี้เมื่อเช็คอินในวันงาน', '[QR]',
       'รหัสลงทะเบียน ' + r.RegID + ' / PIN ' + r.PIN + ' ใช้แทนได้หากเปิด QR code ไม่ได้', '',
-      'ลิงก์ Zoom และแผนที่จะส่งให้ทางอีเมล 3-5 วันก่อนงาน'];
+      'ลิงก์ Zoom และแผนที่จะส่งให้ทางอีเมล 3-5 วันก่อนงาน');
     if (Number(r.Fee) && r.Payment === 'Paid') lines.push(receipt);
   } else if (key === 'pending') {
     subject = 'ได้รับการลงทะเบียนแล้ว กรุณาชำระเงินภายใน ' + until;

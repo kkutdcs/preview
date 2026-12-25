@@ -41,10 +41,11 @@ const wks = x => lec({ ticket: 'WKS', rcpt_name: 'สมชาย', rcpt_addr: '
 const slip = (s = 'a') => ({ data: Buffer.from('\x89PNG\r\n\x1a\n' + s, 'latin1').toString('base64') });
 const keys = w => w.rows().map(r => r['Emails sent']);
 
-test('lecture is confirmed at once with a QR email', () => {
+test('lecture is confirmed at once: Zoom only, no room, map or QR', () => {
   const w = world(), r = w.post(lec());
   assert.equal(r.state, 'confirmed'); assert.equal(w.mails.length, 1);
-  assert.ok(w.mails[0].inlineImages.qr.bytes.length > 500); assert.match(w.mails[0].text, new RegExp(r.id));
+  assert.equal(w.mails[0].inlineImages, undefined); assert.match(w.mails[0].text, new RegExp(r.id));
+  assert.match(w.mails[0].text, /Zoom Webinar เท่านั้น/); assert.doesNotMatch(w.mails[0].htmlBody, /5AB|Hybrid|แผนที่|QR|PIN/);
   assert.doesNotMatch(w.mails[0].text, /ใบเสร็จ/);
   w.tick(); assert.equal(w.mails.length, 1);
   assert.equal(w.get().left.LEC, 59);
@@ -58,6 +59,7 @@ test('workshop: pending, slip, staff marks Paid, QR goes out once', () => {
   assert.equal(w.rows()[0].Payment, 'Slip to check'); w.days(30); w.tick(); assert.equal(w.rows()[0].Payment, 'Slip to check');
   w.set(r.id, 'Payment', 'Paid'); w.tick(); w.tick();
   assert.deepEqual(keys(w), ['pending slip confirmed']); assert.match(w.mails[2].text, /ใบเสร็จรับเงินจะมอบให้ในวันงาน/);
+  assert.ok(w.mails[2].inlineImages.qr.bytes.length > 500); assert.match(w.mails[2].text, /Hybrid 1-2[^]*5AB[^]*PIN[^]*แผนที่/);
   assert.equal(w.post({ action: 'slip', id: r.id, email: b.email, slip: slip() }).error, 'already_paid');
 });
 test('unpaid place: reminder on day 5, released on day 7, seat opens, late slip takes it back', () => {
