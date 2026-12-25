@@ -19,7 +19,7 @@ title: แบบฟอร์มลงทะเบียน
     <p class="muted">ลงทะเบียนครั้งเดียวสำหรับทั้งสองวัน {{ s.dates_th }}</p>
     {% for t in f.tickets %}
     <label class="opt"><input type="radio" name="ticket" value="{{ t.code }}">
-      <span>{{ t.label }}<br><small class="muted" data-left="{{ t.code }}"></small></span><em>{{ t.fee }}</em></label>
+      <span>{{ t.label }}<br>{% if t.note %}<small class="muted">{{ t.note }}</small>{% endif %}<small class="muted" data-left="{{ t.code }}"></small></span><em>{{ t.fee }}</em></label>
     {% endfor %}
   </fieldset>
 

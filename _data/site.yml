@@ -12,7 +12,7 @@ audience_th: "นักกายภาพบำบัด พยาบาลว�
 theory:
   time: "08.30-12.00 น."
   place: "ฟังบรรยายฟรีผ่าน Zoom Webinar เท่านั้น ผู้เข้า Workshop เลือกเข้าฟังที่ห้อง Hybrid 1-2 หรือผ่าน Zoom (รับรวม 100 ท่าน)"
-  place_short: "ผ่าน Zoom Webinar หรือที่ห้อง Hybrid 1-2 (เฉพาะผู้เข้า Workshop)"
+  place_short: "บรรยายผ่าน Zoom Webinar หรือที่ห้อง Hybrid 1-2 (เฉพาะผู้เข้า Workshop)"
 workshop:
   time: "13.00-16.30 น."
   place: "ห้อง 7AB และ 5AB ชั้น 1 อาคารเตรียมวิทยาศาสตร์คลินิก (ปรีคลินิก) คณะแพทยศาสตร์ มข."
@@ -25,8 +25,8 @@ certificate_th: "สำหรับผู้เข้าอบรม Workshop �
 # morning / afternoon fill the time bar on the front page. seats and fee are the large text.
 formats:
   - name: "ฟังบรรยาย ออนไลน์"
-    detail: "PMS และ tDCS ทั้งสองวัน ภาคเช้า 08.30-12.00 น. ออนไลน์ผ่าน Zoom Webinar เท่านั้น รับ 60 ท่าน ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
-    place: "ออนไลน์ผ่าน Zoom Webinar เท่านั้น ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
+    detail: "PMS และ tDCS ทั้งสองวัน บรรยาย 08.30-12.00 น. และ lunch symposium 12.00-13.00 น. ออนไลน์ผ่าน Zoom Webinar เท่านั้น รับ 60 ท่าน ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
+    place: "ออนไลน์ผ่าน Zoom Webinar เท่านั้น รวม lunch symposium 12.00-13.00 น. ไม่ได้รับประกาศนียบัตรและคะแนน PTCEU"
     seats: "60 ท่าน"
     fee: "ฟรี"
     morning: true
