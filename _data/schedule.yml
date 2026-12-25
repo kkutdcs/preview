@@ -8,7 +8,7 @@
 - {day: pms, part: am, time: "10.30-10.40", title: "พัก", break: true}
 - {day: pms, part: am, time: "10.40-11.40", title: "Therapeutic Effects and Clinical Use in Sarcopenia and Muscle Strengthening, Disease-Specific PMS Protocols", speaker: "ผศ.ดร.กภ.ภครตี ชัยวัฒน์"}
 - {day: pms, part: am, time: "11.40-12.00", title: "Panel Discussion และถาม-ตอบ", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์, อ.พญ.นันทพร จิตพิมลมาศ, ผศ.ดร.กภ.ภครตี ชัยวัฒน์"}
-- {day: pms, part: am, time: "12.00-13.00", title: "Lunch symposium: Emsculpt Neo Role in Muscle Build Up · พักรับประทานอาหารกลางวัน"}
+- {day: pms, part: am, time: "12.00-13.00", title: "Lunch symposium (ออนไซต์หรือผ่าน Zoom) · พักรับประทานอาหารกลางวัน"}
 - {day: pms, part: pm, time: "13.00-13.30", title: "Laboratory Recap & Safety Checklist", speaker: "อ.พญ.นันทพร จิตพิมลมาศ"}
 - {day: pms, part: pm, time: "13.30-14.30", title: "รอบที่ 1: กลุ่ม 1 PMS in neuropathic and musculoskeletal pain (7AB) · กลุ่ม 2 PMS in elderly (5AB)", speaker: "7AB: อ.พญ.นันทพร จิตพิมลมาศ · 5AB: ผศ.ดร.กภ.ภครตี ชัยวัฒน์"}
 - {day: pms, part: pm, time: "14.30-14.45", title: "พักรับประทานอาหารว่าง", break: true}
@@ -22,7 +22,7 @@
 - {day: tdcs, part: am, time: "10.10-11.10", title: "Clinical Guidelines, Indications, Parameters and Safety of tDCS in Neurorehabilitation, Clinical Pitfalls and Risk Management", speaker: "รศ.ดร.กภ.วนาลี กล่อมใจ"}
 - {day: tdcs, part: am, time: "11.10-11.40", title: "Role of tDCS Combined with Rehabilitation in Pediatric and Geriatric Populations", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
 - {day: tdcs, part: am, time: "11.40-12.00", title: "Panel Discussion และถาม-ตอบ", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์, รศ.ดร.กภ.วนาลี กล่อมใจ, ผศ.ดร.กภ.เบญจพร เอนกแสน"}
-- {day: tdcs, part: am, time: "12.00-13.00", title: "Lunch symposium: Emsculpt Neo Role in Muscle Build Up · พักรับประทานอาหารกลางวัน"}
+- {day: tdcs, part: am, time: "12.00-13.00", title: "Lunch symposium (ออนไซต์หรือผ่าน Zoom) · พักรับประทานอาหารกลางวัน"}
 - {day: tdcs, part: pm, time: "13.00-13.30", title: "Laboratory Recap & Safety Procedures", speaker: "ศ.พญ.ภารดี เอื้อวิชญาแพทย์"}
 - {day: tdcs, part: pm, time: "13.30-14.30", title: "รอบที่ 1: กลุ่ม 1 tDCS in neurocognitive function (7AB) · กลุ่ม 2 tDCS in neurorehabilitation (5AB)", speaker: "7AB: ศ.พญ.ภารดี เอื้อวิชญาแพทย์ · 5AB: รศ.ดร.กภ.วนาลี กล่อมใจ, ผศ.ดร.กภ.เบญจพร เอนกแสน"}
 - {day: tdcs, part: pm, time: "14.30-14.45", title: "พักรับประทานอาหารว่าง", break: true}

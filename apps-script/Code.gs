@@ -274,7 +274,7 @@ function message_(r, key) {
     lines = ['การลงทะเบียนของท่านเรียบร้อยแล้ว', 'ประเภท: ' + ticket];
     if (!workshop) lines.push('วันที่ 12-13 กุมภาพันธ์ 2570',     // free lecture: Zoom only, so no room, map or QR code
       'บรรยาย 08.30-12.00 น.',
-      'Lunch symposium: Emsculpt Neo Role in Muscle Build Up เวลา 12.00-13.00 น. ทั้งสองวัน',
+      'Lunch symposium เวลา 12.00-13.00 น. ทั้งสองวัน',
       'ทั้งหมดจัดออนไลน์ผ่าน Zoom Webinar เท่านั้น ไม่มีที่นั่งในห้องบรรยาย', '',
       'รหัสลงทะเบียน ' + r.RegID, 'ลิงก์ Zoom จะส่งให้ทางอีเมล 3-5 วันก่อนงาน');
     else lines.push('วันที่ 12-13 กุมภาพันธ์ 2570',
