@@ -39,6 +39,7 @@ formats:
     afternoon: true
 seats_note: "รับรวม 100 ท่าน ชำระครั้งเดียวเข้าร่วมได้ทั้งสองวัน Workshop แบ่งกลุ่มละ 20 ท่าน"
 credit_note: "คะแนนการศึกษาต่อเนื่อง (PTCEU) อยู่ระหว่างการขอคะแนน"
+cme_note: "คะแนน CME อยู่ระหว่างขอคะแนน"
 days_note: "ลงทะเบียนครั้งเดียวสำหรับทั้งสองวัน PMS (12 ก.พ.) และ tDCS (13 ก.พ.) ไม่มีการลงทะเบียนแยกวัน"
 
 # Poster: put files in assets/poster/ and write the file names here.

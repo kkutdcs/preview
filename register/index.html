@@ -28,7 +28,7 @@ title: ลงทะเบียน
     <h2>ประเภทการเข้าร่วม</h2><p class="en">Formats</p>
     {% for f in s.formats %}<div class="card" style="margin-bottom:12px"><b>{{ f.name }} · {{ f.fee }}</b><br><span class="muted">{{ f.detail }}</span></div>{% endfor %}
     <p><b>{{ s.days_note }}</b></p>
-    <p class="muted">{{ s.credit_note }}</p>
+    <p class="muted">{{ s.credit_note }}<br>{{ s.cme_note }}</p>
     <p class="muted">{{ s.registration.fees_note }}</p>
   </div>
 </div></section>
