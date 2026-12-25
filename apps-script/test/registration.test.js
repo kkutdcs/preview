@@ -117,4 +117,9 @@ test('Paid set by staff while an email is going out is kept', () => {
   w.ctx.MailApp.sendEmail = (...a) => { if (once) { once = false; w.set(r.id, 'Payment', 'Paid'); } send(...a); };
   w.tick(); assert.equal(w.rows()[0].Payment, 'Paid'); w.tick(); assert.deepEqual(keys(w), ['slip confirmed']);
 });
+test('columns added or moved in the Sheet do not shift the data', () => {
+  const w = world(), head = w.tabs.Participants.v[0]; head.splice(20, 0, 'Extra'); head.reverse();
+  w.post(wks({ rcpt_name: 'Receipt R', diet: 'Diet D', slip: slip() })); const r = w.rows()[0];
+  assert.equal(r['Receipt name'], 'Receipt R'); assert.equal(r.Diet, 'Diet D'); assert.equal(r.Extra, ''); assert.equal(r['Emails sent'], 'slip'); assert.equal(r['Slip fingerprint'].length, 24);
+});
 module.exports = { world };

@@ -123,7 +123,7 @@ function register_(b) {
       'Photo consent': p.photo, 'Privacy accepted at': now
     };
     if (slip) attachSlip_(r, slip, tab.rows);
-    tab.sheet.appendRow(COLS.map(function (c) { return cell_(r[c]); }));
+    tab.sheet.appendRow(tab.head.map(function (c) { return cell_(r[c]); }));   // the Sheet's own column order
     process_(id);
     return { state: r.Payment === 'Free' ? 'confirmed' : slip ? 'slip' : 'pending', id: id, holdUntil: thaiDate_(r['Hold until']) };
   });
