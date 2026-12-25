@@ -47,8 +47,7 @@ var SETTINGS = [
   ['workshop_seats', 40, 'Places for Lecture + Workshop.'],
   ['hold_days', 7, 'Days an unpaid workshop place is held.'],
   ['remind_days_before', 2, 'Payment reminder goes out this many days before the place is released.'],
-  ['digest_to', '', 'Gets one email every Monday listing the slips waiting to be checked. Blank = the script owner.'],
-  ['digest_name', 'ผู้ตรวจสอบสลิป', 'How that email greets them.']
+  ['digest_to', '', 'Gets one email every Monday listing the slips waiting to be checked. Blank = the script owner.']
 ];
 
 /* ------------------------------------------------------------ web app */
@@ -314,27 +313,23 @@ function message_(r, key) {
 
 function baht_(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ',') + ' บาท'; }
 
-/** Runs every Monday morning: asks for the waiting slips to be checked, copied to the script owner. */
+/** Runs every Monday morning: one email listing the slips that wait to be checked. */
 function everyMonday() {
-  var set = settings_(), rows = table_().rows, owner = Session.getEffectiveUser().getEmail();
+  var set = settings_(), rows = table_().rows;
   var wait = rows.filter(function (r) { return r.Payment === 'Slip to check'; });
   if (!wait.length) return;
-  var to = String(set.digest_to || owner), opt = { name: SENDER };
-  if (!sameEmail_(to, owner)) opt.cc = owner;
-  MailApp.sendEmail(to, 'รบกวนตรวจสอบสลิปค่าลงทะเบียน ' + wait.length + ' รายการ | PMS & tDCS', [
-    'เรียน ' + set.digest_name, '',
-    'รบกวนช่วยตรวจสอบสลิปค่าลงทะเบียน Workshop ' + wait.length + ' รายการ ว่ายอดเงินและบัญชีปลายทางถูกต้อง',
-    'บัญชี: ' + ACCOUNT_TH, '',
-    wait.map(function (r, i) {
-      return (i + 1) + '. ' + r.RegID + ' ' + r.Name + ' ' + baht_(r.Fee) + (r['Slip check'] ? ' (ไฟล์สลิปซ้ำกับ ' + String(r['Slip check']).slice(13) + ')' : '') + '\n' + r.Slip;
-    }).join('\n\n'), '',
-    'ตรวจแล้วตอบกลับอีเมลนี้ได้เลย โดยใช้หมายเลขหน้ารายการ เช่น',
-    'ถูกต้อง 1, 2',
-    'ไม่ถูกต้อง 3',
-    'หรือตอบว่า ถูกต้องทั้งหมด', '',
-    'อีเมลนี้ส่งอัตโนมัติจากระบบลงทะเบียนทุกวันจันทร์ เฉพาะเมื่อมีสลิปรอตรวจ', '',
-    'ขอแสดงความนับถือ', 'ปาณัสม์'
-  ].join('\n'), opt);
+  MailApp.sendEmail(String(set.digest_to || Session.getEffectiveUser().getEmail()),
+    'สลิปค่าลงทะเบียนรอตรวจสอบ ' + wait.length + ' รายการ | PMS & tDCS', [
+      'สลิปค่าลงทะเบียน Workshop รอตรวจสอบ ' + wait.length + ' รายการ', 'บัญชี: ' + ACCOUNT_TH, '',
+      wait.map(function (r, i) {
+        return (i + 1) + '. ' + r.RegID + ' ' + r.Name + ' ' + baht_(r.Fee) + (r['Slip check'] ? ' (ไฟล์สลิปซ้ำกับ ' + String(r['Slip check']).slice(13) + ')' : '') + '\n' + r.Slip;
+      }).join('\n\n'), '',
+      'บันทึกผลในตาราง แท็บ Participants ช่อง Payment',
+      '- Paid: ยอดเงินถูกต้อง ระบบจะส่งอีเมลยืนยันพร้อม QR code ให้ผู้ลงทะเบียน',
+      '- Slip problem: สลิปไม่ถูกต้อง ระบบจะขอสลิปใหม่จากผู้ลงทะเบียน',
+      SpreadsheetApp.openById(prop_('SHEET_ID')).getUrl(), '',
+      'อีเมลนี้ส่งอัตโนมัติทุกวันจันทร์ เฉพาะเมื่อมีสลิปรอตรวจ'
+    ].join('\n'), { name: SENDER });
 }
 
 /* ------------------------------------------------------------ the Sheet */

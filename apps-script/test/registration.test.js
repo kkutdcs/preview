@@ -105,10 +105,10 @@ test('the same slip file on two registrations is flagged', () => {
 test('an email that could not be sent goes out later', () => {
   let q = 0; const w = world({ quota: () => q, quiet: true }); assert.ok(w.post(lec()).ok); assert.equal(w.mails.length, 0); q = 5; w.tick(); assert.equal(w.mails.length, 1);
 });
-test('Monday email only when slips wait, copied to the owner', () => {
-  const w = world(); w.setting('digest_to', 'checker@kku.ac.th'); w.ctx.everyMonday(); assert.equal(w.mails.length, 0);
+test('Monday email only when slips wait', () => {
+  const w = world(); w.ctx.everyMonday(); assert.equal(w.mails.length, 0);
   const r = w.post(wks({ slip: slip() })); w.ctx.everyMonday();
-  const m = w.mails[1]; assert.equal(m.to, 'checker@kku.ac.th'); assert.equal(m.cc, 'owner@kku.ac.th'); assert.match(m.text, new RegExp('1. ' + r.id + ' .* 3,500 บาท')); assert.match(m.text, /https:\/\/drive/);
+  const m = w.mails[1]; assert.equal(m.to, 'owner@kku.ac.th'); assert.match(m.text, new RegExp('1. ' + r.id + ' .* 3,500 บาท')); assert.match(m.text, /https:\/\/drive/);
   w.set(r.id, 'Payment', 'Paid'); w.ctx.everyMonday(); assert.equal(w.mails.length, 2);
 });
 module.exports = { world };
