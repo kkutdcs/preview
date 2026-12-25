@@ -122,4 +122,15 @@ test('columns added or moved in the Sheet do not shift the data', () => {
   w.post(wks({ rcpt_name: 'Receipt R', diet: 'Diet D', slip: slip() })); const r = w.rows()[0];
   assert.equal(r['Receipt name'], 'Receipt R'); assert.equal(r.Diet, 'Diet D'); assert.equal(r.Extra, ''); assert.equal(r['Emails sent'], 'slip'); assert.equal(r['Slip fingerprint'].length, 24);
 });
+test('medical licence column added at the end: old rows, old page and new page all work', () => {
+  const w = world(), v = w.tabs.Participants.v, head = w.ctx.COLS.slice(0, -1);
+  assert.equal(w.ctx.COLS[w.ctx.COLS.length - 1], 'Medical licence no.');
+  const old = head.map(h => h === 'RegID' ? 'TDCS-OLD22' : h === 'Payment' ? 'Free' : h === 'Emails sent' ? 'confirmed' : h === 'Ticket type' ? 'Lecture' : h);
+  v.splice(0, v.length, head.concat('Medical licence no.'), old.concat('')); const before = JSON.stringify(v[1]);
+  w.post(lec({ profession: 'แพทย์', md_licence: 'ว.12345' })); w.post(wks({ profession: 'นักกายภาพบำบัด', licence: 'ก.678' })); w.post(wks());
+  w.tick(); const r = w.rows();
+  assert.equal(JSON.stringify(v[1]), before); assert.equal(w.mails.filter(m => m.to === 'Email').length, 0);
+  assert.deepEqual(r.map(x => [x['PT licence no.'], x['Medical licence no.']]).slice(1), [['', 'ว.12345'], ['ก.678', ''], ['', '']]);
+  assert.equal(r[1].Notes, ''); assert.equal(r[2]['Emails sent'], 'pending');
+});
 module.exports = { world };

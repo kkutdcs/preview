@@ -33,7 +33,7 @@ var COLS = ['RegID', 'PIN', 'Registered at', 'Ticket type', 'Payment', 'Hold unt
   'Tag name', 'Email', 'Phone', 'LINE ID', 'Profession', 'Affiliation', 'Province', 'PT licence no.',
   'Fee', 'Slip', 'Slip uploaded at', 'Slip check', 'Slip fingerprint',
   'Receipt name', 'Receipt address', 'Tax ID', 'Diet', 'Allergy', 'Special needs',
-  'Photo consent', 'Privacy accepted at', 'Workshop group', 'Emails sent', 'Notes'];
+  'Photo consent', 'Privacy accepted at', 'Workshop group', 'Emails sent', 'Notes', 'Medical licence no.'];
 
 // Payment values. Everything except Expired and Cancelled holds a place.
 var PAY = ['Free', 'Pending', 'Slip to check', 'Slip problem', 'Paid', 'Waived', 'Expired', 'Cancelled'];
@@ -118,7 +118,7 @@ function register_(b) {
       'Name': p.title + (/^(นาย|นาง|นางสาว)$/.test(p.title) ? '' : ' ') + p.name_th,
       'Name EN': p.name_en, 'Tag name': p.tag_name || p.name_th, 'Email': p.email, 'Phone': p.phone,
       'LINE ID': p.line, 'Profession': p.profession, 'Affiliation': p.org, 'Province': p.province,
-      'PT licence no.': p.licence, 'Fee': t.fee, 'Receipt name': p.rcpt_name, 'Receipt address': p.rcpt_addr,
+      'PT licence no.': p.licence, 'Medical licence no.': p.md_licence, 'Fee': t.fee, 'Receipt name': p.rcpt_name, 'Receipt address': p.rcpt_addr,
       'Tax ID': p.tax_id, 'Diet': p.diet, 'Allergy': p.allergy, 'Special needs': p.needs,
       'Photo consent': p.photo, 'Privacy accepted at': now
     };
@@ -140,7 +140,7 @@ function checkCanRegister_(p) {
 function clean_(b) {
   var p = {}, max = { rcpt_addr: 500, allergy: 300, needs: 300 };
   ['ticket', 'title', 'name_th', 'name_en', 'tag_name', 'email', 'phone', 'line', 'profession', 'org', 'province',
-   'licence', 'rcpt_name', 'rcpt_addr', 'tax_id', 'diet', 'allergy', 'needs', 'photo'].forEach(function (k) {
+   'licence', 'md_licence', 'rcpt_name', 'rcpt_addr', 'tax_id', 'diet', 'allergy', 'needs', 'photo'].forEach(function (k) {
     p[k] = String(b[k] == null ? '' : b[k]).replace(/\s+/g, ' ').trim().slice(0, max[k] || 150);
   });
   if (!TICKETS.hasOwnProperty(p.ticket)) throw fail_('invalid', 'ticket');

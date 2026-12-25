@@ -83,7 +83,7 @@
     button.textContent = 'กำลังส่ง';
     try {
       const body = {action: reg ? 'register' : 'slip'};
-      data.forEach((v, k) => { if (typeof v === 'string') body[k] = v.trim(); });
+      data.forEach((v, k) => { if (typeof v === 'string' && !form.querySelector(`[hidden] [name="${k}"]`)) body[k] = v.trim(); });
       if (reg) body.pdpa = !!get('pdpa');
       const file = data.get('slip');
       if (file && file.size && !form.elements.slip.closest('[hidden]')) body.slip = await readSlip(file);
@@ -111,7 +111,10 @@
   if (reg) {
     const update = () => {
       const p = form.querySelector('[name=ticket]:checked');
-      form.querySelectorAll('.wks').forEach(el => { el.hidden = !p || p.value !== 'WKS'; });
+      const job = form.elements.profession.value;
+      form.querySelectorAll('.wks, [data-for]').forEach(el => {
+        el.hidden = (el.matches('.wks') && (!p || p.value !== 'WKS')) || (!!el.dataset.for && !el.dataset.for.split('|').includes(job));
+      });
     };
     form.addEventListener('change', update);
     update();

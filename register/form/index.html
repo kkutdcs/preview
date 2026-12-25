@@ -38,12 +38,13 @@ title: แบบฟอร์มลงทะเบียน
   </fieldset>
 
   <fieldset><legend>3. อาชีพและหน่วยงาน</legend>
-    <label>อาชีพ *<select name="profession" required><option value="">เลือก</option>{% for x in f.professions %}<option>{{ x }}</option>{% endfor %}</select></label>
+    <label>อาชีพ *<select name="profession" required><option value="">เลือก</option>{% for x in f.professions %}<option>{{ x }}</option>{% endfor %}</select><small>แพทย์และนักกายภาพบำบัด กรุณาเลือกวิชาชีพ เพื่อกรอกเลขที่ใบอนุญาตสำหรับขอคะแนน</small></label>
     <div class="row">
       <label>หน่วยงาน *<input name="org" autocomplete="organization" maxlength="150" required><small>ถ้าไม่มี ให้ใส่ -</small></label>
       <label>จังหวัด<input name="province" maxlength="60"></label>
     </div>
-    <label class="wks">เลขที่ใบอนุญาตกายภาพบำบัด<input name="licence" maxlength="40"><small>เฉพาะนักกายภาพบำบัดที่ต้องการคะแนน PTCEU ({{ s.credit_note }})</small></label>
+    <label class="wks" data-for="{{ f.licence_for.pt | join: '|' }}" hidden>เลขที่ใบอนุญาตประกอบวิชาชีพกายภาพบำบัด<input name="licence" maxlength="40"><small>{{ s.credit_note }}</small></label>
+    <label data-for="{{ f.licence_for.md | join: '|' }}" hidden>เลขที่ใบอนุญาตประกอบวิชาชีพเวชกรรม<input name="md_licence" maxlength="40"><small>{{ s.cme_note }}</small></label>
   </fieldset>
 
   <fieldset class="wks"><legend>4. ชำระเงิน 3,500 บาท</legend>

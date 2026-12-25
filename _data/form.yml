@@ -5,6 +5,9 @@ tickets:   # one choice, covers both days. code must match TICKETS in apps-scrip
   - {code: WKS, label: "บรรยาย + Workshop ออนไซต์ (PMS + tDCS)", fee: "3,500 บาท"}
 titles: ["ศ.", "รศ.", "ผศ.", "อ.", "ดร.", "นพ.", "พญ.", "นาย", "นาง", "นางสาว"]
 professions: ["แพทย์", "แพทย์ประจำบ้าน", "พยาบาล", "นักกายภาพบำบัด", "นักกิจกรรมบำบัด", "นักจิตวิทยา", "นักวิทยาศาสตร์/นักวิจัย", "อาจารย์", "นักศึกษา", "บุคคลทั่วไป", "อื่น ๆ"]
+licence_for:   # who is asked for which licence number (names as in professions)
+  md: ["แพทย์", "แพทย์ประจำบ้าน"]
+  pt: ["นักกายภาพบำบัด"]
 diets: ["ปกติ", "มังสวิรัติ", "อิสลาม (Halal)", "เจ", "อื่น ๆ"]
 pay_to:
   bank: "ธนาคารไทยพาณิชย์ (SCB)"
