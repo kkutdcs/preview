@@ -1,0 +1,82 @@
+---
+layout: default
+title: แบบฟอร์มลงทะเบียน
+---
+{% assign f = site.data.form %}{% assign s = site.data.site %}
+<header class="hero page"><div class="wrap">
+  {% include art-tdcs.svg %}
+  <div class="kicker">{{ s.dates_th }}</div>
+  <h1>แบบฟอร์มลงทะเบียน</h1>
+  <p class="sub">{{ s.registration.fees_note }}</p>
+</div></header>
+
+<section><div class="wrap form-wrap">
+<p id="loading" class="muted">กำลังตรวจสอบที่นั่งว่าง</p>
+<div id="closed" class="card" hidden></div>
+<form id="reg" novalidate hidden>
+
+  <fieldset><legend>1. เลือกการเข้าร่วม</legend>
+    <p class="muted">ลงทะเบียนครั้งเดียวสำหรับทั้งสองวัน {{ s.dates_th }}</p>
+    {% for t in f.tickets %}
+    <label class="opt"><input type="radio" name="ticket" value="{{ t.code }}">
+      <span>{{ t.label }}<br><small class="muted" data-left="{{ t.code }}"></small></span><em>{{ t.fee }}</em></label>
+    {% endfor %}
+  </fieldset>
+
+  <fieldset><legend>2. ข้อมูลผู้สมัคร</legend>
+    <div class="row">
+      <label>คำนำหน้า / ตำแหน่ง *<select name="title" required><option value="">เลือก</option>{% for x in f.titles %}<option>{{ x }}</option>{% endfor %}</select></label>
+      <label>ชื่อ-นามสกุล (ภาษาไทย) *<input name="name_th" autocomplete="name" maxlength="150" required></label>
+    </div>
+    <label>ชื่อ-นามสกุล (ภาษาอังกฤษ) *<input name="name_en" maxlength="150" required></label>
+    <label class="wks">ชื่อบนป้ายชื่อ<input name="tag_name" maxlength="150" placeholder="ถ้าไม่กรอก จะใช้ชื่อภาษาไทย"></label>
+    <label>อีเมล *<input name="email" type="email" autocomplete="email" maxlength="150" required><small>ใช้รับอีเมลยืนยันและ QR code ควรเป็นอีเมลเดียวกับที่ใช้เข้า Zoom</small></label>
+    <div class="row">
+      <label>โทรศัพท์มือถือ *<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+      <label>LINE ID<input name="line" maxlength="60"></label>
+    </div>
+  </fieldset>
+
+  <fieldset><legend>3. อาชีพและหน่วยงาน</legend>
+    <label>อาชีพ *<select name="profession" required><option value="">เลือก</option>{% for x in f.professions %}<option>{{ x }}</option>{% endfor %}</select></label>
+    <div class="row">
+      <label>หน่วยงาน *<input name="org" autocomplete="organization" maxlength="150" required><small>ถ้าไม่มี ให้ใส่ -</small></label>
+      <label>จังหวัด<input name="province" maxlength="60"></label>
+    </div>
+    <label class="wks">เลขที่ใบอนุญาตกายภาพบำบัด<input name="licence" maxlength="40"><small>เฉพาะนักกายภาพบำบัดที่ต้องการคะแนน PTCEU ({{ s.credit_note }})</small></label>
+  </fieldset>
+
+  <fieldset class="wks"><legend>4. ชำระเงิน 3,500 บาท</legend>
+    {% include pay-to.html %}
+    <label>สลิปการโอน<input name="slip" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><small>ไฟล์ JPG, PNG หรือ PDF ถ้ายังไม่ได้โอน ส่งแบบฟอร์มก่อนได้ แล้วแนบสลิปผ่านลิงก์ในอีเมล</small></label>
+    <p class="muted">{{ f.hold_note }}</p>
+  </fieldset>
+
+  <fieldset class="wks"><legend>5. ใบเสร็จรับเงิน</legend>
+    <p class="muted">{{ f.receipt_note }}</p>
+    <label>ออกใบเสร็จในนาม *<input name="rcpt_name" maxlength="150" placeholder="ชื่อบุคคลหรือหน่วยงาน" required></label>
+    <label>ที่อยู่สำหรับใบเสร็จ *<textarea name="rcpt_addr" rows="3" maxlength="500" required></textarea></label>
+    <label>เลขประจำตัวผู้เสียภาษี 13 หลัก (ถ้ามี)<input name="tax_id" inputmode="numeric" maxlength="20"></label>
+  </fieldset>
+
+  <fieldset class="wks"><legend>6. อาหารและความต้องการพิเศษ</legend>
+    <label>ประเภทอาหาร *<select name="diet" required><option value="">เลือก</option>{% for x in f.diets %}<option>{{ x }}</option>{% endfor %}</select></label>
+    <label>แพ้อาหาร<input name="allergy" maxlength="300"></label>
+    <label>ความต้องการพิเศษ (เช่น การเดินทาง การเข้าถึง)<input name="needs" maxlength="300"></label>
+  </fieldset>
+
+  <fieldset><legend>ความยินยอม</legend>
+    <label class="opt"><input type="checkbox" name="pdpa"><span>ข้าพเจ้ารับทราบ<a href="{{ '/privacy/' | relative_url }}" target="_blank">ประกาศการคุ้มครองข้อมูลส่วนบุคคล</a> และยินยอมให้ใช้ข้อมูลเพื่อการลงทะเบียน การขอหน่วยกิต ประกาศนียบัตร และใบเสร็จรับเงิน *</span></label>
+    <p style="margin:12px 0 4px"><b>การถ่ายภาพและวิดีโอ *</b> (ไม่มีผลต่อการเข้าร่วม)</p>
+    <label class="opt"><input type="radio" name="photo" value="yes"><span>ยินยอมให้ถ่ายภาพและวิดีโอ จัดเก็บ และนำไปใช้ประชาสัมพันธ์</span></label>
+    <label class="opt"><input type="radio" name="photo" value="no"><span>ไม่ยินยอม</span></label>
+  </fieldset>
+
+  <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <p class="err" id="msg" role="alert" hidden></p>
+  <button class="btn" type="submit">ลงทะเบียน</button>
+</form>
+<div id="done" class="card" tabindex="-1" hidden></div>
+</div></section>
+<script>window.REG = {api: {{ f.api | jsonify }}, pay: {{ '/register/pay/' | relative_url | jsonify }}, contact: {{ s.contact | jsonify }}};</script>
+<script src="{{ '/assets/js/register.js' | relative_url }}"></script>

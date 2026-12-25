@@ -7,7 +7,7 @@ dates_th: "12-13 กุมภาพันธ์ 2570"
 days_short: "12-13"
 month_th: "กุมภาพันธ์ 2570"
 dates_en: "12-13 February 2027"
-audience_th: "นักกายภาพบำบัด พยาบาลวิชาชีพ แพทย์ และนักวิจัย"
+audience_th: "นักกายภาพบำบัด พยาบาลวิชาชีพ แพทย์ นักวิจัย และผู้สนใจทั่วไป"
 
 theory:
   time: "08.30-12.00 น."
@@ -47,11 +47,11 @@ poster:
   pdf: "pms-tdcs-2570-poster.pdf"            # e.g. poster.pdf (download button)
 
 registration:
-  # status: soon | open | closed
-  status: soon
+  # status: open | open | closed
+  status: open
   soon_label: "เปิดลงทะเบียน มกราคม 2570"
-  url: ""            # paste the signup form link here when it is ready
-  fees_note: "วันเปิดรับสมัครจะประกาศเร็ว ๆ นี้"
+  url: "/register/form/"
+  fees_note: "เปิดรับลงทะเบียนถึงวันที่ 31 มกราคม 2570 หรือจนกว่าที่นั่งจะเต็ม"
 
 venue:
   name_th: "ชั้น 1 อาคารเตรียมวิทยาศาสตร์คลินิก (ปรีคลินิก) คณะแพทยศาสตร์ มหาวิทยาลัยขอนแก่น"

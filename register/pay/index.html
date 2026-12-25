@@ -1,0 +1,28 @@
+---
+layout: default
+title: แนบสลิปการโอนเงิน
+---
+{% assign f = site.data.form %}{% assign s = site.data.site %}
+<header class="hero page"><div class="wrap">
+  {% include art-tdcs.svg %}
+  <div class="kicker">{{ s.dates_th }}</div>
+  <h1>แนบสลิปการโอนเงิน</h1>
+  <p class="sub">สำหรับผู้ลงทะเบียนบรรยาย + Workshop แล้ว</p>
+</div></header>
+
+<section><div class="wrap form-wrap">
+<form id="pay" novalidate>
+  <fieldset><legend>ค่าลงทะเบียน 3,500 บาท</legend>
+    {% include pay-to.html %}
+    <label>รหัสลงทะเบียน *<input name="id" maxlength="20" autocapitalize="characters" placeholder="TDCS-XXXXX" required><small>อยู่ในอีเมลที่ได้รับหลังลงทะเบียน</small></label>
+    <label>อีเมลที่ใช้ลงทะเบียน *<input name="email" type="email" autocomplete="email" maxlength="150" required></label>
+    <label>สลิปการโอน *<input name="slip" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required><small>ไฟล์ JPG, PNG หรือ PDF</small></label>
+    <p class="muted">{{ f.receipt_note }}</p>
+  </fieldset>
+  <p class="err" id="msg" role="alert" hidden></p>
+  <button class="btn" type="submit">ส่งสลิป</button>
+</form>
+<div id="done" class="card" tabindex="-1" hidden></div>
+</div></section>
+<script>window.REG = {api: {{ f.api | jsonify }}, contact: {{ s.contact | jsonify }}};</script>
+<script src="{{ '/assets/js/register.js' | relative_url }}"></script>

@@ -1,4 +1,4 @@
 {% assign r = site.data.site.registration %}
-{% if r.status == "open" and r.url != "" %}<a class="btn" href="{{ r.url }}" target="_blank" rel="noopener">ลงทะเบียนเลย</a>
+{% if r.status == "open" and r.url != "" %}<a class="btn" href="{{ r.url | relative_url }}">ลงทะเบียนเลย</a>
 {% elsif r.status == "closed" %}<span class="btn off">ปิดรับลงทะเบียนแล้ว</span>
 {% else %}<span class="btn off">{{ r.soon_label }}</span>{% endif %}
