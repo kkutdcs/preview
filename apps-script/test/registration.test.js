@@ -111,4 +111,10 @@ test('Monday email only when slips wait', () => {
   const m = w.mails[1]; assert.equal(m.to, 'owner@kku.ac.th'); assert.match(m.text, new RegExp('1. ' + r.id + ' .* 3,500 บาท')); assert.match(m.text, /https:\/\/drive/);
   w.set(r.id, 'Payment', 'Paid'); w.ctx.everyMonday(); assert.equal(w.mails.length, 2);
 });
+test('Paid set by staff while an email is going out is kept', () => {
+  const w = world(), r = w.post(wks({ slip: slip() }));
+  w.set(r.id, 'Emails sent', ''); const send = w.ctx.MailApp.sendEmail; let once = true;
+  w.ctx.MailApp.sendEmail = (...a) => { if (once) { once = false; w.set(r.id, 'Payment', 'Paid'); } send(...a); };
+  w.tick(); assert.equal(w.rows()[0].Payment, 'Paid'); w.tick(); assert.deepEqual(keys(w), ['slip confirmed']);
+});
 module.exports = { world };

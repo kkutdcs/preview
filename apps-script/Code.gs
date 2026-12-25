@@ -339,15 +339,17 @@ function table_() {
   var v = sheet.getDataRange().getValues(), head = v[0].map(String);
   COLS.forEach(function (c) { if (head.indexOf(c) < 0) throw new Error('Column missing: ' + c); });
   return { sheet: sheet, head: head, rows: v.slice(1).map(function (x, i) {
-    var r = { _row: i + 2 };
-    head.forEach(function (h, j) { r[h] = x[j]; });
+    var r = { _row: i + 2, _was: {} };
+    head.forEach(function (h, j) { r[h] = r._was[h] = x[j]; });
     return r;
   }) };
 }
 
-/** Writes back only the columns this script changes, so edits made by staff elsewhere in the row stay. */
+/** Writes back only the cells this script changed, so a Payment set by staff in the meantime is not undone. */
 function save_(tab, r) {
   ['Payment', 'Hold until', 'Slip', 'Slip uploaded at', 'Slip check', 'Slip fingerprint', 'Emails sent'].forEach(function (c) {
+    if (r[c] === r._was[c]) return;
+    r._was[c] = r[c];
     tab.sheet.getRange(r._row, tab.head.indexOf(c) + 1, 1, 1).setValues([[cell_(r[c])]]);
   });
 }
