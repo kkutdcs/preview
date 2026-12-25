@@ -4,6 +4,7 @@ tiers:
   - {id: gold, label: "Gold", colour: "#c9a227"}
   - {id: silver, label: "Silver", colour: "#9da4ad"}
   - {id: bronze, label: "Bronze", colour: "#a8714a"}
-# Add one line per confirmed sponsor. logo: file in assets/sponsors/. url optional.
+# Add one line per sponsor once its logo arrives (Paradee 25 Dec: logos go up on receipt).
+# The logo also runs in the moving strip under the top banner and on the register page.
 # Example: - {name: "BJC", tier: gold, logo: "bjc.png", url: "https://..."}
 list: []

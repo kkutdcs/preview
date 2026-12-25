@@ -153,6 +153,26 @@ h2{font-size:clamp(28px,3.2vw,38px);line-height:1.25;margin:0;color:var(--brand)
 .logo.empty{border:2px dashed #a9bfc0;background:transparent}
 .logo img{max-width:100%;max-height:86px}
 
+/* Moving sponsor strip (home and register pages) */
+.strip{padding:14px 0;background:#fff;border-bottom:1px solid #dce7e7}
+.strip .wrap{display:flex;align-items:center;gap:20px}
+.striplabel{flex:none;font-weight:700;text-decoration:none;color:inherit;line-height:1.2}
+.striplabel span{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.stripview{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.striptrack{display:flex;width:max-content;animation:stripmove 40s linear infinite}
+.stripview:hover .striptrack,.stripview:focus-within .striptrack{animation-play-state:paused}
+.stripset{display:flex;gap:40px;padding-right:40px}
+.sl{height:56px;min-width:120px;display:grid;place-items:center}
+.sl img{max-height:56px;max-width:170px}
+.sl.sample{border:2px dashed #a9bfc0;border-radius:8px;padding:0 16px;color:var(--muted);font-size:14px}
+@keyframes stripmove{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .striptrack{animation:none;width:auto}
+  .stripset{flex-wrap:wrap;row-gap:12px}
+  .stripset[aria-hidden]{display:none}
+}
+@media(max-width:600px){.striplabel{display:none}.sl{height:44px}.sl img{max-height:44px;max-width:130px}}
+
 /* Steps (register page) */
 .steps{list-style:none;padding:0;margin:0;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding:4px 0 26px 58px}
