@@ -21,7 +21,6 @@ function world(opts = {}) {
     DriveApp: { getFolderById: () => ({ createFile: b => { files.push(b); return { getUrl: () => 'https://drive/' + b.name }; } }) },
     MailApp: { getRemainingDailyQuota: () => opts.quota ? opts.quota() : 100, sendEmail: (to, subject, text, o) => mails.push({ to, subject, text, ...o }) },
     Session: { getEffectiveUser: () => ({ getEmail: () => 'owner@kku.ac.th' }) },
-    UrlFetchApp: { fetch: (u, o) => opts.slipok(u, o) },
     Utilities: { DigestAlgorithm: {}, base64Decode: s => signed(Buffer.from(s, 'base64')), base64Encode: b => Buffer.from(b).toString('base64'),
       computeDigest: (_, b) => signed(crypto.createHash('sha256').update(Buffer.from(b)).digest()),
       newBlob: (bytes, mime, name) => ({ bytes, mime, name }),
@@ -100,21 +99,16 @@ test('text is stored as text and escaped in email', () => {
   w.post(lec({ name_th: '<b>x</b>' })); assert.match(w.mails[0].htmlBody, /&lt;b&gt;x/);
 });
 test('the same slip file on two registrations is flagged', () => {
-  const w = world({ props: { SLIPOK_BRANCH: '1', SLIPOK_KEY: 'k' }, slipok: () => ({ getResponseCode: () => 200, getContentText: () => JSON.stringify({ success: true, data: { transRef: 'R1', amount: 3500 } }) }) });
-  const a = w.post(wks({ slip: slip() })); w.post(wks({ slip: slip() })); w.post(wks({ slip: slip('z') }));
-  assert.deepEqual(w.rows().map(r => r.Payment), ['Paid', 'Slip to check', 'Slip to check']);
-  assert.equal(w.rows()[1]['Slip check'], 'Same file as ' + a.id); assert.equal(w.rows()[2]['Slip check'], 'Bank reference already used');
-  assert.deepEqual(keys(w), ['confirmed', 'slip', 'slip']);
-});
-test('SlipOK refusals and failures go to a person', () => {
-  for (const f of [() => ({ getResponseCode: () => 400, getContentText: () => '{"code":1014,"message":"x"}' }), () => { throw Error('down'); }]) {
-    const w = world({ props: { SLIPOK_BRANCH: '1', SLIPOK_KEY: 'k' }, slipok: f }); w.post(wks({ slip: slip() })); assert.equal(w.rows()[0].Payment, 'Slip to check');
-  }
+  const w = world(), a = w.post(wks({ slip: slip() })); w.post(wks({ slip: slip() })); w.post(wks({ slip: slip('z') }));
+  assert.deepEqual(w.rows().map(r => r['Slip check']), ['', 'Same file as ' + a.id, '']);
 });
 test('an email that could not be sent goes out later', () => {
   let q = 0; const w = world({ quota: () => q, quiet: true }); assert.ok(w.post(lec()).ok); assert.equal(w.mails.length, 0); q = 5; w.tick(); assert.equal(w.mails.length, 1);
 });
-test('morning email only when slips wait', () => {
-  const w = world(); w.ctx.everyMorning(); assert.equal(w.mails.length, 0); w.post(wks({ slip: slip() })); w.ctx.everyMorning(); assert.equal(w.mails[1].to, 'owner@kku.ac.th');
+test('Monday email only when slips wait, copied to the owner', () => {
+  const w = world(); w.setting('digest_to', 'checker@kku.ac.th'); w.ctx.everyMonday(); assert.equal(w.mails.length, 0);
+  const r = w.post(wks({ slip: slip() })); w.ctx.everyMonday();
+  const m = w.mails[1]; assert.equal(m.to, 'checker@kku.ac.th'); assert.equal(m.cc, 'owner@kku.ac.th'); assert.match(m.text, new RegExp(r.id)); assert.match(m.text, /https:\/\/drive/);
+  w.set(r.id, 'Payment', 'Paid'); w.ctx.everyMonday(); assert.equal(w.mails.length, 2);
 });
 module.exports = { world };

@@ -31,7 +31,7 @@ var TICKETS = {
 
 var COLS = ['RegID', 'PIN', 'Registered at', 'Ticket type', 'Payment', 'Hold until', 'Name', 'Name EN',
   'Tag name', 'Email', 'Phone', 'LINE ID', 'Profession', 'Affiliation', 'Province', 'PT licence no.',
-  'Fee', 'Slip', 'Slip uploaded at', 'Slip check', 'Bank ref', 'Slip fingerprint',
+  'Fee', 'Slip', 'Slip uploaded at', 'Slip check', 'Slip fingerprint',
   'Receipt name', 'Receipt address', 'Tax ID', 'Diet', 'Allergy', 'Special needs',
   'Photo consent', 'Privacy accepted at', 'Workshop group', 'Emails sent', 'Notes'];
 
@@ -47,7 +47,8 @@ var SETTINGS = [
   ['workshop_seats', 40, 'Places for Lecture + Workshop.'],
   ['hold_days', 7, 'Days an unpaid workshop place is held.'],
   ['remind_days_before', 2, 'Payment reminder goes out this many days before the place is released.'],
-  ['digest_to', '', 'Gets one email each morning when slips are waiting to be checked. Blank = the script owner.']
+  ['digest_to', '', 'Gets one email every Monday listing the slips waiting to be checked. Blank = the script owner.'],
+  ['digest_name', 'ผู้ตรวจสอบสลิป', 'How that email greets them.']
 ];
 
 /* ------------------------------------------------------------ web app */
@@ -202,40 +203,9 @@ function attachSlip_(r, slip, rows) {
   r.Slip = file.getUrl();
   r['Slip uploaded at'] = new Date();
   r['Slip fingerprint'] = slip.print;
-  r['Bank ref'] = '';
   r.Payment = 'Slip to check';
   var same = rows.filter(function (x) { return x.RegID !== r.RegID && x['Slip fingerprint'] === slip.print; })[0];
-  if (same) { r['Slip check'] = 'Same file as ' + same.RegID; return; }
-  verifySlip_(r, slip, rows);
-}
-
-/**
- * Automatic check through SlipOK. Off until the script properties SLIPOK_BRANCH and
- * SLIPOK_KEY are set. Anything it cannot confirm stays "Slip to check" for a person.
- * Before turning it on, add SlipOK to the service providers on the privacy page.
- */
-function verifySlip_(r, slip, rows) {
-  var branch = prop_('SLIPOK_BRANCH'), key = prop_('SLIPOK_KEY');
-  if (!branch || !key) { r['Slip check'] = 'Check by hand'; return; }
-  if (slip.mime === 'application/pdf') { r['Slip check'] = 'PDF, check by hand'; return; }
-  try {
-    var res = UrlFetchApp.fetch('https://api.slipok.com/api/line/apikey/' + encodeURIComponent(branch), {
-      method: 'post', contentType: 'application/json', headers: { 'x-authorization': key }, muteHttpExceptions: true,
-      payload: JSON.stringify({ files: Utilities.base64Encode(slip.bytes), log: true, amount: Number(r.Fee) })
-    });
-    var j = JSON.parse(res.getContentText());
-    var ref = j.data && j.data.transRef || '';
-    r['Bank ref'] = ref;
-    var used = ref && rows.some(function (x) { return x.RegID !== r.RegID && String(x['Bank ref']) === String(ref); });
-    if (res.getResponseCode() === 200 && j.success === true && ref && !used && Number(j.data.amount) === Number(r.Fee)) {
-      r.Payment = 'Paid';
-      r['Slip check'] = 'Confirmed by SlipOK';
-    } else {
-      r['Slip check'] = used ? 'Bank reference already used' : 'SlipOK ' + (j.code || res.getResponseCode()) + ': ' + (j.message || '');
-    }
-  } catch (err) {
-    r['Slip check'] = 'SlipOK did not answer, check by hand';
-  }
+  r['Slip check'] = same ? 'Same file as ' + same.RegID : '';
 }
 
 /* ------------------------------------------------------------ emails and time limits */
@@ -320,7 +290,7 @@ function message_(r, key) {
   } else if (key === 'slip') {
     subject = 'ได้รับสลิปแล้ว กำลังตรวจสอบ';
     lines = ['ได้รับการลงทะเบียนและสลิปการโอนเงินแล้ว รหัสลงทะเบียน ' + r.RegID, 'ประเภท: ' + ticket, '',
-      'เมื่อตรวจสอบสลิปแล้ว ท่านจะได้รับอีเมลยืนยันพร้อม QR code สำหรับเช็คอิน', receipt];
+      'การตรวจสอบสลิปอาจใช้เวลาประมาณ 1 สัปดาห์ ระหว่างนี้ที่นั่งของท่านยังสำรองไว้', 'เมื่อตรวจสอบแล้ว ท่านจะได้รับอีเมลยืนยันพร้อม QR code สำหรับเช็คอิน', receipt];
   } else if (key === 'problem') {
     subject = 'กรุณาส่งสลิปการโอนเงินใหม่';
     lines = ['ไม่สามารถยืนยันการชำระเงินจากสลิปของรหัสลงทะเบียน ' + r.RegID + ' ได้', 'กรุณาตรวจสอบรายการโอนและแนบสลิปใหม่', '']
@@ -342,17 +312,27 @@ function message_(r, key) {
   };
 }
 
-/** Runs each morning: one email when slips are waiting. */
-function everyMorning() {
-  var set = settings_(), rows = table_().rows;
+/** Runs every Monday morning: asks for the waiting slips to be checked, copied to the script owner. */
+function everyMonday() {
+  var set = settings_(), rows = table_().rows, owner = Session.getEffectiveUser().getEmail();
   var wait = rows.filter(function (r) { return r.Payment === 'Slip to check'; });
   if (!wait.length) return;
-  var url = SpreadsheetApp.openById(prop_('SHEET_ID')).getUrl();
-  MailApp.sendEmail(set.digest_to || Session.getEffectiveUser().getEmail(),
-    'มีสลิปรอตรวจ ' + wait.length + ' รายการ | PMS & tDCS',
-    wait.map(function (r) { return r.RegID + ' ' + r.Name + ' ' + r.Fee + ' บาท (' + r['Slip check'] + ')\n' + r.Slip; }).join('\n\n') +
-    '\n\nเปิดตาราง แล้วเปลี่ยนช่อง Payment เป็น Paid หรือ Slip problem\n' + url +
-    '\n\nที่นั่งเหลือ: บรรยาย ' + left_(set, rows, 'LEC') + ', Workshop ' + left_(set, rows, 'WKS'), { name: SENDER });
+  var to = String(set.digest_to || owner), opt = { name: SENDER };
+  if (!sameEmail_(to, owner)) opt.cc = owner;
+  MailApp.sendEmail(to, 'รบกวนตรวจสอบสลิปค่าลงทะเบียน ' + wait.length + ' รายการ | PMS & tDCS', [
+    'เรียน ' + set.digest_name, '',
+    'รบกวนช่วยตรวจสอบสลิปค่าลงทะเบียน Workshop ' + wait.length + ' รายการ ครับ',
+    'ยอดที่ต้องโอน ' + TICKETS.WKS.fee.toLocaleString('en-US') + ' บาท เข้าบัญชี ' + ACCOUNT_TH, '',
+    wait.map(function (r, i) {
+      return (i + 1) + '. ' + r.RegID + ' ' + r.Name + (/^Same file as/.test(r['Slip check']) ? ' (ไฟล์สลิปซ้ำกับ ' + String(r['Slip check']).slice(13) + ')' : '') + '\n' + r.Slip;
+    }).join('\n\n'), '',
+    'วิธีบันทึกผล: เปิดตาราง แท็บ Participants แล้วเลือกในช่อง Payment ของรายการนั้น',
+    '- Paid เมื่อยอดเงินถูกต้อง ระบบจะส่งอีเมลยืนยันพร้อม QR code ให้ผู้ลงทะเบียน',
+    '- Slip problem เมื่อสลิปไม่ถูกต้อง ระบบจะขอสลิปใหม่จากผู้ลงทะเบียน',
+    SpreadsheetApp.openById(prop_('SHEET_ID')).getUrl(), '',
+    'อีเมลนี้ส่งอัตโนมัติจากระบบลงทะเบียนทุกวันจันทร์ เฉพาะเมื่อมีสลิปรอตรวจ', '',
+    'ขอแสดงความนับถือ', 'ปาณัสม์'
+  ].join('\n'), opt);
 }
 
 /* ------------------------------------------------------------ the Sheet */
@@ -370,7 +350,7 @@ function table_() {
 
 /** Writes back only the columns this script changes, so edits made by staff elsewhere in the row stay. */
 function save_(tab, r) {
-  ['Payment', 'Hold until', 'Slip', 'Slip uploaded at', 'Slip check', 'Bank ref', 'Slip fingerprint', 'Emails sent'].forEach(function (c) {
+  ['Payment', 'Hold until', 'Slip', 'Slip uploaded at', 'Slip check', 'Slip fingerprint', 'Emails sent'].forEach(function (c) {
     tab.sheet.getRange(r._row, tab.head.indexOf(c) + 1, 1, 1).setValues([[cell_(r[c])]]);
   });
 }
@@ -445,9 +425,12 @@ function setup() {
     st.setFrozenRows(1);
     props.setProperties({ SHEET_ID: ss.getId(), SLIP_FOLDER_ID: slips.getId() });
   }
-  var have = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
-  if (have.indexOf('everyTenMinutes') < 0) ScriptApp.newTrigger('everyTenMinutes').timeBased().everyMinutes(10).create();
-  if (have.indexOf('everyMorning') < 0) ScriptApp.newTrigger('everyMorning').timeBased().everyDays(1).atHour(8).create();
+  var settingsTab = SpreadsheetApp.openById(prop_('SHEET_ID')).getSheetByName('Settings');
+  var known = settingsTab.getDataRange().getValues().map(function (r) { return r[0]; });
+  SETTINGS.forEach(function (s) { if (known.indexOf(s[0]) < 0) settingsTab.appendRow([s[0], String(s[1]), s[2]]); });
+  ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('everyTenMinutes').timeBased().everyMinutes(10).create();
+  ScriptApp.newTrigger('everyMonday').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(8).create();
   console.log('Ready: ' + SpreadsheetApp.openById(prop_('SHEET_ID')).getUrl());
 }
 
