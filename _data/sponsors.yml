@@ -8,4 +8,4 @@ tiers:
 # The logo also runs in the moving strip under the top banner and on the register page.
 # Example: - {name: "BJC", tier: gold, logo: "bjc.png", url: "https://..."}
 list:
-  - {name: "BTL", tier: gold, logo: "btl.svg"}
+  - {name: "BTL", tier: platinum, logo: "btl.svg"}
