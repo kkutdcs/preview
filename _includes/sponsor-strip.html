@@ -11,9 +11,13 @@ list shows grey sample boxes so the strip can be checked; those never reach the 
     {%- for round in (1..2) -%}
     <div class="stripset"{% if round == 2 %} aria-hidden="true"{% endif %}>
       {%- if sp.list.size > 0 -%}
+        {%- comment -%} Repeat short lists so the strip is always wider than the screen. {%- endcomment -%}
+        {%- assign reps = 8 | divided_by: sp.list.size | plus: 1 -%}
+        {%- for r in (1..reps) -%}
         {%- for t in sp.tiers -%}{%- assign items = sp.list | where: "tier", t.id -%}{%- for x in items -%}
-        <a class="sl"{% if x.url %} href="{{ x.url }}" target="_blank" rel="noopener"{% endif %}{% if round == 2 %} tabindex="-1"{% endif %}><img src="{{ '/assets/sponsors/' | append: x.logo | relative_url }}" alt="{{ x.name }}"></a>
+        <a class="sl"{% if x.url %} href="{{ x.url }}" target="_blank" rel="noopener"{% endif %}{% if round == 2 or r > 1 %} tabindex="-1" aria-hidden="true"{% endif %}><img src="{{ '/assets/sponsors/' | append: x.logo | relative_url }}" alt="{{ x.name }}"></a>
         {%- endfor -%}{%- endfor -%}
+        {%- endfor -%}
       {%- else -%}
         {%- for i in (1..6) -%}<span class="sl sample">ตัวอย่างโลโก้ {{ i }}</span>{%- endfor -%}
       {%- endif -%}

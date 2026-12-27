@@ -7,4 +7,5 @@ tiers:
 # Add one line per sponsor once its logo arrives (Paradee 25 Dec: logos go up on receipt).
 # The logo also runs in the moving strip under the top banner and on the register page.
 # Example: - {name: "BJC", tier: gold, logo: "bjc.png", url: "https://..."}
-list: []
+list:
+  - {name: "BTL", tier: gold, logo: "btl.svg"}
