@@ -14,7 +14,7 @@ list shows grey sample boxes so the strip can be checked; those never reach the 
         {%- comment -%} Repeat short lists so the strip is always wider than the screen. {%- endcomment -%}
         {%- assign reps = 8 | divided_by: sp.list.size | plus: 1 -%}
         {%- for r in (1..reps) -%}
-        {%- for t in sp.tiers -%}{%- assign items = sp.list | where: "tier", t.id -%}{%- for x in items -%}
+        {%- for t in sp.tiers -%}{%- assign items = sp.list | where: "tier", t.id -%}{%- for x in items -%}{%- if x.strip == false -%}{%- continue -%}{%- endif -%}
         <a class="sl"{% if x.url %} href="{{ x.url }}" target="_blank" rel="noopener"{% endif %}{% if round == 2 or r > 1 %} tabindex="-1" aria-hidden="true"{% endif %}><img src="{{ '/assets/sponsors/' | append: x.logo | relative_url }}" alt="{{ x.name }}"></a>
         {%- endfor -%}{%- endfor -%}
         {%- endfor -%}
