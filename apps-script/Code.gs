@@ -326,18 +326,28 @@ function everyMonday() {
   var set = settings_(), rows = table_().rows;
   var wait = rows.filter(function (r) { return r.Payment === 'Slip to check'; });
   if (!wait.length) return;
-  MailApp.sendEmail(String(set.digest_to || Session.getEffectiveUser().getEmail()),
-    'สลิปค่าลงทะเบียนรอตรวจสอบ ' + wait.length + ' รายการ | PMS & tDCS', [
+  var link = function (url, name) { return '<a href="' + esc_(url) + '">' + name + '</a>'; };
+  var sheet = SpreadsheetApp.openById(prop_('SHEET_ID')).getUrl();
+  var body = function (html) {     // named links in the HTML version: mail apps other than Gmail show a bare address as a long google.com/url one
+    var t = html ? esc_ : String;
+    return [
       'สลิปค่าลงทะเบียน Workshop รอตรวจสอบ ' + wait.length + ' รายการ', 'บัญชี: ' + ACCOUNT_TH, '',
       wait.map(function (r, i) {
-        return (i + 1) + '. ' + r.RegID + ' ' + r.Name + ' ' + baht_(r.Fee) + (r['Slip check'] ? ' (ไฟล์สลิปซ้ำกับ ' + String(r['Slip check']).slice(13) + ')' : '') + '\n' + r.Slip;
+        return t((i + 1) + '. ' + r.RegID + ' ' + r.Name + ' ' + baht_(r.Fee) + (r['Slip check'] ? ' (ไฟล์สลิปซ้ำกับ ' + String(r['Slip check']).slice(13) + ')' : '')) +
+          '\n' + (html ? link(r.Slip, 'เปิดสลิป ' + esc_(r.RegID)) : r.Slip);
       }).join('\n\n'), '',
       'บันทึกผลในตาราง แท็บ Participants ช่อง Payment',
       '- Paid: ยอดเงินถูกต้อง ระบบจะส่งอีเมลยืนยันพร้อม QR code ให้ผู้ลงทะเบียน',
       '- Slip problem: สลิปไม่ถูกต้อง ระบบจะขอสลิปใหม่จากผู้ลงทะเบียน',
-      SpreadsheetApp.openById(prop_('SHEET_ID')).getUrl(), '',
+      html ? link(sheet, 'เปิดตารางลงทะเบียน') : sheet, '',
       'อีเมลนี้ส่งอัตโนมัติทุกวันจันทร์ เฉพาะเมื่อมีสลิปรอตรวจ'
-    ].join('\n'), { name: SENDER });
+    ].join('\n');
+  };
+  MailApp.sendEmail(String(set.digest_to || Session.getEffectiveUser().getEmail()),
+    'สลิปค่าลงทะเบียนรอตรวจสอบ ' + wait.length + ' รายการ | PMS & tDCS', body(false), {
+      name: SENDER,
+      htmlBody: '<div style="font-family:sans-serif;font-size:16px;line-height:1.6;color:#10292e">' + body(true).replace(/\n/g, '<br>') + '</div>'
+    });
 }
 
 /* ------------------------------------------------------------ the Sheet */

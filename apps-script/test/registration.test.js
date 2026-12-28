@@ -111,6 +111,8 @@ test('Monday email only when slips wait', () => {
   const w = world(); w.ctx.everyMonday(); assert.equal(w.mails.length, 0);
   const r = w.post(wks({ slip: slip() })); w.ctx.everyMonday();
   const m = w.mails[1]; assert.equal(m.to, 'owner@kku.ac.th'); assert.match(m.text, new RegExp('1. ' + r.id + ' .* 3,500 บาท')); assert.match(m.text, /https:\/\/drive/);
+  const html = w.mails[w.mails.length - 1].htmlBody;     // no bare address in the visible text
+  assert.match(html, new RegExp('<a href="[^"]+">เปิดสลิป ' + r.id + '</a>')); assert.doesNotMatch(html.replace(/<[^>]+>/g, ''), /https?:/);
   w.set(r.id, 'Payment', 'Paid'); w.ctx.everyMonday(); assert.equal(w.mails.length, 2);
 });
 test('Paid set by staff while an email is going out is kept', () => {
