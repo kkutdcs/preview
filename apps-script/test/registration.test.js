@@ -70,6 +70,20 @@ test('unpaid place: reminder on day 5, released on day 7, seat opens, late slip 
   assert.equal(w.rows()[0].Payment, 'Expired'); assert.equal(w.get().left.WKS, 40); assert.deepEqual(keys(w), ['pending reminder expired']);
   assert.equal(w.post({ action: 'slip', id: r.id, email: b.email, slip: slip() }).state, 'slip'); assert.equal(w.get().left.WKS, 39);
 });
+test('KKU staff: no slip, place held with no time limit or reminder, QR once marked Paid', () => {
+  const w = world(), b = wks({ pay_by: 'kku', slip: slip() }), r = w.post(b), row = () => w.rows()[0];
+  assert.equal(r.state, 'kku'); assert.equal(r.holdUntil, ''); assert.equal(w.files.length, 0);
+  assert.equal(row().Payment, 'KKU staff'); assert.equal(row().Fee, 3500); assert.equal(row()['Hold until'], '');
+  assert.match(w.mails[0].text, /3,500 บาท คณะทำงานจะดำเนินการแยกต่างหาก/); assert.doesNotMatch(w.mails[0].text, /551-3|register\/pay|PIN/);
+  w.days(20); w.tick(); w.tick(); assert.deepEqual(keys(w), ['kku']); assert.equal(w.get().left.WKS, 39);
+  w.set(r.id, 'Payment', 'Paid'); w.tick(); assert.deepEqual(keys(w), ['kku confirmed']); assert.ok(w.mails[1].inlineImages.qr);
+});
+test('KKU staff: free lecture stays free, and an unpaid person can be moved over in the Sheet', () => {
+  const w = world(); assert.equal(w.post(lec({ pay_by: 'kku' })).state, 'confirmed');
+  const r = w.post(wks({ pay_by: 'transfer' })); assert.equal(r.state, 'pending');
+  w.set(r.id, 'Payment', 'KKU staff'); w.days(20); w.tick(); w.tick();
+  assert.equal(w.rows()[1].Payment, 'KKU staff'); assert.deepEqual(keys(w)[1], 'pending kku');
+});
 test('late slip is refused when the workshop is full', () => {
   const w = world(); w.setting('workshop_seats', '1'); const b = wks(), r = w.post(b); w.days(8); w.tick();
   assert.equal(w.post(wks()).ok, true); assert.equal(w.post({ action: 'slip', id: r.id, email: b.email, slip: slip() }).error, 'full');

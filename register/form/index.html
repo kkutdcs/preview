@@ -48,9 +48,14 @@ title: แบบฟอร์มลงทะเบียน
   </fieldset>
 
   <fieldset class="wks"><legend>4. ชำระเงิน 3,500 บาท</legend>
+    <label class="opt"><input type="radio" name="pay_by" value="transfer" checked><span>{{ f.pay_by.transfer }}</span></label>
+    <label class="opt"><input type="radio" name="pay_by" value="kku"><span>{{ f.pay_by.kku }}<br><small class="muted">ไม่ต้องแนบสลิป</small></span></label>
+    <div data-pay="transfer">
     {% include pay-to.html %}
     <label>สลิปการโอน<input name="slip" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><small>ไฟล์ JPG, PNG หรือ PDF ถ้ายังไม่ได้โอน ส่งแบบฟอร์มก่อนได้ แล้วแนบสลิปผ่านลิงก์ในอีเมล</small></label>
     <p class="muted">{{ f.hold_note }}</p>
+    </div>
+    <p data-pay="kku" hidden>{{ f.kku_note }}</p>
   </fieldset>
 
   <fieldset class="wks"><legend>5. ใบเสร็จรับเงิน</legend>
@@ -80,4 +85,4 @@ title: แบบฟอร์มลงทะเบียน
 <div id="done" class="card" tabindex="-1" hidden></div>
 </div></section>
 <script>window.REG = {api: {{ f.api | jsonify }}, pay: {{ '/register/pay/' | relative_url | jsonify }}, contact: {{ s.contact | jsonify }}};</script>
-<script src="{{ '/assets/js/register.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/register.js' | relative_url }}?v=2"></script>

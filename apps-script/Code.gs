@@ -36,7 +36,8 @@ var COLS = ['RegID', 'PIN', 'Registered at', 'Ticket type', 'Payment', 'Hold unt
   'Photo consent', 'Privacy accepted at', 'Workshop group', 'Emails sent', 'Notes', 'Medical licence no.'];
 
 // Payment values. Everything except Expired and Cancelled holds a place.
-var PAY = ['Free', 'Pending', 'Slip to check', 'Slip problem', 'Paid', 'Waived', 'Expired', 'Cancelled'];
+// KKU staff: pays separately, no slip. No time limit and no reminder; set it to Paid when the fee is settled.
+var PAY = ['Free', 'Pending', 'Slip to check', 'Slip problem', 'KKU staff', 'Paid', 'Waived', 'Expired', 'Cancelled'];
 var GONE = ['Expired', 'Cancelled'];
 var CONFIRMED = ['Free', 'Paid', 'Waived'];
 
@@ -107,14 +108,15 @@ function left_(set, rows, code) {
 
 function register_(b) {
   var p = clean_(b), t = TICKETS[p.ticket];
-  var slip = t.fee && b.slip ? readSlip_(b.slip) : null;
+  var kku = t.fee > 0 && b.pay_by === 'kku';
+  var slip = t.fee && !kku && b.slip ? readSlip_(b.slip) : null;
   checkCanRegister_(p);                            // quick answer before storing a file
   return locked_(function () {
     var tab = checkCanRegister_(p), now = new Date();
     var id = newId_(tab.rows), r = {
       'RegID': id, 'PIN': newPin_(tab.rows), 'Registered at': now, 'Ticket type': t.name,
-      'Payment': t.fee ? 'Pending' : 'Free',
-      'Hold until': t.fee ? new Date(now.getTime() + Number(settings_().hold_days) * 864e5) : '',
+      'Payment': kku ? 'KKU staff' : t.fee ? 'Pending' : 'Free',
+      'Hold until': t.fee && !kku ? new Date(now.getTime() + Number(settings_().hold_days) * 864e5) : '',
       'Name': p.title + (/^(นาย|นาง|นางสาว)$/.test(p.title) ? '' : ' ') + p.name_th,
       'Name EN': p.name_en, 'Tag name': p.tag_name || p.name_th, 'Email': p.email, 'Phone': p.phone,
       'LINE ID': p.line, 'Profession': p.profession, 'Affiliation': p.org, 'Province': p.province,
@@ -125,7 +127,7 @@ function register_(b) {
     if (slip) attachSlip_(r, slip, tab.rows);
     tab.sheet.appendRow(tab.head.map(function (c) { return cell_(r[c]); }));   // the Sheet's own column order
     process_(id);
-    return { state: r.Payment === 'Free' ? 'confirmed' : slip ? 'slip' : 'pending', id: id, holdUntil: thaiDate_(r['Hold until']) };
+    return { state: r.Payment === 'Free' ? 'confirmed' : kku ? 'kku' : slip ? 'slip' : 'pending', id: id, holdUntil: thaiDate_(r['Hold until']) };
   });
 }
 
@@ -239,6 +241,7 @@ function step_(tab, r, set, now) {
   }
   if (CONFIRMED.indexOf(r.Payment) >= 0) { if (!sent_(r, 'confirmed')) mail_(tab, r, 'confirmed'); return; }
   if (r.Payment === 'Slip to check') { if (!sent_(r, 'slip')) mail_(tab, r, 'slip'); return; }
+  if (r.Payment === 'KKU staff') { if (!sent_(r, 'kku')) mail_(tab, r, 'kku'); return; }
   if (r.Payment === 'Pending') {
     if (!sent_(r, 'pending')) mail_(tab, r, 'pending');
     else if (!sent_(r, 'reminder') && hold - now < Number(set.remind_days_before) * 864e5) mail_(tab, r, 'reminder');
@@ -290,6 +293,11 @@ function message_(r, key) {
     subject = 'ได้รับการลงทะเบียนแล้ว กรุณาชำระเงินภายใน ' + until;
     lines = ['ได้รับการลงทะเบียนของท่านแล้ว รหัสลงทะเบียน ' + r.RegID, 'ประเภท: ' + ticket, '']
       .concat(pay, ['', 'ระบบสำรองที่นั่งไว้ถึงวันที่ ' + until + ' หากยังไม่ได้รับสลิป ที่นั่งจะเปิดให้ผู้อื่น', receipt]);
+  } else if (key === 'kku') {
+    subject = 'ได้รับการลงทะเบียนแล้ว';
+    lines = ['ได้รับการลงทะเบียนของท่านในฐานะบุคลากรมหาวิทยาลัยขอนแก่นแล้ว รหัสลงทะเบียน ' + r.RegID, 'ประเภท: ' + ticket, '',
+      'ค่าลงทะเบียน ' + fee + ' คณะทำงานจะดำเนินการแยกต่างหาก ท่านไม่ต้องโอนเงินหรือแนบสลิป',
+      'ระบบสำรองที่นั่งของท่านไว้แล้ว', 'เมื่อเรื่องค่าลงทะเบียนเรียบร้อยแล้ว ท่านจะได้รับอีเมลยืนยันพร้อม QR code สำหรับเช็คอิน', receipt];
   } else if (key === 'reminder') {
     subject = 'เตือนชำระค่าลงทะเบียนภายใน ' + until;
     lines = ['ยังไม่ได้รับสลิปการโอนเงินสำหรับรหัสลงทะเบียน ' + r.RegID, '']

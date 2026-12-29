@@ -95,6 +95,8 @@
         finish('ลงทะเบียนเรียบร้อยแล้ว', ['รหัสลงทะเบียน ' + r.id, 'การบรรยายจัดออนไลน์ผ่าน Zoom ลิงก์จะส่งให้ทางอีเมล 3-5 วันก่อนงาน', 'อีเมลยืนยันส่งไปที่ ' + body.email + ' หากไม่พบ กรุณาดูในโฟลเดอร์ Spam']);
       } else if (r.state === 'pending') {
         finish('ได้รับการลงทะเบียนแล้ว', ['รหัสลงทะเบียน ' + r.id, 'กรุณาโอนค่าลงทะเบียนและแนบสลิปภายใน ' + r.holdUntil, 'รายละเอียดส่งไปที่ ' + body.email + ' แล้ว'], REG.pay + '?id=' + encodeURIComponent(r.id));
+      } else if (r.state === 'kku') {
+        finish('ได้รับการลงทะเบียนแล้ว', ['รหัสลงทะเบียน ' + r.id, 'สำรองที่นั่ง Workshop ให้แล้ว ไม่ต้องโอนเงินหรือแนบสลิป คณะทำงานจะดำเนินการเรื่องค่าลงทะเบียนแยกต่างหาก', 'เมื่อเรียบร้อยแล้ว อีเมลยืนยันพร้อม QR code จะส่งไปที่ ' + body.email]);
       } else {
         finish('ได้รับสลิปแล้ว', [...(r.id ? ['รหัสลงทะเบียน ' + r.id] : []), 'การตรวจสอบสลิปอาจใช้เวลาประมาณ 1 สัปดาห์ เมื่อตรวจแล้ว อีเมลยืนยันพร้อม QR code จะส่งไปที่ ' + body.email]);
       }
@@ -115,6 +117,8 @@
       form.querySelectorAll('.wks, [data-for]').forEach(el => {
         el.hidden = (el.matches('.wks') && (!p || p.value !== 'WKS')) || (!!el.dataset.for && !el.dataset.for.split('|').includes(job));
       });
+      const by = form.querySelector('[name=pay_by]:checked').value;
+      form.querySelectorAll('[data-pay]').forEach(el => { el.hidden = el.dataset.pay !== by; });
     };
     form.addEventListener('change', update);
     update();
