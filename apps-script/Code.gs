@@ -36,8 +36,8 @@ var COLS = ['RegID', 'PIN', 'Registered at', 'Ticket type', 'Payment', 'Hold unt
   'Photo consent', 'Privacy accepted at', 'Workshop group', 'Emails sent', 'Notes', 'Medical licence no.'];
 
 // Payment values. Everything except Expired and Cancelled holds a place.
-// KKU staff: pays by transfer between faculties, no slip. No time limit and no reminder; set it to Paid when the fee is settled.
-var PAY = ['Free', 'Pending', 'Slip to check', 'Slip problem', 'KKU staff', 'Paid', 'Waived', 'Expired', 'Cancelled'];
+// Inter-faculty: KKU staff outside the Faculty of Medicine, fee moved between faculties, no slip. No time limit and no reminder; set it to Paid when the fee is settled.
+var PAY = ['Free', 'Pending', 'Slip to check', 'Slip problem', 'Inter-faculty', 'Paid', 'Waived', 'Expired', 'Cancelled'];
 var GONE = ['Expired', 'Cancelled'];
 var CONFIRMED = ['Free', 'Paid', 'Waived'];
 
@@ -115,7 +115,7 @@ function register_(b) {
     var tab = checkCanRegister_(p), now = new Date();
     var id = newId_(tab.rows), r = {
       'RegID': id, 'PIN': newPin_(tab.rows), 'Registered at': now, 'Ticket type': t.name,
-      'Payment': kku ? 'KKU staff' : t.fee ? 'Pending' : 'Free',
+      'Payment': kku ? 'Inter-faculty' : t.fee ? 'Pending' : 'Free',
       'Hold until': t.fee && !kku ? new Date(now.getTime() + Number(settings_().hold_days) * 864e5) : '',
       'Name': p.title + (/^(นาย|นาง|นางสาว)$/.test(p.title) ? '' : ' ') + p.name_th,
       'Name EN': p.name_en, 'Tag name': p.tag_name || p.name_th, 'Email': p.email, 'Phone': p.phone,
@@ -241,7 +241,7 @@ function step_(tab, r, set, now) {
   }
   if (CONFIRMED.indexOf(r.Payment) >= 0) { if (!sent_(r, 'confirmed')) mail_(tab, r, 'confirmed'); return; }
   if (r.Payment === 'Slip to check') { if (!sent_(r, 'slip')) mail_(tab, r, 'slip'); return; }
-  if (r.Payment === 'KKU staff') { if (!sent_(r, 'kku')) mail_(tab, r, 'kku'); return; }
+  if (r.Payment === 'Inter-faculty') { if (!sent_(r, 'kku')) mail_(tab, r, 'kku'); return; }
   if (r.Payment === 'Pending') {
     if (!sent_(r, 'pending')) mail_(tab, r, 'pending');
     else if (!sent_(r, 'reminder') && hold - now < Number(set.remind_days_before) * 864e5) mail_(tab, r, 'reminder');
@@ -295,7 +295,7 @@ function message_(r, key) {
       .concat(pay, ['', 'ระบบสำรองที่นั่งไว้ถึงวันที่ ' + until + ' หากยังไม่ได้รับสลิป ที่นั่งจะเปิดให้ผู้อื่น', receipt]);
   } else if (key === 'kku') {
     subject = 'ได้รับการลงทะเบียนแล้ว';
-    lines = ['ได้รับการลงทะเบียนของท่านในฐานะบุคลากรมหาวิทยาลัยขอนแก่นแล้ว รหัสลงทะเบียน ' + r.RegID, 'ประเภท: ' + ticket, '',
+    lines = ['ได้รับการลงทะเบียนของท่านแล้ว รหัสลงทะเบียน ' + r.RegID, 'ประเภท: ' + ticket, '',
       'ค่าลงทะเบียน ' + fee + ' ชำระโดยการตัดโอนระหว่างคณะ ซึ่งคณะทำงานจะดำเนินการแยกต่างหาก ท่านไม่ต้องโอนเงินหรือแนบสลิป',
       'ระบบสำรองที่นั่งของท่านไว้แล้ว', 'เมื่อตัดโอนเรียบร้อยแล้ว ท่านจะได้รับอีเมลยืนยันพร้อม QR code สำหรับเช็คอิน', receipt];
   } else if (key === 'reminder') {

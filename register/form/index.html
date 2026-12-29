@@ -49,7 +49,7 @@ title: แบบฟอร์มลงทะเบียน
 
   <fieldset class="wks"><legend>4. ชำระเงิน 3,500 บาท</legend>
     <label class="opt"><input type="radio" name="pay_by" value="transfer" checked><span>{{ f.pay_by.transfer }}</span></label>
-    <label class="opt"><input type="radio" name="pay_by" value="kku"><span>{{ f.pay_by.kku }}<br><small class="muted">ชำระโดยตัดโอนระหว่างคณะ ไม่ต้องแนบสลิป</small></span></label>
+    <label class="opt"><input type="radio" name="pay_by" value="kku"><span>{{ f.pay_by.kku }}<br><small class="muted">{{ f.pay_by.kku_small }}</small></span></label>
     <div data-pay="transfer">
     {% include pay-to.html %}
     <label>สลิปการโอน<input name="slip" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><small>ไฟล์ JPG, PNG หรือ PDF ถ้ายังไม่ได้โอน ส่งแบบฟอร์มก่อนได้ แล้วแนบสลิปผ่านลิงก์ในอีเมล</small></label>
