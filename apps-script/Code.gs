@@ -36,7 +36,7 @@ var COLS = ['RegID', 'PIN', 'Registered at', 'Ticket type', 'Payment', 'Hold unt
   'Photo consent', 'Privacy accepted at', 'Workshop group', 'Emails sent', 'Notes', 'Medical licence no.'];
 
 // Payment values. Everything except Expired and Cancelled holds a place.
-// KKU staff: pays separately, no slip. No time limit and no reminder; set it to Paid when the fee is settled.
+// KKU staff: pays by transfer between faculties, no slip. No time limit and no reminder; set it to Paid when the fee is settled.
 var PAY = ['Free', 'Pending', 'Slip to check', 'Slip problem', 'KKU staff', 'Paid', 'Waived', 'Expired', 'Cancelled'];
 var GONE = ['Expired', 'Cancelled'];
 var CONFIRMED = ['Free', 'Paid', 'Waived'];
@@ -296,8 +296,8 @@ function message_(r, key) {
   } else if (key === 'kku') {
     subject = 'ได้รับการลงทะเบียนแล้ว';
     lines = ['ได้รับการลงทะเบียนของท่านในฐานะบุคลากรมหาวิทยาลัยขอนแก่นแล้ว รหัสลงทะเบียน ' + r.RegID, 'ประเภท: ' + ticket, '',
-      'ค่าลงทะเบียน ' + fee + ' คณะทำงานจะดำเนินการแยกต่างหาก ท่านไม่ต้องโอนเงินหรือแนบสลิป',
-      'ระบบสำรองที่นั่งของท่านไว้แล้ว', 'เมื่อเรื่องค่าลงทะเบียนเรียบร้อยแล้ว ท่านจะได้รับอีเมลยืนยันพร้อม QR code สำหรับเช็คอิน', receipt];
+      'ค่าลงทะเบียน ' + fee + ' ชำระโดยการตัดโอนระหว่างคณะ ซึ่งคณะทำงานจะดำเนินการแยกต่างหาก ท่านไม่ต้องโอนเงินหรือแนบสลิป',
+      'ระบบสำรองที่นั่งของท่านไว้แล้ว', 'เมื่อตัดโอนเรียบร้อยแล้ว ท่านจะได้รับอีเมลยืนยันพร้อม QR code สำหรับเช็คอิน', receipt];
   } else if (key === 'reminder') {
     subject = 'เตือนชำระค่าลงทะเบียนภายใน ' + until;
     lines = ['ยังไม่ได้รับสลิปการโอนเงินสำหรับรหัสลงทะเบียน ' + r.RegID, '']

@@ -74,7 +74,7 @@ test('KKU staff: no slip, place held with no time limit or reminder, QR once mar
   const w = world(), b = wks({ pay_by: 'kku', slip: slip() }), r = w.post(b), row = () => w.rows()[0];
   assert.equal(r.state, 'kku'); assert.equal(r.holdUntil, ''); assert.equal(w.files.length, 0);
   assert.equal(row().Payment, 'KKU staff'); assert.equal(row().Fee, 3500); assert.equal(row()['Hold until'], '');
-  assert.match(w.mails[0].text, /3,500 บาท คณะทำงานจะดำเนินการแยกต่างหาก/); assert.doesNotMatch(w.mails[0].text, /551-3|register\/pay|PIN/);
+  assert.match(w.mails[0].text, /3,500 บาท ชำระโดยการตัดโอนระหว่างคณะ/); assert.doesNotMatch(w.mails[0].text, /551-3|register\/pay|PIN/);
   w.days(20); w.tick(); w.tick(); assert.deepEqual(keys(w), ['kku']); assert.equal(w.get().left.WKS, 39);
   w.set(r.id, 'Payment', 'Paid'); w.tick(); assert.deepEqual(keys(w), ['kku confirmed']); assert.ok(w.mails[1].inlineImages.qr);
 });
