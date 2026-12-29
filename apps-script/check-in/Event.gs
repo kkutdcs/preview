@@ -19,7 +19,7 @@ function eventConfig_() {
     sessions: '12 Feb PMS, 13 Feb tDCS',
     items: 'Name tag, Documents, Food coupon',
     status_field: 'Payment',
-    status_ok_values: 'Free, Paid, Waived'
+    status_ok_values: 'Free, Inter-faculty, Paid, Waived'
   };
 }
 
