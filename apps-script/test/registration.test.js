@@ -70,37 +70,27 @@ test('unpaid place: reminder on day 5, released on day 7, seat opens, late slip 
   assert.equal(w.rows()[0].Payment, 'Expired'); assert.equal(w.get().left.WKS, 40); assert.deepEqual(keys(w), ['pending reminder expired']);
   assert.equal(w.post({ action: 'slip', id: r.id, email: b.email, slip: slip() }).state, 'slip'); assert.equal(w.get().left.WKS, 39);
 });
-test('inter-faculty: no slip, QR code at once, no time limit, one email even after Paid', () => {
-  const w = world(), b = wks({ pay_by: 'kku', slip: slip(), rcpt_name: 'นาย ก', rcpt_addr: '123 คณะเทคนิคการแพทย์ มข.' }), r = w.post(b), row = () => w.rows()[0];
-  assert.equal(r.state, 'kku'); assert.equal(r.holdUntil, ''); assert.equal(w.files.length, 0);
-  assert.equal(row().Payment, 'Inter-faculty'); assert.equal(row().Fee, 3500); assert.equal(row()['Hold until'], '');
-  assert.ok(w.mails[0].inlineImages.qr); assert.match(w.mails[0].text, /PIN/); assert.match(w.mails[0].text, /3,500 บาท ชำระโดยการตัดโอนระหว่างคณะ/); assert.doesNotMatch(w.mails[0].text, /551-3|register\/pay/);
-  w.days(20); w.tick(); w.tick(); assert.equal(w.get().left.WKS, 39);
-  w.set(r.id, 'Payment', 'Paid'); w.tick(); assert.deepEqual(keys(w), ['confirmed']); assert.equal(w.mails.length, 1);
-});
-test('inter-faculty: a Faculty of Medicine receipt is held without a QR code until someone decides', () => {
-  const w = world(), r = w.post(wks({ pay_by: 'kku', rcpt_name: 'สาขาสรีรวิทยา คณะแพทยศาสตร์ มข.' }));
-  assert.equal(r.state, 'kku_check'); assert.equal(w.rows()[0].Payment, 'Inter-faculty check');
-  assert.equal(w.mails[0].inlineImages, undefined); assert.doesNotMatch(w.mails[0].text, /PIN|551-3/);
-  w.days(20); w.tick(); w.tick(); assert.deepEqual(keys(w), ['kku']); assert.equal(w.get().left.WKS, 39);
-  w.set(r.id, 'Payment', 'Inter-faculty'); w.tick(); assert.deepEqual(keys(w), ['kku confirmed']); assert.ok(w.mails[1].inlineImages.qr);
-});
-test('inter-faculty: which receipts pass', () => {
-  const ok = world().ctx.kkuReceiptOk_;
-  for (const [n, a] of [['คณะเทคนิคการแพทย์', 'มข.'], ['นาย วิ', '123 คณะเทคนิคการแพทย์ มข.'], ['คณะทันตแพทยศาสตร์', 'มข.'], ['คณะสัตวแพทยศาสตร์ มหาวิทยาลัยขอนแก่น', ''], ['คณะพยาบาลศาสตร์', ''], ['Faculty of Veterinary Medicine', 'KKU'], ['สำนักงานอธิการบดี', '123 ถ.มิตรภาพ']]) assert.equal(ok(n, a), true, n);
-  for (const [n, a] of [['คณะแพทยศาสตร์', ''], ['คณะ แพทย์ศาสตร์', ''], ['นางสาว ข', 'สาขาวิชาสรีรวิทยา มข.'], ['โรงพยาบาลศรีนครินทร์', ''], ['รพ. ศรีนครินทร์', ''], ['Faculty of Medicine, KKU', ''], ['MD KKU', ''], ['คณะแพทย์ มข', ''], ['-', '-'], ['', 'มข.']]) assert.equal(ok(n, a), false, n);
-});
-test('inter-faculty: invisible characters and spacing cannot hide a Faculty of Medicine receipt', () => {
-  const addr = 'หน่วยกายภาพบำบัด\u200b งานเวชกรรมฟื้นฟู\u200b รพ.ศรี\u200bนครินทร์\u200b', w = world(), ok = w.ctx.kkuReceiptOk_;
-  assert.equal(ok('นางสาว ข\u200b', addr), false);
-  for (const c of ['\u200b', '\u200c', '\u200d', '\u2060', '\ufeff', '\u00ad', '\u00a0', ' ', '-', '\n']) {
-    assert.equal(ok('คณะแพทย' + c + 'ศาสตร์', ''), false); assert.equal(ok('นางสาว ข', 'สรีร' + c + 'วิทยา'), false);
-    assert.equal(ok('คณะทันต' + c + 'แพทยศาสตร์', 'มข.'), true);
+test('inter-faculty: always held without a QR code until someone checks it, then one confirmation', () => {
+  for (const rcpt_name of ['คณะเทคนิคการแพทย์ มข.', 'คณะแพทยศาสตร์ มข.', '-']) {
+    const w = world(), b = wks({ pay_by: 'kku', slip: slip(), rcpt_name }), r = w.post(b), row = () => w.rows()[0];
+    assert.equal(r.state, 'kku_check'); assert.equal(r.holdUntil, ''); assert.equal(w.files.length, 0);
+    assert.equal(row().Payment, 'Inter-faculty check'); assert.equal(row().Fee, 3500); assert.equal(row()['Hold until'], '');
+    assert.equal(w.mails[0].inlineImages, undefined); assert.match(w.mails[0].text, /ตรวจสอบข้อมูลใบเสร็จก่อน/); assert.doesNotMatch(w.mails[0].text, /PIN|551-3|register\/pay/);
+    w.days(20); w.tick(); w.tick(); assert.deepEqual(keys(w), ['kku']); assert.equal(w.get().left.WKS, 39);
+    w.set(r.id, 'Payment', 'Inter-faculty'); w.tick(); w.tick(); assert.deepEqual(keys(w), ['kku confirmed']);
+    assert.ok(w.mails[1].inlineImages.qr); assert.match(w.mails[1].text, /3,500 บาท ชำระโดยการตัดโอนระหว่างคณะ/);
+    w.set(r.id, 'Payment', 'Paid'); w.tick(); assert.equal(w.mails.length, 2);
   }
-  assert.equal(ok('\u200b\u200b\u200b', 'มข.'), false);
-  const r = w.post(wks({ pay_by: 'kku', rcpt_name: 'ทดสอบ\u200b ระบบ', rcpt_addr: addr }));
-  assert.equal(r.state, 'kku_check'); assert.equal(w.rows()[0].Payment, 'Inter-faculty check'); assert.equal(w.mails[0].inlineImages, undefined);
-  assert.equal(w.rows()[0]['Receipt address'], 'หน่วยกายภาพบำบัด งานเวชกรรมฟื้นฟู รพ.ศรีนครินทร์');
+});
+test('inter-faculty: a person moved to slip payment after a QR code went out gets no second bank email, and a new QR code once Paid', () => {
+  const w = world(), b = wks({ pay_by: 'kku' }), r = w.post(b); w.set(r.id, 'Payment', 'Inter-faculty'); w.set(r.id, 'Emails sent', 'confirmed'); w.tick();
+  const n = w.mails.length; w.set(r.id, 'Hold until', '2027-01-31 23:59'); w.set(r.id, 'Payment', 'Pending'); w.set(r.id, 'Emails sent', 'pending'); w.tick();
+  assert.equal(w.mails.length, n); assert.equal(w.rows()[0].Payment, 'Pending');
+  assert.equal(w.post({ action: 'slip', id: r.id, email: b.email, slip: slip() }).state, 'slip');
+  w.set(r.id, 'Payment', 'Paid'); w.tick(); assert.deepEqual(keys(w), ['pending slip confirmed']); assert.ok(w.mails[n + 1].inlineImages.qr);
+});
+test('invisible characters are removed, so they cannot get past the duplicate check', () => {
+  const w = world(), r = w.post(wks({ rcpt_addr: 'รพ.ศรี\u200bนครินทร์\u200b' })); assert.ok(r.ok); assert.equal(w.rows()[0]['Receipt address'], 'รพ.ศรีนครินทร์');
   const b = lec(); assert.ok(w.post(b).ok); assert.equal(w.post({ ...b, email: b.email + '\u200b' }).error, 'duplicate');
 });
 test('inter-faculty: free lecture stays free; moving an old row over in the Sheet sends the QR code', () => {
