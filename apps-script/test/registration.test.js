@@ -90,6 +90,19 @@ test('inter-faculty: which receipts pass', () => {
   for (const [n, a] of [['คณะเทคนิคการแพทย์', 'มข.'], ['นาย วิ', '123 คณะเทคนิคการแพทย์ มข.'], ['คณะทันตแพทยศาสตร์', 'มข.'], ['คณะสัตวแพทยศาสตร์ มหาวิทยาลัยขอนแก่น', ''], ['คณะพยาบาลศาสตร์', ''], ['Faculty of Veterinary Medicine', 'KKU'], ['สำนักงานอธิการบดี', '123 ถ.มิตรภาพ']]) assert.equal(ok(n, a), true, n);
   for (const [n, a] of [['คณะแพทยศาสตร์', ''], ['คณะ แพทย์ศาสตร์', ''], ['นางสาว ข', 'สาขาวิชาสรีรวิทยา มข.'], ['โรงพยาบาลศรีนครินทร์', ''], ['รพ. ศรีนครินทร์', ''], ['Faculty of Medicine, KKU', ''], ['MD KKU', ''], ['คณะแพทย์ มข', ''], ['-', '-'], ['', 'มข.']]) assert.equal(ok(n, a), false, n);
 });
+test('inter-faculty: invisible characters and spacing cannot hide a Faculty of Medicine receipt', () => {
+  const addr = 'หน่วยกายภาพบำบัด\u200b งานเวชกรรมฟื้นฟู\u200b รพ.ศรี\u200bนครินทร์\u200b', w = world(), ok = w.ctx.kkuReceiptOk_;
+  assert.equal(ok('นางสาว ข\u200b', addr), false);
+  for (const c of ['\u200b', '\u200c', '\u200d', '\u2060', '\ufeff', '\u00ad', '\u00a0', ' ', '-', '\n']) {
+    assert.equal(ok('คณะแพทย' + c + 'ศาสตร์', ''), false); assert.equal(ok('นางสาว ข', 'สรีร' + c + 'วิทยา'), false);
+    assert.equal(ok('คณะทันต' + c + 'แพทยศาสตร์', 'มข.'), true);
+  }
+  assert.equal(ok('\u200b\u200b\u200b', 'มข.'), false);
+  const r = w.post(wks({ pay_by: 'kku', rcpt_name: 'ทดสอบ\u200b ระบบ', rcpt_addr: addr }));
+  assert.equal(r.state, 'kku_check'); assert.equal(w.rows()[0].Payment, 'Inter-faculty check'); assert.equal(w.mails[0].inlineImages, undefined);
+  assert.equal(w.rows()[0]['Receipt address'], 'หน่วยกายภาพบำบัด งานเวชกรรมฟื้นฟู รพ.ศรีนครินทร์');
+  const b = lec(); assert.ok(w.post(b).ok); assert.equal(w.post({ ...b, email: b.email + '\u200b' }).error, 'duplicate');
+});
 test('inter-faculty: free lecture stays free; moving an old row over in the Sheet sends the QR code', () => {
   const w = world(); assert.equal(w.post(lec({ pay_by: 'kku' })).state, 'confirmed');
   const r = w.post(wks({ pay_by: 'transfer' })); assert.equal(r.state, 'pending');

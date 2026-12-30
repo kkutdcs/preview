@@ -135,9 +135,10 @@ function register_(b) {
 
 /** Can this receipt use the inter-faculty route? Not if it is under the KKU Faculty of Medicine, its physiology department or Srinagarind Hospital, or if the name is missing. */
 function kkuReceiptOk_(name, addr) {
-  if (!/[A-Za-z\u0E01-\u0E4E]{2}/.test(name)) return false;
-  var s = (name + ' ' + addr).toLowerCase().replace(/[\s.]+/g, '').replace(/(ทันต|สัตว)แพทย์?ศาสตร์/g, '');   // dentistry and veterinary medicine are other faculties
-  return !/แพทย์?ศาสตร์|คณะแพทย|สรีรวิทยา|(รพ|โรงพยาบาล)ศรีนครินทร์|facultyofmedicine|schoolofmedicine|mdkku|physiology|srinagarind/.test(s);
+  if (!/[A-Za-z\u0E01-\u0E4E]{2}/.test(visible_(name))) return false;
+  // Compare letters only, so spaces, dots, invisible characters and Thai tone or silent marks cannot hide a name.
+  var s = (name + ' ' + addr).toLowerCase().replace(/[^a-z\u0E01-\u0E46]+/g, '').replace(/(ทันต|สัตว)แพทยศาสตร/g, '');   // dentistry and veterinary medicine are other faculties
+  return !/แพทยศาสตร|คณะแพทย|สรีรวิทยา|ศรีนครินทร|facultyofmedicine|schoolofmedicine|mdkku|physiology|srinagarind/.test(s);
 }
 
 function checkCanRegister_(p) {
@@ -148,11 +149,14 @@ function checkCanRegister_(p) {
   return tab;
 }
 
+/** Removes characters nobody can see, such as the zero-width spaces that come along when Thai text is pasted. */
+function visible_(v) { return String(v == null ? '' : v).replace(/[\u00AD\u034F\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, ''); }
+
 function clean_(b) {
   var p = {}, max = { rcpt_addr: 500, allergy: 300, needs: 300 };
   ['ticket', 'title', 'name_th', 'name_en', 'tag_name', 'email', 'phone', 'line', 'profession', 'org', 'province',
    'licence', 'md_licence', 'rcpt_name', 'rcpt_addr', 'tax_id', 'diet', 'allergy', 'needs', 'photo'].forEach(function (k) {
-    p[k] = String(b[k] == null ? '' : b[k]).replace(/\s+/g, ' ').trim().slice(0, max[k] || 150);
+    p[k] = visible_(b[k]).replace(/\s+/g, ' ').trim().slice(0, max[k] || 150);
   });
   if (!TICKETS.hasOwnProperty(p.ticket)) throw fail_('invalid', 'ticket');
   var need = ['title', 'name_th', 'name_en', 'email', 'phone', 'profession', 'org'];
