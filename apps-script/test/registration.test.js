@@ -62,13 +62,30 @@ test('workshop: pending, slip, staff marks Paid, QR goes out once', () => {
   assert.ok(w.mails[2].inlineImages.qr.bytes.length > 500); assert.match(w.mails[2].text, /Hybrid 1-2[^]*5AB[^]*PIN[^]*แผนที่/);
   assert.equal(w.post({ action: 'slip', id: r.id, email: b.email, slip: slip() }).error, 'already_paid');
 });
-test('unpaid place: reminder on day 5, released on day 7, seat opens, late slip takes it back', () => {
-  const w = world(), b = wks(), r = w.post(b);
+test('unpaid place when the workshop is full: reminder on day 5, released on day 7, seat opens, late slip takes it back', () => {
+  const w = world(); w.setting('workshop_seats', '1'); const b = wks(), r = w.post(b);
   w.days(4.9); w.tick(); assert.deepEqual(keys(w), ['pending']);
   w.days(0.2); w.tick(); w.tick(); assert.deepEqual(keys(w), ['pending reminder']);
-  assert.equal(w.get().left.WKS, 39); w.days(2); w.tick(); w.tick();
-  assert.equal(w.rows()[0].Payment, 'Expired'); assert.equal(w.get().left.WKS, 40); assert.deepEqual(keys(w), ['pending reminder expired']);
-  assert.equal(w.post({ action: 'slip', id: r.id, email: b.email, slip: slip() }).state, 'slip'); assert.equal(w.get().left.WKS, 39);
+  assert.equal(w.get().left.WKS, 0); w.days(2); w.tick(); w.tick();
+  assert.equal(w.rows()[0].Payment, 'Expired'); assert.equal(w.get().left.WKS, 1); assert.deepEqual(keys(w), ['pending reminder expired']);
+  assert.equal(w.post({ action: 'slip', id: r.id, email: b.email, slip: slip() }).state, 'slip'); assert.equal(w.get().left.WKS, 0);
+});
+test('unpaid place while the workshop has room: 7 more days each time, one email each, released once it is full', () => {
+  const w = world(), b = wks(), r = w.post(b), hold = () => +new Date(w.rows()[0]['Hold until']), h0 = hold();
+  w.days(5.1); w.tick(); w.days(2); w.tick(); w.tick();
+  assert.equal(w.rows()[0].Payment, 'Pending'); assert.equal(hold(), h0 + 7 * 864e5); assert.deepEqual(keys(w), ['pending reminder extended']);
+  assert.equal(w.mails.length, 3); assert.match(w.mails[2].subject, /ขยายเวลา.*24 ม.ค. 2570/); assert.match(w.mails[2].text, /551-3-02668-4[^]*register\/pay/);
+  w.days(7); w.tick(); w.tick(); assert.equal(hold(), Date.parse('2027-01-31T10:00:00+07:00')); assert.equal(w.mails.length, 4);
+  w.setting('workshop_seats', '1'); w.days(7); w.tick(); assert.equal(w.rows()[0].Payment, 'Expired');
+});
+test('an extension stops at the close of registration, then the place is released', () => {
+  const w = world(); w.at('2027-01-20T03:00:00Z'); w.post(wks()); w.at('2027-01-27T04:00:00Z'); w.tick();
+  assert.equal(+new Date(w.rows()[0]['Hold until']), Date.parse('2027-01-31T23:59:00+07:00')); assert.equal(w.rows()[0].Payment, 'Pending');
+  w.at('2027-01-31T17:05:00Z'); w.tick(); w.tick(); assert.equal(w.rows()[0].Payment, 'Expired');
+});
+test('full workshop: releasing one place leaves room, so the next unpaid place is extended', () => {
+  const w = world(); w.setting('workshop_seats', '2'); w.post(wks()); w.post(wks()); w.days(7.1); w.tick();
+  assert.deepEqual(w.rows().map(r => r.Payment), ['Expired', 'Pending']);
 });
 test('inter-faculty: always held without a QR code until someone checks it, then one confirmation', () => {
   for (const rcpt_name of ['คณะเทคนิคการแพทย์ มข.', 'คณะแพทยศาสตร์ มข.', '-']) {
@@ -109,7 +126,7 @@ test('slip problem: asks again, new slip goes back to checking, second problem a
   assert.equal(w.rows()[0].Payment, 'Slip problem'); assert.deepEqual(keys(w), ['slip problem']);
   w.post({ action: 'slip', id: r.id, email: b.email, slip: slip('b') }); assert.deepEqual(keys(w), ['slip']);
   w.set(r.id, 'Payment', 'Slip problem'); w.tick(); assert.deepEqual(keys(w), ['slip problem']);
-  w.days(8); w.tick(); assert.equal(w.rows()[0].Payment, 'Expired');
+  w.setting('workshop_seats', '1'); w.days(8); w.tick(); assert.equal(w.rows()[0].Payment, 'Expired');
 });
 test('quotas are separate, duplicates and closing are refused', () => {
   const w = world(); w.setting('lecture_seats', '2');

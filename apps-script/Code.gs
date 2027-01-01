@@ -47,7 +47,7 @@ var SETTINGS = [
   ['closes_at', '2027-01-31 23:59', 'Last minute to register, Thai time.'],
   ['lecture_seats', 60, 'Places for Lecture.'],
   ['workshop_seats', 40, 'Places for Lecture + Workshop.'],
-  ['hold_days', 7, 'Days an unpaid workshop place is held.'],
+  ['hold_days', 7, 'Days an unpaid workshop place is held. While places are left, it is extended by the same number of days.'],
   ['remind_days_before', 2, 'Payment reminder goes out this many days before the place is released.'],
   ['digest_to', '', 'Gets one email every Monday listing the slips waiting to be checked. Blank = the script owner.']
 ];
@@ -215,7 +215,7 @@ function attachSlip_(r, slip, rows) {
 
 /* ------------------------------------------------------------ emails and time limits */
 
-/** Runs every 10 minutes: sends due emails and releases unpaid places. */
+/** Runs every 10 minutes: sends due emails, and extends or releases unpaid places. */
 function everyTenMinutes() {
   locked_(function () { process_(null); });
 }
@@ -238,6 +238,13 @@ function step_(tab, r, set, now) {
     return;
   }
   if ((r.Payment === 'Pending' || r.Payment === 'Slip problem') && hold && hold < now) {
+    var later = extension_(tab, set, hold, now);
+    if (later) {
+      r['Hold until'] = later;
+      save_(tab, r);                               // first the new deadline, so a failed email can never release the place
+      mail_(tab, r, 'extended');
+      return;
+    }
     r.Payment = 'Expired';
     save_(tab, r);
     mail_(tab, r, 'expired');
@@ -250,6 +257,15 @@ function step_(tab, r, set, now) {
     if (!sent_(r, 'pending')) mail_(tab, r, 'pending');
     else if (!sent_(r, 'reminder') && hold - now < Number(set.remind_days_before) * 864e5) mail_(tab, r, 'reminder');
   }
+}
+
+/** While workshop places are left, an unpaid place gets hold_days more instead of being released, but never past the close of registration. Returns the new deadline, or null to release the place. */
+function extension_(tab, set, hold, now) {
+  if (left_(set, tab.rows, 'WKS') < 1) return null;
+  var add = Number(set.hold_days) * 864e5, later = hold + add;
+  if (later <= now) later = now + add;
+  later = Math.min(later, Math.floor(closesAt_(set).getTime() / 6e4) * 6e4);
+  return later > now ? new Date(later) : null;
 }
 
 function sent_(r, key) { return (' ' + r['Emails sent'] + ' ').indexOf(' ' + key + ' ') >= 0; }
@@ -308,6 +324,10 @@ function message_(r, key) {
     subject = 'เตือนชำระค่าลงทะเบียนภายใน ' + until;
     lines = ['ยังไม่ได้รับสลิปการโอนเงินสำหรับรหัสลงทะเบียน ' + r.RegID, '']
       .concat(pay, ['', 'ระบบสำรองที่นั่งไว้ถึงวันที่ ' + until]);
+  } else if (key === 'extended') {
+    subject = 'ขยายเวลาชำระค่าลงทะเบียนถึง ' + until;
+    lines = ['ยังไม่ได้รับสลิปการโอนเงินสำหรับรหัสลงทะเบียน ' + r.RegID, 'เนื่องจาก Workshop ยังมีที่นั่งว่าง ระบบจึงขยายเวลาสำรองที่นั่งของท่านถึงวันที่ ' + until, '']
+      .concat(pay, ['', 'หาก Workshop เต็มและยังไม่ได้รับสลิปเมื่อครบกำหนด ที่นั่งจะเปิดให้ผู้อื่น']);
   } else if (key === 'slip') {
     subject = 'ได้รับสลิปแล้ว กำลังตรวจสอบ';
     lines = ['ได้รับการลงทะเบียนและสลิปการโอนเงินแล้ว รหัสลงทะเบียน ' + r.RegID, 'ประเภท: ' + ticket, '',
