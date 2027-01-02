@@ -5,7 +5,7 @@
 window.BoothSlip = (() => {
 let S, photos = [];
 const imgs = new Map(), SAMPLE = [], SAMPLE_LINK = '', say = () => {};
-const HUE = { ink: '#10292e', panel: '#0b4f5c', PMS: '#11867f', tDCS: '#5b3fa8' };      // the website's colours
+const HUE = { ink: '#10292e', panel: '#0b4f5c', PMS: '#11867f', tDCS: '#5b3fa8' };      // set from event.json
 const FONT = '"IBM Plex Sans Thai",sans-serif';
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 
@@ -120,6 +120,7 @@ function makeSlip(forPrint,guestLink,colour){     // the booth page passes each 
 
 const load = src => imgs.has(src) ? Promise.resolve() : new Promise(r => { const i = new Image(); i.onload = () => { imgs.set(src, i); r(); }; i.onerror = () => r(); i.src = src; });
 return {
+  colours(c) { Object.assign(HUE, { ink: c.text || HUE.ink, panel: c.title || HUE.panel, PMS: c.PMS || HUE.PMS, tDCS: c.tDCS || HUE.tDCS }); },
   async ready(t) {
     await Promise.all([...t.hosts, ...t.sponsors].map(l => load(l.src)));
     try { await Promise.all([400, 500, 600, 700].map(w => document.fonts.load(`${w} 30px "IBM Plex Sans Thai"`, 'กขค Abc'))); } catch (e) {}

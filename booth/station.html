@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>Photo booth print station</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;padding:32px 24px;font:18px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;color:#10292e;background:#fff}main{max-width:760px;margin:0 auto}h1{margin:0 0 8px;font-size:30px;line-height:1.3}#now{font-size:24px;font-weight:600;margin:20px 0}button{min-height:48px;padding:8px 24px;border:0;border-radius:8px;background:var(--button,#c4462c);color:#fff;font:600 18px inherit;font-family:inherit;cursor:pointer}button.line{background:#fff;color:inherit;box-shadow:inset 0 0 0 2px #4f6468}li{margin:6px 0}code{background:#edf4f3;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}#last{display:block;width:200px;margin-top:20px;border:1px solid #d3dfe0}</style>
+</head><body><main>
+<h1 id="t">Print station</h1><p>This computer prints the slips that the booth sends. Leave this page open and keep the computer awake.</p>
+<p id="now" role="status">Starting</p><button id="start">Start printing</button> <button class="line" id="again" hidden>Print the last slip again</button>
+<img id="last" alt="Last slip" hidden>
+<h2>Set up once</h2><ol><li>Install the printer’s own driver and make it the default printer.</li><li>In the driver, choose the paper width of the roll, no margins, and cut after each page.</li>
+<li>To print without a window each time, close Chrome, then start it with <code>--kiosk-printing</code>.<br>Mac, in Terminal: <code>open -a "Google Chrome" --args --kiosk-printing</code><br>Windows: add <code>--kiosk-printing</code> to the end of Target in the Chrome shortcut.</li></ol>
+</main><script src="event.js"></script><script src="print.js"></script><script src="station.js"></script></body></html>

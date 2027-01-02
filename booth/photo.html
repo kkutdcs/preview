@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>ดาวน์โหลดรูปจาก Photo Booth</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.7 "IBM Plex Sans Thai",system-ui,sans-serif;color:#10292e;background:#fff}header{background:var(--bg,#073841);color:#fff;padding:28px 18px}header h1{margin:0 auto;max-width:960px;font-size:28px;line-height:1.3}main{max-width:996px;margin:0 auto;padding:28px 18px 48px}</style>
+</head><body><header><h1 id="t">Photo Booth</h1></header><main><div id="photobooth"></div></main>
+<script src="event.js"></script><script src="photo.js"></script>
+<script>BoothEvent.then(e => { document.getElementById('t').textContent = e.name; document.documentElement.style.setProperty('--bg', e.colours.background); });</script>
+</body></html>

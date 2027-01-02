@@ -28,6 +28,12 @@ Built with Jekyll, which GitHub Pages runs automatically. There is nothing to in
 - `api` in `_data/form.yml` is the web app address of `apps-script/Code.gs`, which runs in the organiser's Google account. After changing `Code.gs`, paste it into the Apps Script project, then Deploy > Manage deployments > edit > New version. The address stays the same.
 - Tests: `node --test apps-script/test/registration.test.js`
 
+### Photo booth (test site only so far)
+- `booth/` is a self-contained kit, the same files as `photo-booth/` in `drmattchoo/KKUevent`. Only `booth/event.json` and `booth/template.json` belong to this event.
+- `photo/` is the download page that guests open from the QR on the slip.
+- `apps-script/photo-booth/Code.gs` keeps the photos in a private Drive folder. The booth key is never in this repo.
+- Do not copy `booth/`, `photo/` or the booth lines in `privacy/` to the live site before Matthew and the project head agree.
+
 ## Live and test sites
 Both repos hold the same files. The only difference is in `_config.yml`: the test site has `baseurl: "/preview"` and `preview: true`, which adds a red TEST banner and hides it from search engines.
 

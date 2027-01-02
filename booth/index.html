@@ -1,6 +1,3 @@
----
-layout: null
----
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,15 +8,15 @@ layout: null
 <style>
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{background:#073841;color:#fff;font:20px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{background:var(--background,#073841);color:#fff;font:20px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;font-size:16px}header b{font-size:20px}
 main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 24px 24px;text-align:center}
-.cam{position:relative;width:min(100%,calc((100dvh - 290px)*1.5));aspect-ratio:3/2;background:#000;border-radius:12px;overflow:hidden}
+.cam{position:relative;width:min(100%,calc((100dvh - 330px)*1.5));aspect-ratio:3/2;background:#000;border-radius:12px;overflow:hidden}
 video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
 #count{position:absolute;inset:0;display:grid;place-items:center;font-size:min(40vh,300px);font-weight:700;text-shadow:0 4px 30px #000;line-height:1}
 #nth{position:absolute;left:0;right:0;bottom:14px;font-size:24px;font-weight:600;text-shadow:0 1px 8px #000}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#flash.on{opacity:1}
-button,.btn{min-height:64px;padding:10px 34px;border:0;border-radius:10px;background:#c4462c;color:#fff;font:600 24px "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+button,.btn{min-height:64px;padding:10px 34px;border:0;border-radius:10px;background:var(--button,#c4462c);color:#fff;font:600 24px "IBM Plex Sans Thai",sans-serif;cursor:pointer}
 button.line{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
 button.small{min-height:44px;font-size:16px;padding:6px 16px}
 :focus-visible{outline:4px solid #f2a33a;outline-offset:3px}
@@ -30,32 +27,53 @@ p{margin:0}.note{font-size:17px;max-width:44em;color:#d5e9e7}
 .slip canvas{display:block;width:min(38vw,380px);height:auto}
 .side{display:flex;flex-direction:column;gap:20px;align-items:center}.side h1{font-size:36px;line-height:1.25;margin:0}
 #qr{width:min(260px,60vw);height:auto;background:#fff;border-radius:8px;image-rendering:pixelated}
-#staff{text-align:left;max-width:640px;display:grid;gap:16px;justify-items:start}#staff h1{margin:0;font-size:30px}
+#staff{align-self:stretch;overflow:auto;text-align:left;font-size:17px;user-select:text;-webkit-user-select:text}#staff>*{max-width:720px;margin-left:auto;margin-right:auto}#staff h1{margin-top:0;font-size:30px}#staff h2{font-size:21px;margin:28px 0 10px}
+#panel section{display:grid;gap:12px;justify-items:start}#kinds{display:grid;gap:10px}#kinds label,.tick{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+input[type=radio],input[type=checkbox]{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:var(--button,#c4462c)}
+input.t,select.t{font:inherit;min-height:46px;padding:6px 12px;border:0;border-radius:8px;background:#fff;color:#10292e;width:min(100%,420px);display:block;margin-top:4px}
+#result2{min-height:1.5em;font-weight:600}a{color:inherit}
+#intro .tick{max-width:48em;margin:0 auto 18px;text-align:left;font-size:17px}#agree{width:32px;height:32px}button:disabled{opacity:.45;cursor:default}
+dialog{border:0;border-radius:12px;padding:20px;color:#10292e;font:inherit;max-width:none;max-height:none}dialog::backdrop{background:rgba(0,0,0,.6)}
+#policy[open]{display:flex;flex-direction:column;gap:14px;width:min(94vw,900px);height:min(90dvh,1000px)}#pframe{flex:1;border:1px solid #d3dfe0;border-radius:6px;width:100%;background:#fff}#lock form{display:grid;gap:14px}
 input[type=file]{font:inherit;font-size:16px;max-width:100%}
 @media(max-width:700px){body{font-size:17px}main{padding:0 14px 14px;justify-content:flex-start;overflow:auto}#result{display:flex;flex-direction:column;height:auto;gap:20px}.slip{height:auto;max-height:none;order:2;flex:none}.slip canvas{width:min(78vw,340px)}.side h1{font-size:26px}button{font-size:20px;min-height:56px;padding:8px 22px}}
 </style></head><body>
-<header><b>PMS + tDCS Photo Booth</b><span><span id="queue"></span> <button class="line small" id="gear">Staff</button></span></header>
+<header><b id="name">Photo Booth</b><span><span id="queue"></span> <button class="line small" id="gear">Staff</button></span></header>
 <main>
   <div id="home" hidden>
-    <div class="cam" style="margin:0 auto 20px"><video id="vid" playsinline muted autoplay></video><div id="count"></div><div id="nth"></div><div id="flash"></div></div>
-    <div id="intro"><button id="go">เริ่มถ่ายรูป</button>
-    <p class="note" style="margin:16px auto 0">เมื่อกดใช้รูป ระบบจะเก็บรูปไว้ให้ดาวน์โหลดด้วย QR code ถึงวันที่ {{ site.data.photo.last_day_th }} แล้วลบ ผู้ที่มี QR code เท่านั้นที่เปิดดูได้</p></div>
+    <div class="cam" style="margin:0 auto 18px"><video id="vid" playsinline muted autoplay></video><div id="count"></div><div id="nth"></div><div id="flash"></div></div>
+    <div id="intro"><label class="tick"><input type="checkbox" id="agree"><span id="terms"></span></label>
+    <button id="go" disabled>เริ่มถ่ายรูป</button></div>
   </div>
   <div id="result" hidden>
     <div class="slip" id="slipbox"></div>
     <div class="side">
       <div id="ask" class="side"><h1>ใช้รูปนี้ไหม</h1><div class="acts"><button id="use">ใช้รูปนี้</button><button class="line" id="redo">ถ่ายใหม่</button></div></div>
-      <div id="got" class="side" hidden><h1>สแกนเพื่อดาวน์โหลดรูป</h1><canvas id="qr" role="img" aria-label="QR code"></canvas><p id="sent" role="status"></p><p class="note" id="noprint">หน้าทดสอบ ยังไม่ได้ต่อเครื่องพิมพ์ <a id="open" target="_blank" rel="noopener" style="color:inherit">เปิดหน้าดาวน์โหลด</a></p><div class="acts"><button id="done">เสร็จแล้ว</button></div></div>
+      <div id="got" class="side" hidden><h1>สแกนเพื่อดาวน์โหลดรูป</h1><canvas id="qr" role="img" aria-label="QR code"></canvas><p id="sent" role="status"></p><p id="pstat" role="status"></p><a id="open" target="_blank" rel="noopener" class="note">เปิดหน้าดาวน์โหลด (สำหรับทดสอบ)</a><div class="acts"><button id="done">เสร็จแล้ว</button><button class="line" id="print" hidden>พิมพ์อีกครั้ง</button></div></div>
     </div>
   </div>
   <div id="staff" hidden>
     <h1>Booth settings</h1><p id="why"></p>
-    <label>Slip template, saved from the design page<br><input type="file" id="tpl" accept=".json,application/json"></label>
-    <div class="acts"><button class="line small" id="std">Use the conference slip</button><button class="small" id="back">Back to the booth</button></div>
+    <div id="panel">
+      <section><h2>Printer</h2><div id="kinds"></div>
+        <label id="net">Printer address, for example 192.168.8.50<input class="t" id="host" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+        <label id="dev">Epson device ID<input class="t" id="device" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+        <div id="pc">On the computer with the printer, open this private link in Chrome and leave it open. Do not share it.<input class="t" id="station" readonly><button class="line small" id="copy" style="margin-top:8px">Copy link</button></div>
+        <p id="air">The print window asks for a tap each time, unless the booth runs in Chrome on a computer started with --kiosk-printing.</p>
+        <label>Paper<select class="t" id="paper"><option value="">As in the slip template</option><option value="80">80 mm</option><option value="58">58 mm</option></select></label>
+        <div id="how" style="display:grid;gap:12px"><label class="tick"><input type="checkbox" id="auto"><span>Print as soon as the guest presses ใช้รูปนี้</span></label>
+        <label class="tick" id="cutrow"><input type="checkbox" id="cut"><span>Cut the paper after each slip</span></label>
+        <label>Copies for each guest<input class="t" id="copies" type="number" min="1" max="5" inputmode="numeric"></label></div>
+        <div class="acts"><button class="small" id="test">Print a test slip</button><button class="line small" id="check">Check photo storage</button></div>
+        <p id="result2" role="status"></p><p id="lasterr"></p></section>
+      <section><h2>Slip design</h2><p>Make it on the <a href="design.html" target="_blank" rel="noopener">design page</a>, press Save template there, then load the file here.</p>
+        <input type="file" id="tpl" accept=".json,application/json"><button class="line small" id="std">Use the event’s own slip</button></section>
+      <section><h2>Staff PIN</h2><label>4 to 8 digits. Leave empty for no PIN. It only keeps guests out of this page.<input class="t" id="pin" inputmode="numeric" autocomplete="off" maxlength="8"></label></section>
+      <p style="margin:28px 0"><button id="back">Save and go back to the booth</button></p>
+    </div>
   </div>
 </main>
-<script src="{{ '/assets/js/qrcode.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/booth-slip.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script>window.BOOTH = {api: {{ site.data.photo.api | jsonify }}, photo: new URL({{ '/photo/' | relative_url | jsonify }}, location.href).href, template: {{ '/booth/template.json' | relative_url | jsonify }}};</script>
-<script src="{{ '/assets/js/booth.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<dialog id="policy"><iframe id="pframe" title="ประกาศการคุ้มครองข้อมูลส่วนบุคคล" sandbox="allow-same-origin"></iframe><button id="pclose">ปิด</button></dialog>
+<dialog id="lock"><form id="unlock"><label>Staff PIN<input class="t" id="pinbox" type="password" inputmode="numeric" autocomplete="off" style="border:1px solid #9ab"></label><div class="acts"><button class="small">Open</button><button type="button" class="small" id="nolock">Cancel</button></div></form></dialog>
+<script src="qrcode.js"></script><script src="event.js"></script><script src="slip.js"></script><script src="print.js"></script><script src="booth.js"></script>
 </body></html>

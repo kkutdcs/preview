@@ -1,0 +1,12 @@
+{
+  "name": "PMS + tDCS Photo Booth",
+  "test": true,
+  "api": "https://script.google.com/macros/s/AKfycbxHq9pwwq4KL6dECOLiZBOxyl1Vyg_h6XWfnr0Ao2mXPIP9x-GW3DJmOAVrrdiK2oAN/exec",
+  "lastDay": "2027-02-27",
+  "photoPage": "../photo/",
+  "privacyPage": "../privacy/",
+  "consent": "ข้าพเจ้ารับทราบ[ประกาศการคุ้มครองข้อมูลส่วนบุคคล] และยินยอมให้ถ่ายภาพและจัดเก็บภาพในระบบของผู้จัดงาน เพื่อให้ดาวน์โหลดด้วย QR code ถึงวันที่ {lastDay} หลังจากนั้นจะลบภาพ หากถ่ายเป็นกลุ่ม ทุกคนในภาพยินยอมแล้ว",
+  "consentVersion": "2027-01-02",
+  "fileName": "PMS-tDCS-2570-photobooth",
+  "colours": {"background": "#073841", "button": "#c4462c", "title": "#0b4f5c", "text": "#10292e", "PMS": "#11867f", "tDCS": "#5b3fa8"}
+}
