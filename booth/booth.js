@@ -160,6 +160,7 @@
   { const [a, b, c] = EV.consent.replace('{lastDay}', EV.lastDayText).split(/[[\]]/), l = document.createElement('a'); l.href = EV.privacyPage; l.textContent = b || ''; $('terms').append(a, ...(b ? [l, c] : [])); }
   $('open').hidden = !EV.test;
   (async () => {
+    if (!EV.api || !EV.privacyPage) return staff('event.json is not complete. It needs the storage script address (api) and a privacy notice (privacyPage).');
     if (!key) return staff('Open the private booth link once on this iPad. It carries the key that lets the booth send photos.');
     try { tpl = sized(await pick()); } catch (e) { return staff('The slip design did not load. Check the internet and reload the page.'); }
     live = true; pump(); home();
