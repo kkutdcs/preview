@@ -41,7 +41,7 @@
     $('queue').textContent = all.length ? `รอส่ง ${all.length} รูป` : '';
     if (!current) return;
     const left = all.filter(k => k.startsWith(current)).length;
-    $('sent').textContent = left ? (problem ? 'ส่งรูปยังไม่สำเร็จ ระบบจะลองใหม่เอง' : `กำลังส่งรูป ${count() - left + 1} จาก ${count()}`) : problem === 'closed' ? 'หมดเวลาดาวน์โหลดแล้ว' : 'ดาวน์โหลดได้แล้ว';
+    $('sent').textContent = left ? (problem ? 'ส่งรูปยังไม่สำเร็จ ระบบจะลองใหม่เอง' : 'กำลังส่งรูป') : problem === 'closed' ? 'หมดเวลาดาวน์โหลดแล้ว' : 'ดาวน์โหลดได้แล้ว';
   }
   setInterval(pump, 15000); addEventListener('online', pump);
 
@@ -77,13 +77,22 @@
   }
   function draw(link) { const c = BoothSlip.make(tpl, shots, link); $('slipbox').textContent = ''; $('slipbox').append(c); $('slipbox').scrollTop = 0; }
 
+  // What the guest downloads: the finished slip, twice the size and with a white edge. It leaves out the
+  // download QR, so a shared picture does not carry the link that can open or delete it.
+  function keepsake() {
+    const s = BoothSlip.make(tpl, shots, ''), m = 48, c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = s.width * 2 + m * 2; c.height = s.height * 2 + m * 2; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    x.imageSmoothingEnabled = false; x.drawImage(s, m, m, s.width * 2, s.height * 2); return c;
+  }
+
   async function use() {
     if (busy) return; busy = true; clearTimeout(idle);
     const id = $('slipbox').dataset.id, q = qrcode(0, 'M'); q.addData(BOOTH.photo + '#' + id); q.make();
     const n = q.getModuleCount(), m = 8, c = $('qr'), x = c.getContext('2d'); c.width = c.height = (n + 8) * m; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000';
     for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect((k + 4) * m, (r + 4) * m, m, m);
     try {
-      for (let i = 0; i < shots.length; i++) await put({ k: `${id}-${i + 1}`, id, n: i + 1, of: shots.length, data: shots[i].toDataURL('image/jpeg', .86).split(',')[1] });
+      const pic = keepsake(); let data; for (let q = .9; q > .4; q -= .15) { data = pic.toDataURL('image/jpeg', q).split(',')[1]; if (data.length < 4e6) break; }   // the script takes up to 4 MB
+      await put({ k: `${id}-1`, id, n: 1, of: 1, data });
       problem = ''; current = id; $('ask').hidden = true; $('got').hidden = false; $('open').href = BOOTH.photo + '#' + id; await status(); pump();
     } catch (e) { current = ''; staff('This iPad could not keep the photos. Turn off Private Browsing or free some space.'); }
     busy = false; if (!$('result').hidden) idle = setTimeout(reset, IDLE);

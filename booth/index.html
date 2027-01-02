@@ -55,7 +55,7 @@ input[type=file]{font:inherit;font-size:16px;max-width:100%}
   </div>
 </main>
 <script src="{{ '/assets/js/qrcode.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/booth-slip.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/booth-slip.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>window.BOOTH = {api: {{ site.data.photo.api | jsonify }}, photo: new URL({{ '/photo/' | relative_url | jsonify }}, location.href).href, template: {{ '/booth/template.json' | relative_url | jsonify }}};</script>
-<script src="{{ '/assets/js/booth.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/booth.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body></html>
