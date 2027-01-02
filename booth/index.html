@@ -1,0 +1,61 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Photo Booth</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:#073841;color:#fff;font:20px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;font-size:16px}header b{font-size:20px}
+main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 24px 24px;text-align:center}
+.cam{position:relative;width:min(100%,calc((100dvh - 290px)*1.5));aspect-ratio:3/2;background:#000;border-radius:12px;overflow:hidden}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+#count{position:absolute;inset:0;display:grid;place-items:center;font-size:min(40vh,300px);font-weight:700;text-shadow:0 4px 30px #000;line-height:1}
+#nth{position:absolute;left:0;right:0;bottom:14px;font-size:24px;font-weight:600;text-shadow:0 1px 8px #000}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#flash.on{opacity:1}
+button,.btn{min-height:64px;padding:10px 34px;border:0;border-radius:10px;background:#c4462c;color:#fff;font:600 24px "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+button.line{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+button.small{min-height:44px;font-size:16px;padding:6px 16px}
+:focus-visible{outline:4px solid #f2a33a;outline-offset:3px}
+p{margin:0}.note{font-size:17px;max-width:44em;color:#d5e9e7}
+.acts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+#result{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:48px;align-items:center;width:100%;max-width:1060px;height:100%}
+.slip{height:100%;max-height:calc(100dvh - 100px);overflow:auto;border-radius:4px;background:#fff;padding:14px}
+.slip canvas{display:block;width:min(38vw,380px);height:auto}
+.side{display:flex;flex-direction:column;gap:20px;align-items:center}.side h1{font-size:36px;line-height:1.25;margin:0}
+#qr{width:min(260px,60vw);height:auto;background:#fff;border-radius:8px;image-rendering:pixelated}
+#staff{text-align:left;max-width:640px;display:grid;gap:16px;justify-items:start}#staff h1{margin:0;font-size:30px}
+input[type=file]{font:inherit;font-size:16px;max-width:100%}
+@media(max-width:700px){body{font-size:17px}main{padding:0 14px 14px;justify-content:flex-start;overflow:auto}#result{display:flex;flex-direction:column;height:auto;gap:20px}.slip{height:auto;max-height:none;order:2;flex:none}.slip canvas{width:min(78vw,340px)}.side h1{font-size:26px}button{font-size:20px;min-height:56px;padding:8px 22px}}
+</style></head><body>
+<header><b>PMS + tDCS Photo Booth</b><span><span id="queue"></span> <button class="line small" id="gear">Staff</button></span></header>
+<main>
+  <div id="home" hidden>
+    <div class="cam" style="margin:0 auto 20px"><video id="vid" playsinline muted autoplay></video><div id="count"></div><div id="nth"></div><div id="flash"></div></div>
+    <div id="intro"><button id="go">เริ่มถ่ายรูป</button>
+    <p class="note" style="margin:16px auto 0">เมื่อกดใช้รูป ระบบจะเก็บรูปไว้ให้ดาวน์โหลดด้วย QR code ถึงวันที่ {{ site.data.photo.last_day_th }} แล้วลบ ผู้ที่มี QR code เท่านั้นที่เปิดดูได้</p></div>
+  </div>
+  <div id="result" hidden>
+    <div class="slip" id="slipbox"></div>
+    <div class="side">
+      <div id="ask" class="side"><h1>ใช้รูปนี้ไหม</h1><div class="acts"><button id="use">ใช้รูปนี้</button><button class="line" id="redo">ถ่ายใหม่</button></div></div>
+      <div id="got" class="side" hidden><h1>สแกนเพื่อดาวน์โหลดรูป</h1><canvas id="qr" role="img" aria-label="QR code"></canvas><p id="sent" role="status"></p><p class="note" id="noprint">หน้าทดสอบ ยังไม่ได้ต่อเครื่องพิมพ์</p><div class="acts"><button id="done">เสร็จแล้ว</button></div></div>
+    </div>
+  </div>
+  <div id="staff" hidden>
+    <h1>Booth settings</h1><p id="why"></p>
+    <label>Slip template, saved from the design page<br><input type="file" id="tpl" accept=".json,application/json"></label>
+    <div class="acts"><button class="line small" id="std">Use the conference slip</button><button class="small" id="back">Back to the booth</button></div>
+  </div>
+</main>
+<script src="{{ '/assets/js/qrcode.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/booth-slip.js' | relative_url }}"></script>
+<script>window.BOOTH = {api: {{ site.data.photo.api | jsonify }}, photo: new URL({{ '/photo/' | relative_url | jsonify }}, location.href).href, template: {{ '/booth/template.json' | relative_url | jsonify }}};</script>
+<script src="{{ '/assets/js/booth.js' | relative_url }}"></script>
+</body></html>

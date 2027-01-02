@@ -1,0 +1,4 @@
+# Photo booth. api = web app address of apps-script/photo-booth (no key in here, it lives only on the booth iPad).
+# If last_day changes, change LAST_DAY in apps-script/photo-booth/Code.gs too.
+api: ""
+last_day_th: "27 กุมภาพันธ์ 2570"
