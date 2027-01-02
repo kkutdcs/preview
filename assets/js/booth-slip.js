@@ -1,9 +1,11 @@
 /* Draws the photo booth slip as a black and white picture for a slip printer.
    BoothSlip.make(template, photos, link) -> canvas, 576 dots wide (80 mm) or 384 (58 mm).
+   BoothSlip.colour(template, photos) -> the same slip in colour, 1152 wide, for the download page.
    The template is the file saved by the "Photo booth slip" design page. Needs qrcode.js. */
 window.BoothSlip = (() => {
 let S, photos = [];
 const imgs = new Map(), SAMPLE = [], SAMPLE_LINK = '', say = () => {};
+const HUE = { ink: '#10292e', panel: '#0b4f5c', PMS: '#11867f', tDCS: '#5b3fa8' };      // the website's colours
 const FONT = '"IBM Plex Sans Thai",sans-serif';
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 
@@ -33,7 +35,7 @@ function paint(o,w,h){const c=cv(w,h),x=c.getContext('2d'),im=x.createImageData(
 function cover(im,w,h){const c=cv(w,h),x=c.getContext('2d',{willReadFrequently:true}),iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,k=Math.max(w/iw,h/ih);x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,(w-iw*k)/2,(h-ih*k)*.4,iw*k,ih*k);return c}
 const photo=(im,w,h)=>{w=Math.round(w);h=Math.round(h);return paint(dots(tone(cover(im,w,h),S.light,S.contrast),w,h,S.style),w,h)};
 
-function logo(l,bw,bh){                     // trims the empty edge, fits the box, turns black and white
+function logo(l,bw,bh,colour){                     // trims the empty edge, fits the box, turns black and white
   const im=imgs.get(l.src);if(!im)return null;
   const iw=im.naturalWidth||im.width||600,ih=im.naturalHeight||im.height||300,rev=l.mode==='rev',q=Math.min(1,900/Math.max(iw,ih)),c=cv(iw*q,ih*q),x=c.getContext('2d',{willReadFrequently:true});
   x.fillStyle=rev?'#000':'#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
@@ -43,15 +45,16 @@ function logo(l,bw,bh){                     // trims the empty edge, fits the bo
   if(X1<0)return null;
   const tw=X1-X0+1,th=Y1-Y0+1,k=Math.min(bw/tw,bh/th),w=Math.max(1,Math.round(tw*k)),h=Math.max(1,Math.round(th*k)),f=cv(w,h),y=f.getContext('2d',{willReadFrequently:true});
   y.imageSmoothingQuality='high';y.fillStyle=rev?'#000':'#fff';y.fillRect(0,0,w,h);y.drawImage(c,X0,Y0,tw,th,0,0,w,h);
+  if(colour&&!rev)return f;                 // a white logo keeps its black version, or it would vanish on white
   d=y.getImageData(0,0,w,h).data;const o=new Uint8Array(w*h);
   if(l.mode==='shade'){const g=new Float32Array(w*h);for(let i=0;i<w*h;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];return paint(dots(g,w,h,'fs'),w,h)}
   for(let i=0;i<w*h;i++){const a=d[i*4],b=d[i*4+1],e=d[i*4+2];o[i]=rev?(Math.max(a,b,e)>128?1:0):(Math.min(a,b,e)<160?1:0)}
   return paint(o,w,h)}
 
 /* ---------- the slip ---------- */
-function makeSlip(forPrint,guestLink){     // the booth page passes each guest's own download link
-  const W=S.paper==='80'?576:384,s=W/576,z=(n,min)=>Math.max(min||0,Math.round(n*s)),c=cv(W,6000),x=c.getContext('2d');let y=z(8);
-  x.fillStyle='#fff';x.fillRect(0,0,W,6000);x.fillStyle='#000';x.textBaseline='alphabetic';
+function makeSlip(forPrint,guestLink,colour){     // the booth page passes each guest's own download link
+  const W=colour?1152:S.paper==='80'?576:384,s=W/576,INK=colour?HUE.ink:'#000',PANEL=colour?HUE.panel:'#000',LONG=colour?12000:6000,z=(n,min)=>Math.max(min||0,Math.round(n*s)),c=cv(W,LONG),x=c.getContext('2d');let y=z(8);
+  x.fillStyle='#fff';x.fillRect(0,0,W,LONG);x.fillStyle=INK;x.textBaseline='alphabetic';
   const fit=(t,wt,px,max,min)=>{do{x.font=`${wt} ${px}px ${FONT}`;if(x.measureText(t).width<=max)break;px--}while(px>min);return px};
   const wrap=(t,max)=>{const seg=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(t)].map(a=>a.segment):t.split(/(?<= )/),L=[''];for(const a of seg){const k=L.length-1;if(L[k]&&x.measureText(L[k]+a).width>max)L.push(a.trimStart());else L[k]+=a}return L.map(a=>a.trim()).filter(Boolean)};
   const line=(t,wt,px,min,gap)=>{if(!t.trim())return;let p=fit(t,wt,z(px,min),W-4,Math.max(min,z(px*.82)));x.textAlign='center';for(const a of wrap(t,W-4)){y+=Math.round(p*1.38);x.fillText(a,W/2,y-Math.round(p*.3))}y+=z(gap)};
@@ -59,16 +62,16 @@ function makeSlip(forPrint,guestLink){     // the booth page passes each guest's
 
   // host logos
   const H=S.hosts.slice(0,4),hh=z(92);
-  if(H.length){const g=z(28),bw=(W-g*(H.length-1))/H.length,L=H.map(l=>logo(l,bw,hh)).filter(Boolean),tot=L.reduce((a,l)=>a+l.width,0)+g*(L.length-1);let a=Math.round((W-tot)/2);for(const l of L){x.drawImage(l,a,Math.round(y+(hh-l.height)/2));a+=l.width+g}y+=hh+z(18)}
+  if(H.length){const g=z(28),bw=(W-g*(H.length-1))/H.length,L=H.map(l=>logo(l,bw,hh,colour)).filter(Boolean),tot=L.reduce((a,l)=>a+l.width,0)+g*(L.length-1);let a=Math.round((W-tot)/2);for(const l of L){x.drawImage(l,a,Math.round(y+(hh-l.height)/2));a+=l.width+g}y+=hh+z(18)}
   else if(!forPrint){const g=z(16),bw=(W-2*g)/3;for(let i=0;i<3;i++)ghost(Math.round(i*(bw+g)),y,Math.round(bw),hh,'Host logo');y+=hh+z(18)}
 
   // title panel
   if(S.title.trim()||S.sub.trim()||S.art!=='none'){
-    const h=z(190),art=S.art!=='none';x.save();x.beginPath();x.rect(0,y,W,h);x.clip();x.fillRect(0,y,W,h);x.strokeStyle='#fff';x.fillStyle='#fff';
+    const h=z(190),art=S.art!=='none';x.save();x.beginPath();x.rect(0,y,W,h);x.clip();x.fillStyle=PANEL;x.fillRect(0,y,W,h);x.strokeStyle='#fff';x.fillStyle='#fff';
     if(S.art==='coil'){const r=z(74),cx=W-z(84);x.lineWidth=z(5,3);for(const e of[-1,1])for(let k=r-z(3);k>z(16);k-=z(13,9)){x.beginPath();x.arc(cx,y+h/2+e*r,k,0,7);x.stroke()}}
     if(S.art==='head'){const k=s*.9,a=W-z(182),b=y+z(30);x.lineWidth=z(5,3);x.lineJoin=x.lineCap='round';const P=new Path2D('M40 176C40 150 22 138 18 104C12 50 48 12 92 12C138 12 162 44 160 82C160 92 172 106 174 112C175 118 162 118 161 122C160 130 162 146 150 148C138 150 128 146 124 156L122 176');x.save();x.translate(a,b);x.scale(k,k);x.lineWidth=5;x.stroke(P);
       x.beginPath();x.moveTo(60,30);x.bezierCurveTo(66,0,40,-10,30,-40);x.moveTo(126,30);x.bezierCurveTo(124,0,150,-10,160,-40);x.stroke();
-      for(const [u,v,pl] of [[62,38,1],[124,36,0]]){x.fillStyle='#fff';x.beginPath();x.roundRect(u-21,v-15,42,30,7);x.fill();x.fillStyle='#000';x.fillRect(u-9,v-2.5,18,5);if(pl)x.fillRect(u-2.5,v-9,5,18)}x.restore()}
+      for(const [u,v,pl] of [[62,38,1],[124,36,0]]){x.fillStyle='#fff';x.beginPath();x.roundRect(u-21,v-15,42,30,7);x.fill();x.fillStyle=PANEL;x.fillRect(u-9,v-2.5,18,5);if(pl)x.fillRect(u-2.5,v-9,5,18)}x.restore()}
     const room=art?W-z(200):W-z(44);x.fillStyle='#fff';x.textAlign='left';
     let p=fit(S.title,700,z(68),room,z(30,20));const tl=wrap(S.title,room).slice(0,2);if(tl.length>1)p=fit(tl[0],700,Math.min(p,z(50)),room,18);
     x.font=`600 ${z(24,17)}px ${FONT}`;const sl=S.sub.trim()?wrap(S.sub,room).slice(0,3):[],sh=z(31,21),th=tl.length*p*1.16+sl.length*sh;let b=y+(h-th)/2+p*.9;
@@ -77,8 +80,8 @@ function makeSlip(forPrint,guestLink){     // the booth page passes each guest's
 
   // photos
   const ph=i=>photos.length?photos[i%photos.length]:SAMPLE[i%SAMPLE.length];
-  const pic=(i,w,h,a,b)=>{const t=z(3,2);x.drawImage(photo(ph(i),w,h),a,b);x.lineWidth=t;x.strokeStyle='#000';x.strokeRect(a+t/2,b+t/2,w-t,h-t)};
-  const waves=(kind)=>{const h=z(46,34),m=y+h/2,x0=z(74,56);x.textAlign='left';x.font=`700 ${z(24,17)}px ${FONT}`;x.fillText(kind,0,m+z(9,6));x.lineWidth=z(4,3);x.lineJoin='miter';x.strokeStyle='#000';x.beginPath();const a=z(13,10);
+  const pic=(i,w,h,a,b)=>{const t=z(3,2);if(colour){x.drawImage(cover(ph(i),w,h),a,b);return}x.drawImage(photo(ph(i),w,h),a,b);x.lineWidth=t;x.strokeStyle='#000';x.strokeRect(a+t/2,b+t/2,w-t,h-t)};
+  const waves=(kind)=>{const h=z(46,34),m=y+h/2,x0=z(74,56);x.textAlign='left';x.font=`700 ${z(24,17)}px ${FONT}`;const hue=colour?HUE[kind]:'#000';x.fillStyle=hue;x.fillText(kind,0,m+z(9,6));x.fillStyle=INK;x.lineWidth=z(4,3);x.lineJoin='miter';x.strokeStyle=hue;x.beginPath();const a=z(13,10);
     if(kind==='PMS'){x.moveTo(x0,m);const n=9,w=(W-x0)/n;for(let i=0;i<n;i++){const u=x0+i*w;x.lineTo(u+w*.3,m);x.lineTo(u+w*.42,m-a);x.lineTo(u+w*.58,m+a);x.lineTo(u+w*.7,m);x.lineTo(u+w,m)}}
     else{x.moveTo(x0,m+a);x.lineTo(x0+(W-x0)*.08,m+a);x.lineTo(x0+(W-x0)*.24,m-a);x.lineTo(x0+(W-x0)*.76,m-a);x.lineTo(x0+(W-x0)*.92,m+a);x.lineTo(W,m+a)}
     x.stroke();y+=h};
@@ -96,7 +99,7 @@ function makeSlip(forPrint,guestLink){     // the booth page passes each guest's
   if(P.length||!forPrint){
     y+=z(6);x.fillRect(0,y,W,z(3,2));y+=z(6);line(S.splabel,600,24,17,6);
     const big=P.filter(l=>l.size==='big'),sm=P.filter(l=>l.size!=='big');
-    const grid=(L,n,h)=>{for(let i=0;i<L.length;i+=n){const R=L.slice(i,i+n),m=Math.max(1,R.length),g=z(24),bw=(W-g*(n-1))/n,tot=m*bw+(m-1)*g;R.forEach((l,k)=>{const im=logo(l,bw,h);if(im)x.drawImage(im,Math.round((W-tot)/2+k*(bw+g)+(bw-im.width)/2),Math.round(y+(h-im.height)/2))});y+=h+z(18)}};
+    const grid=(L,n,h)=>{for(let i=0;i<L.length;i+=n){const R=L.slice(i,i+n),m=Math.max(1,R.length),g=z(24),bw=(W-g*(n-1))/n,tot=m*bw+(m-1)*g;R.forEach((l,k)=>{const im=logo(l,bw,h,colour);if(im)x.drawImage(im,Math.round((W-tot)/2+k*(bw+g)+(bw-im.width)/2),Math.round(y+(h-im.height)/2))});y+=h+z(18)}};
     grid(big,big.length===1?1:2,z(120));grid(sm,3,z(70));
     if(!forPrint&&P.length<4){const g=z(16),bw=Math.round((W-2*g)/3),h=z(70);for(let i=0;i<3;i++)ghost(Math.round(i*(bw+g)),y,bw,h,'Sponsor');y+=h+z(18)}}
 
@@ -112,7 +115,7 @@ function makeSlip(forPrint,guestLink){     // the booth page passes each guest's
 
   // pure black and white, trimmed to length
   const out=cv(W,y),o=out.getContext('2d',{willReadFrequently:true});o.drawImage(c,0,0);
-  if(forPrint){const im=o.getImageData(0,0,W,out.height),d=im.data;for(let i=0;i<d.length;i+=4){const v=d[i]<140?0:255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}o.putImageData(im,0,0)}
+  if(forPrint&&!colour){const im=o.getImageData(0,0,W,out.height),d=im.data;for(let i=0;i<d.length;i+=4){const v=d[i]<140?0:255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}o.putImageData(im,0,0)}
   return out}
 
 const load = src => imgs.has(src) ? Promise.resolve() : new Promise(r => { const i = new Image(); i.onload = () => { imgs.set(src, i); r(); }; i.onerror = () => r(); i.src = src; });
@@ -121,6 +124,7 @@ return {
     await Promise.all([...t.hosts, ...t.sponsors].map(l => load(l.src)));
     try { await Promise.all([400, 500, 600, 700].map(w => document.fonts.load(`${w} 30px "IBM Plex Sans Thai"`, 'กขค Abc'))); } catch (e) {}
   },
-  make(t, list, link) { S = t; photos = list; return makeSlip(true, link); }
+  make(t, list, link) { S = t; photos = list; return makeSlip(true, link); },
+  colour(t, list) { S = t; photos = list; return makeSlip(true, '', true); }
 };
 })();
