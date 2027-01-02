@@ -84,7 +84,7 @@
     for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect((k + 4) * m, (r + 4) * m, m, m);
     try {
       for (let i = 0; i < shots.length; i++) await put({ k: `${id}-${i + 1}`, id, n: i + 1, of: shots.length, data: shots[i].toDataURL('image/jpeg', .86).split(',')[1] });
-      problem = ''; current = id; $('ask').hidden = true; $('got').hidden = false; await status(); pump();
+      problem = ''; current = id; $('ask').hidden = true; $('got').hidden = false; $('open').href = BOOTH.photo + '#' + id; await status(); pump();
     } catch (e) { current = ''; staff('This iPad could not keep the photos. Turn off Private Browsing or free some space.'); }
     busy = false; if (!$('result').hidden) idle = setTimeout(reset, IDLE);
   }
