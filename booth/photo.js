@@ -21,7 +21,11 @@
   let ev; try { ev = await BoothEvent; } catch (e) { return say('โหลดหน้านี้ไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง'); }
   el.style.setProperty('--pb-button', ev.colours.button); $('last').textContent = ev.lastDayText;
   const id = () => decodeURIComponent(location.hash.slice(1)).trim().toUpperCase();
-  const call = async b => (await fetch(ev.api, { method: 'POST', body: JSON.stringify(b) })).json();
+  const call = async b => {
+    if (ev.test && window.caches) { const u = ev.practice + b.id, c = await caches.open('booth-practice'), m = await c.match(u); if (m) { if (b.action !== 'remove') return m.json(); await c.delete(u); return { ok: true }; } }
+    return online(b);
+  };
+  const online = async b => (await fetch(ev.api, { method: 'POST', body: JSON.stringify(b) })).json();
   let urls = [], tries = 0, timer = 0;
 
   function show(list, of) {
